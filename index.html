@@ -2,179 +2,162 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أتون | فخّار سعودي من بريدة</title>
-<meta name="description" content="فخّار سعودي يُشكَّل باليد في بريدة ويُفخَر على ٩٠٠ درجة: فناجيل، مباخر، صحون تمر وقطع للبيت، وطلبات بالجملة للمقاهي والشركات.">
-<meta name="theme-color" content="#1C120D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أتون للفخّار</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="فخّار سعودي يُشكَّل باليد في بريدة ويُفخَر على ٩٠٠ درجة، مع دولاب تفاعلي يشكّل فيه الزائر قطعته ويضيفها إلى معرض الشهر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 :root{
-  --kiln:#1C120D;      /* inside the kiln */
-  --kiln-2:#2B1B12;
-  --kiln-3:#3D2618;
-  --ember:#EE8A3E;     /* live coal */
-  --ember-hi:#FFC47E;
-  --clay:#B0532E;      /* fired red clay */
-  --sand:#E6D2AE;      /* Najdi mud plaster */
-  --sand-2:#D9C096;
-  --plaster:#F3E7D0;
-  --indigo:#1F2C5F;    /* painted Najdi door */
-  --indigo-2:#152046;
-  --ink:#33241A;
-  --ink-soft:#6A5442;
-  --ivory:#F7EBDA;
-  --gold:#C9963F;
-
-  --display:"Aref Ruqaa", "Amiri", serif;
-  --sans:"Almarai", "Segoe UI", Tahoma, sans-serif;
-  --gutter:clamp(18px, 4.4vw, 64px);
+  --kiln:#1C120D; --kiln-2:#2B1B12;
+  --ember:#EE8A3E; --ember-hi:#FFC47E;
+  --clay:#A8481F;
+  --sand:#E6D2AE; --sand-2:#D9C096; --plaster:#F3E7D0;
+  --indigo:#1F2C5F; --indigo-2:#152046;
+  --ink:#33241A; --ink-soft:#6A5442; --ivory:#F7EBDA;
+  --display:"Aref Ruqaa", "Amiri", "Times New Roman", serif;
+  --sans:"Almarai", "Segoe UI", Tahoma, Arial, sans-serif;
   --maxw:1360px;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .06  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .06  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0; background:var(--sand); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.85; -webkit-font-smoothing:antialiased}
 html[lang="en"] body{line-height:1.65}
-img,svg{display:block}
+img,svg,canvas{display:block; max-width:100%}
 a{color:inherit}
 button{font:inherit; color:inherit; cursor:pointer}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--ember); outline-offset:3px; border-radius:4px}
-.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter)}
+.wrap{max-width:var(--maxw); margin-inline:auto; padding-left:max(18px, env(safe-area-inset-left, 0px)); padding-right:max(18px, env(safe-area-inset-right, 0px))}
+@media (min-width:700px){ .wrap{padding-left:max(44px, env(safe-area-inset-left, 0px)); padding-right:max(44px, env(safe-area-inset-right, 0px))} }
 .skip{position:absolute; inset-inline-start:12px; top:-60px; background:var(--ember); color:var(--kiln); padding:8px 14px; z-index:100; border-radius:4px; text-decoration:none; font-weight:700}
 .skip:focus{top:12px}
 section[id]{scroll-margin-top:76px}
+.grain{position:relative; isolation:isolate}
+.grain::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.35; z-index:-1; pointer-events:none}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; font-family:var(--sans); font-weight:700; font-size:17px; line-height:1;
-  padding:18px 32px; border-radius:60px; border:1.5px solid transparent; text-decoration:none; transition:background-color .18s, color .18s, border-color .18s, transform .18s}
-.btn:active{transform:translateY(1px)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; font-family:var(--sans); font-weight:700; font-size:17px; line-height:1; padding:18px 32px; border-radius:60px; border:1.5px solid transparent; text-decoration:none; transition:background-color .18s, color .18s, border-color .18s}
 .btn-fire{background:var(--ember); color:#2A1409}
 .btn-fire:hover{background:var(--ember-hi)}
 .btn-line{border-color:rgba(247,235,218,.4); color:var(--ivory)}
-.btn-line:hover{border-color:var(--ivory); background:rgba(247,235,218,.06)}
+.btn-line:hover{border-color:var(--ivory)}
 .btn-indigo{background:var(--indigo); color:var(--ivory)}
 .btn-indigo:hover{background:var(--indigo-2)}
-.btn-ghost{border-color:var(--indigo); color:var(--indigo)}
+.btn-ghost{border-color:var(--indigo); color:var(--indigo); background:transparent}
 .btn-ghost:hover{background:var(--indigo); color:var(--ivory)}
+.btn-light{border-color:rgba(247,235,218,.5); color:var(--ivory); background:transparent}
+.btn-light:hover{background:var(--ivory); color:var(--indigo)}
 .btn-sm{font-size:15px; padding:11px 18px}
 .btn-block{width:100%}
+.btn[disabled]{opacity:.55; cursor:progress}
 
-/* ---------- header ---------- */
-.top{position:sticky; top:0; z-index:40; background:rgba(28,18,13,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:var(--ivory); border-bottom:1px solid rgba(201,150,63,.18)}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:45; background:var(--kiln)}
+.top{position:sticky; top:env(safe-area-inset-top, 0px); z-index:40; background:var(--kiln); color:var(--ivory); border-bottom:1px solid rgba(201,150,63,.2)}
 .top .wrap{display:flex; align-items:center; gap:32px; height:76px}
 .mark{display:flex; align-items:center; gap:12px; text-decoration:none}
 .mark b{font-family:var(--display); font-weight:700; font-size:40px; line-height:1; color:var(--ivory); transform:translateY(-3px)}
 html[lang="en"] .mark b{font-size:32px; transform:none}
 .mark span{font-size:13px; color:rgba(247,235,218,.6); border-inline-start:1px solid rgba(201,150,63,.35); padding-inline-start:12px; line-height:1.3}
-.nav{display:flex; gap:30px; margin-inline-start:auto}
-.nav a{font-size:16px; text-decoration:none; color:rgba(247,235,218,.82); padding:6px 0; position:relative}
-.nav a:hover{color:var(--ivory)}
-.nav a::after{content:""; position:absolute; inset-inline:0; bottom:0; height:1.5px; background:var(--ember); transform:scaleX(0); transition:transform .2s}
-.nav a:hover::after{transform:scaleX(1)}
+.nav{display:flex; gap:28px; margin-inline-start:auto}
+.nav a{font-size:16px; text-decoration:none; color:rgba(247,235,218,.82); padding:6px 0; border-bottom:1.5px solid transparent}
+.nav a:hover{color:var(--ivory); border-color:var(--ember)}
 .tools{display:flex; gap:10px; align-items:center}
 .lang{background:none; border:1px solid rgba(247,235,218,.25); color:var(--ivory); border-radius:40px; padding:8px 16px; font-size:15px}
 .lang:hover{border-color:var(--ivory)}
-.cart-btn{display:flex; align-items:center; gap:10px; background:var(--ivory); color:var(--kiln); border:0; border-radius:40px; padding:8px 10px 8px 16px; font-size:15px; font-weight:700}
-html[dir="rtl"] .cart-btn{padding:8px 16px 8px 10px}
+.cart-btn{display:flex; align-items:center; gap:10px; background:var(--ivory); color:var(--kiln); border:0; border-radius:40px; padding-block:8px; padding-inline:16px 10px; font-size:15px; font-weight:700}
 .cart-btn .count{min-width:26px; height:26px; border-radius:13px; background:var(--ember); color:#2A1409; display:inline-grid; place-items:center; font-size:13px; font-weight:800; padding:0 7px}
 .cart-btn.bump .count{animation:bump .45s ease}
 @keyframes bump{40%{transform:scale(1.4)}}
-@media (max-width:900px){ .nav{display:none} .tools{margin-inline-start:auto} .mark span{display:none} }
+@media (max-width:980px){ .nav{display:none} .tools{margin-inline-start:auto} .mark span{display:none} }
 
-/* ---------- hero (inside the kiln) ---------- */
-.hero{position:relative; color:var(--ivory); overflow:hidden; isolation:isolate;
-  background:radial-gradient(70% 80% at 28% 72%, #4A2A19 0%, #2B1A11 42%, var(--kiln) 75%)}
+.hero{color:var(--ivory); overflow:hidden; background:radial-gradient(70% 80% at 28% 72%, #4A2A19 0%, #2B1A11 42%, var(--kiln) 75%)}
 html[dir="ltr"] .hero{background:radial-gradient(70% 80% at 72% 72%, #4A2A19 0%, #2B1A11 42%, var(--kiln) 75%)}
-.hero::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.55; mix-blend-mode:overlay; z-index:-1; pointer-events:none}
-.hero .wrap{display:grid; grid-template-columns:1.08fr .92fr; gap:32px; align-items:center; min-height:min(calc(100svh - 76px - 96px), 860px); padding-block:48px 40px}
-.hero h1{font-family:var(--display); font-weight:700; margin:0; font-size:clamp(66px, 8.6vw, 142px); line-height:1.32;
+.hero .wrap.main{display:grid; grid-template-columns:1.08fr .92fr; gap:32px; align-items:center; padding-block:44px 36px}
+.hero h1{font-family:var(--display); font-weight:700; margin:0; font-size:clamp(62px, 8.4vw, 140px); line-height:1.32;
   background:linear-gradient(180deg, #F8EDDD 0%, #F8EDDD 44%, #FFD7A0 70%, #F29A4A 86%, #E0702E 100%);
   background-size:100% 230%; background-position:0 0; -webkit-background-clip:text; background-clip:text; color:transparent;
-  transition:background-position 1.6s cubic-bezier(.3,.6,.2,1), filter 1.6s ease; padding-bottom:.08em}
-.hero h1.lit{background-position:0 100%; filter:drop-shadow(0 0 34px rgba(238,138,62,.28))}
+  transition:background-position 1.6s cubic-bezier(.3,.6,.2,1); padding-bottom:.08em; text-wrap:balance}
+.hero h1.lit{background-position:0 100%}
 .hero h1 span{display:block}
 .hero h1 span + span{padding-inline-start:.9em}
-html[lang="en"] .hero h1{font-size:clamp(52px, 6.2vw, 100px); line-height:1.1; letter-spacing:-.01em}
+html[lang="en"] .hero h1{font-size:clamp(52px, 6.2vw, 100px); line-height:1.1}
 .lede{font-size:clamp(17px,1.45vw,20px); line-height:2; color:rgba(247,235,218,.78); max-width:31em; margin:26px 0 38px; font-weight:300}
 html[lang="en"] .lede{line-height:1.7}
 .ctas{display:flex; flex-wrap:wrap; gap:14px}
-.stage{position:relative; display:flex; flex-direction:column; align-items:center}
-.stage svg{width:100%; max-width:520px; height:auto; overflow:visible}
-.cap{display:flex; align-items:center; gap:18px; margin-top:4px; font-size:15px; color:rgba(247,235,218,.6); min-height:28px}
+.stage{display:flex; flex-direction:column; align-items:center}
+.stage-box{position:relative; width:100%; max-width:520px; aspect-ratio:480/560}
+.stage-box svg,.stage-box canvas{position:absolute; inset:0; width:100%; height:100%}
+.stage-box canvas{pointer-events:none}
+.cap{display:flex; align-items:center; gap:18px; margin-top:4px; font-size:15px; color:rgba(247,235,218,.6); min-height:30px}
 .cap b{font-family:var(--display); font-weight:700; font-size:24px; color:var(--ember-hi); line-height:1}
 html[lang="en"] .cap b{font-size:20px}
 .replay{background:none; border:0; padding:0; color:rgba(247,235,218,.7); font-size:14px; text-decoration:underline; text-underline-offset:4px}
 .replay:hover{color:var(--ivory)}
-.replay[hidden]{display:none}
-
-.facts{position:relative; border-top:1px solid rgba(201,150,63,.22)}
+.facts{border-top:1px solid rgba(201,150,63,.22)}
 .facts ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr)}
-.facts li{padding:22px 0 26px; padding-inline-end:24px; font-size:14px; line-height:1.6; color:rgba(247,235,218,.6)}
+.facts li{padding-block:22px 26px; padding-inline-end:24px; font-size:14px; line-height:1.6; color:rgba(247,235,218,.6); min-width:0}
 .facts b{display:block; color:var(--ivory); font-weight:700; font-size:15px; margin-bottom:3px}
 @media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr; min-height:0; padding-block:20px 36px; gap:4px}
-  .stage{order:-1} .stage svg{max-width:340px}
+  .hero .wrap.main{grid-template-columns:1fr; padding-block:16px 32px; gap:4px}
+  .stage{order:-1} .stage-box{max-width:340px}
   .lede{margin:18px 0 28px}
-  .facts ul{grid-template-columns:1fr 1fr} .facts li{padding:16px 0 18px; padding-inline-end:14px}
+  .facts ul{grid-template-columns:1fr 1fr} .facts li{padding-block:16px 18px; padding-inline-end:14px}
 }
 
-/* ---------- section heads ---------- */
 .sec{padding-block:clamp(72px, 10vw, 136px)}
 .head{display:flex; align-items:flex-end; justify-content:space-between; gap:28px; flex-wrap:wrap; margin-bottom:clamp(36px,5vw,64px)}
-.head h2{font-family:var(--display); font-weight:700; font-size:clamp(48px,5.8vw,84px); line-height:1.3; margin:0; color:var(--indigo)}
+.head > div{min-width:0}
+.head h2{font-family:var(--display); font-weight:700; font-size:clamp(46px,5.8vw,84px); line-height:1.3; margin:0; color:var(--indigo); text-wrap:balance}
 html[lang="en"] .head h2{line-height:1.1}
-.head p{margin:10px 0 0; max-width:34em; color:var(--ink-soft); font-size:17px}
+.head p{margin:10px 0 0; max-width:36em; color:var(--ink-soft); font-size:17px}
 
-/* ---------- shop: a majlis wall of niches ---------- */
-.shop{position:relative; isolation:isolate}
-.shop::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.5; mix-blend-mode:multiply; z-index:-1; pointer-events:none}
 .filters{display:flex; flex-wrap:wrap; gap:8px}
 .filters button{font-size:15px; font-weight:700; padding:10px 20px; border-radius:40px; border:1.5px solid rgba(31,44,95,.28); background:transparent; color:var(--indigo)}
 .filters button:hover{border-color:var(--indigo)}
 .filters button[aria-pressed="true"]{background:var(--indigo); border-color:var(--indigo); color:var(--ivory)}
 .wall{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(40px,4vw,64px) clamp(22px,2.6vw,40px)}
-.piece{display:flex; flex-direction:column}
-.frame{position:relative; filter:drop-shadow(0 1px 0 rgba(255,250,240,.7)) drop-shadow(0 -1px 0 rgba(120,80,40,.25))}
+.piece{display:flex; flex-direction:column; min-width:0}
+.frame{position:relative}
 .frame:focus-within{outline:3px solid var(--ember); outline-offset:6px; border-radius:4px}
-.niche{all:unset; cursor:pointer; display:block; width:100%; aspect-ratio:3/4.1; box-sizing:border-box; padding:9px;
-  background:linear-gradient(180deg, #F6EBD6, #EAD8B6);
-  clip-path:polygon(0 20%, 50% 0, 100% 20%, 100% 100%, 0 100%)}
-.niche-in{position:relative; display:flex; align-items:flex-end; justify-content:center; width:100%; height:100%;
+.niche{all:unset; cursor:pointer; display:block; width:100%; max-width:100%; aspect-ratio:3/4.1; box-sizing:border-box; padding:9px;
+  background:linear-gradient(180deg, #F7ECD8, #E8D5B2); clip-path:polygon(0 20%, 50% 0, 100% 20%, 100% 100%, 0 100%)}
+.niche-in{position:relative; display:flex; align-items:flex-end; justify-content:center; width:100%; height:100%; overflow:hidden;
   clip-path:polygon(0 19.4%, 50% 0, 100% 19.4%, 100% 100%, 0 100%);
   background:
-    linear-gradient(0deg, #CDAE7E 0 7.5%, #B99766 7.5% 8.4%, transparent 8.4%),
-    linear-gradient(180deg, rgba(74,42,22,.55) 0%, rgba(74,42,22,.18) 30%, rgba(74,42,22,0) 58%),
+    linear-gradient(0deg, #CDAE7E 0 7.5%, #B99766 7.5% 8.3%, transparent 8.3%),
+    linear-gradient(180deg, rgba(74,42,22,.55) 0%, rgba(74,42,22,.16) 30%, rgba(74,42,22,0) 58%),
     linear-gradient(90deg, rgba(74,42,22,.22), rgba(74,42,22,0) 16%, rgba(74,42,22,0) 84%, rgba(74,42,22,.22)),
-    radial-gradient(80% 50% at 50% 78%, #E2C99E, #C9AA7A);
-  padding-bottom:5.5%}
-.niche-in svg{width:88%; height:auto; max-height:84%; position:relative; z-index:1}
-.niche:hover .niche-in{background-color:transparent}
-.piece h3{font-family:var(--display); font-weight:700; font-size:27px; line-height:1.45; margin:20px 0 0; color:var(--ink)}
+    radial-gradient(80% 50% at 50% 78%, #E4CCA2, #C9AA7A)}
+.niche-in img{position:absolute; left:3%; right:3%; bottom:3.6%; width:94%; height:auto; opacity:0; transition:opacity .5s ease}
+.niche-in img.on{opacity:1}
+.piece h3{font-family:var(--display); font-weight:700; font-size:27px; line-height:1.45; margin:20px 0 0}
 html[lang="en"] .piece h3{font-size:23px; line-height:1.25}
 .piece .meta{font-size:14px; color:var(--ink-soft); margin:2px 0 0; line-height:1.6}
 .buy{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
-.price{font-weight:800; font-size:18px; color:var(--ink); white-space:nowrap}
+.price{font-weight:800; font-size:18px; white-space:nowrap}
 .price small{font-weight:400; font-size:13px; color:var(--ink-soft)}
-.add{background:none; border:1.5px solid var(--indigo); color:var(--indigo); border-radius:40px; padding:8px 16px; font-size:14px; font-weight:700; transition:background-color .15s, color .15s}
+.add{background:none; border:1.5px solid var(--indigo); color:var(--indigo); border-radius:40px; padding:8px 16px; font-size:14px; font-weight:700}
 .add:hover{background:var(--indigo); color:var(--ivory)}
 .dots{display:flex; gap:6px; margin-top:10px}
-.dots i{width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(51,36,26,.3), 0 1px 0 rgba(255,255,255,.5)}
+.dots i{width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(51,36,26,.3)}
 .note{margin-top:56px; font-size:15px; color:var(--ink-soft); max-width:40em}
 .empty{grid-column:1/-1; padding:40px 0; font-size:18px}
 @media (max-width:1080px){ .wall{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:700px){ .wall{grid-template-columns:1fr 1fr; gap:34px 16px} .piece h3{font-size:22px; margin-top:14px} .buy{flex-wrap:wrap} .add{width:100%} }
 
-/* ---------- craft (back in the kiln) ---------- */
-.craft{position:relative; background:var(--kiln); color:var(--ivory); isolation:isolate; margin-top:30px}
-.craft::after{content:""; position:absolute; inset:0; background:var(--grain); opacity:.5; mix-blend-mode:overlay; z-index:-1; pointer-events:none}
-.craft::before{content:""; position:absolute; inset-inline:0; top:-29px; height:30px; background:var(--kiln);
+.craft{background:var(--kiln); color:var(--ivory); margin-top:30px}
+.craft::after{content:""; position:absolute; inset-inline:0; top:-29px; height:30px; background:var(--kiln);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 30V22h7v-8h7V6h8V0h16v6h8v8h7v8h7v8z'/%3E%3C/svg%3E") repeat-x bottom / 60px 30px;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 30V22h7v-8h7V6h8V0h16v6h8v8h7v8h7v8z'/%3E%3C/svg%3E") repeat-x bottom / 60px 30px}
 .craft .head h2{color:var(--ivory)}
 .craft .head p{color:rgba(247,235,218,.65)}
 .craft-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(32px,5vw,80px); align-items:start}
+.craft-grid > *{min-width:0}
 .chart svg{width:100%; height:auto; overflow:visible; direction:ltr}
 .chart text{fill:rgba(247,235,218,.55); font-family:var(--sans); font-size:15px}
 .chart .gl{stroke:rgba(247,235,218,.08)}
@@ -183,8 +166,8 @@ html[lang="en"] .piece h3{font-size:23px; line-height:1.25}
 .chart .seg{fill:none; stroke:var(--ember-hi); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .25s}
 .chart .seg.on{opacity:.9}
 .steps{list-style:none; margin:0; padding:0; counter-reset:s}
-.steps li{counter-increment:s; display:grid; grid-template-columns:52px 1fr; gap:0 10px; padding:16px 14px 18px; border-radius:6px; cursor:default; transition:background-color .2s}
-.steps li::before{content:counter(s, arabic-indic); grid-row:span 2; font-family:var(--display); font-weight:700; font-size:36px; line-height:1.2; color:rgba(238,138,62,.45); transition:color .2s}
+.steps li{counter-increment:s; display:grid; grid-template-columns:52px 1fr; gap:0 10px; padding:16px 14px 18px; border-radius:6px; transition:background-color .2s}
+.steps li::before{content:counter(s, arabic-indic); grid-row:span 2; font-family:var(--display); font-weight:700; font-size:36px; line-height:1.2; color:rgba(238,138,62,.45)}
 html[lang="en"] .steps li::before{content:counter(s)}
 .steps li.on{background:rgba(238,138,62,.1)}
 .steps li.on::before{color:var(--ember)}
@@ -195,53 +178,94 @@ html[lang="en"] .steps b{font-size:21px; line-height:1.3}
 @media (max-width:900px){ .craft-grid{grid-template-columns:1fr} }
 @media (max-width:560px){ .chart text{font-size:24px} .chart .lbl{font-size:34px} }
 
-/* ---------- business ---------- */
-.biz{background:var(--sand-2); position:relative; isolation:isolate}
-.biz::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.45; mix-blend-mode:multiply; z-index:-1; pointer-events:none}
+.biz{background:var(--sand-2)}
 .biz-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,5vw,88px); align-items:start}
+.biz-grid > *{min-width:0}
 .who{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:44px}
 .who h3{font-family:var(--display); font-weight:700; font-size:30px; line-height:1.4; margin:0 0 6px; color:var(--indigo)}
 html[lang="en"] .who h3{font-size:24px}
 .who p{margin:0; font-size:16px; color:var(--ink-soft)}
+.tbl{overflow-x:auto}
 table.tiers{width:100%; border-collapse:collapse; font-size:16px}
 .tiers caption{text-align:start; font-family:var(--display); font-weight:700; font-size:30px; color:var(--indigo); padding-bottom:8px}
 html[lang="en"] .tiers caption{font-size:24px}
-.tiers th,.tiers td{text-align:start; padding:16px 0; padding-inline-end:16px; border-bottom:1px solid rgba(51,36,26,.18); vertical-align:top; line-height:1.6}
+.tiers th,.tiers td{text-align:start; padding-block:16px; padding-inline:0 16px; border-bottom:1px solid rgba(51,36,26,.18); vertical-align:top; line-height:1.6}
 .tiers thead th{font-size:13px; font-weight:700; color:var(--ink-soft); border-bottom:1.5px solid var(--ink)}
 .tiers td:first-child{font-weight:800; white-space:nowrap}
 .tiers td:nth-child(2){color:var(--clay); font-weight:700; white-space:nowrap}
 .lead{font-size:15px; color:var(--ink-soft); margin-top:16px}
-
-form.quote{background:var(--indigo); color:var(--ivory); border-radius:10px; padding:clamp(24px,3.4vw,44px); position:relative; overflow:hidden}
+form.quote{background:var(--indigo); color:var(--ivory); border-radius:10px; padding:clamp(24px,3.4vw,44px)}
 form.quote h3{font-family:var(--display); font-weight:700; font-size:38px; line-height:1.3; margin:0 0 4px}
 html[lang="en"] form.quote h3{font-size:30px}
 form.quote > p{margin:0 0 26px; color:rgba(247,235,218,.7); font-size:15px}
 .fields{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-.field{display:flex; flex-direction:column; gap:7px}
+.field{display:flex; flex-direction:column; gap:7px; min-width:0}
 .field.full{grid-column:1/-1}
 .field label{font-size:14px; font-weight:700; color:rgba(247,235,218,.85)}
 .field input,.field select,.field textarea{font:inherit; font-size:16px; color:var(--ink); background:var(--plaster); border:1.5px solid transparent; border-radius:6px; padding:12px 14px; line-height:1.4; width:100%}
 .field textarea{min-height:96px; resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:var(--ember); box-shadow:0 0 0 3px rgba(238,138,62,.3)}
-.field [aria-invalid="true"]{border-color:#FF9C84; box-shadow:0 0 0 3px rgba(255,156,132,.25)}
+.field [aria-invalid="true"]{border-color:#FF9C84}
 .err{color:#FFC1B0; font-size:13px; line-height:1.5}
 .err:empty{display:none}
-.check{display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.6; color:rgba(247,235,218,.85)}
+.check{display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.6}
 .check input{width:20px; height:20px; margin-top:3px; accent-color:var(--ember)}
 form.quote .btn{margin-top:24px}
 .sent{display:none}
-.sent h3{margin-bottom:8px}
 .sent p{color:rgba(247,235,218,.8); margin:0 0 20px}
 form.quote.done .fields, form.quote.done > .btn, form.quote.done > p, form.quote.done > h3{display:none}
 form.quote.done .sent{display:block}
-.btn-light{border-color:rgba(247,235,218,.5); color:var(--ivory)}
-.btn-light:hover{background:var(--ivory); color:var(--indigo)}
 @media (max-width:900px){ .biz-grid{grid-template-columns:1fr} }
 @media (max-width:560px){ .fields,.who{grid-template-columns:1fr} }
 
-/* ---------- footer ---------- */
-footer{background:var(--kiln); color:rgba(247,235,218,.7); padding-block:72px 34px; font-size:15px; position:relative; isolation:isolate}
-footer::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.5; mix-blend-mode:overlay; z-index:-1}
+.studio{background:var(--sand)}
+.studio-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(28px,4vw,64px); align-items:center}
+.studio-grid > *{min-width:0}
+.wheel-box{position:relative; aspect-ratio:1/1; width:100%; max-width:640px; border-radius:14px; overflow:hidden;
+  background:radial-gradient(65% 55% at 50% 62%, #4B2D1C 0%, #2B1A11 55%, var(--kiln) 100%); touch-action:none; cursor:grab}
+.wheel-box.shaping{cursor:grabbing}
+.wheel-box canvas{position:absolute; inset:0; width:100%; height:100%}
+.wheel-hint{position:absolute; inset-inline:0; bottom:18px; margin:0; text-align:center; font-size:15px; color:rgba(247,235,218,.8); pointer-events:none; transition:opacity .4s}
+.wheel-hint b{font-family:var(--display); font-size:22px; color:var(--ember-hi); display:block; line-height:1.5}
+.wheel-hint.off{opacity:0}
+.wheel-fail{position:absolute; inset:0; display:grid; place-items:center; padding:24px; text-align:center; color:var(--ivory)}
+.panel{display:flex; flex-direction:column; gap:26px}
+.panel fieldset{border:0; padding:0; margin:0; min-width:0}
+.panel legend{font-size:14px; font-weight:700; margin-bottom:10px; padding:0}
+.shapes{display:flex; flex-wrap:wrap; gap:8px}
+.shapes button{font-size:15px; font-weight:700; padding:10px 18px; border-radius:40px; border:1.5px solid rgba(31,44,95,.3); background:transparent; color:var(--indigo)}
+.shapes button:hover{border-color:var(--indigo); background:rgba(31,44,95,.06)}
+.bodies{display:flex; flex-wrap:wrap; gap:8px}
+.bodies input{position:absolute; opacity:0; pointer-events:none}
+.bodies label{display:flex; align-items:center; gap:9px; border:1.5px solid rgba(51,36,26,.2); border-radius:40px; padding:5px; padding-inline-end:15px; font-size:14px; cursor:pointer; background:rgba(255,255,255,.2)}
+.bodies label i{width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(51,36,26,.3), inset 4px 4px 6px rgba(255,255,255,.25), inset -4px -4px 6px rgba(0,0,0,.2)}
+.bodies input:checked + label{border-color:var(--indigo); background:#fff}
+.bodies input:focus-visible + label{outline:3px solid var(--ember); outline-offset:2px}
+.name-field{display:flex; flex-direction:column; gap:8px}
+.name-field label{font-size:14px; font-weight:700}
+.name-field input{font:inherit; font-size:17px; color:var(--ink); background:var(--plaster); border:1.5px solid rgba(51,36,26,.18); border-radius:8px; padding:13px 15px}
+.name-field input:focus{outline:none; border-color:var(--indigo); box-shadow:0 0 0 3px rgba(31,44,95,.18)}
+.name-field input[aria-invalid="true"]{border-color:#A2261B}
+.name-err{color:#A2261B; font-size:14px}
+.name-err:empty{display:none}
+.studio-msg{margin:0; font-size:15px; color:var(--indigo); font-weight:700; min-height:1.5em}
+.gal-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; margin:clamp(56px,7vw,96px) 0 28px; padding-top:28px; border-top:1.5px solid rgba(51,36,26,.18)}
+.gal-head h3{font-family:var(--display); font-weight:700; font-size:clamp(36px,4vw,54px); color:var(--indigo); margin:0; line-height:1.3}
+.gal-head p{margin:0; color:var(--ink-soft); font-size:15px}
+.gallery{display:grid; grid-template-columns:repeat(6,1fr); gap:28px 18px}
+.gcard{display:flex; flex-direction:column; min-width:0; margin:0; animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.gcard.old{animation:none}
+@keyframes rise{from{opacity:0; transform:translateY(10px)}}
+.gcard .niche{cursor:default}
+.gcard b{font-family:var(--display); font-weight:700; font-size:21px; line-height:1.4; margin-top:10px; overflow-wrap:anywhere}
+.gcard small{font-size:12.5px; color:var(--ink-soft)}
+.gal-empty{grid-column:1/-1; padding:30px 0; color:var(--ink-soft); font-size:17px; margin:0}
+.gal-note{margin-top:22px; font-size:13px; color:var(--ink-soft)}
+@media (max-width:1080px){ .gallery{grid-template-columns:repeat(4,1fr)} }
+@media (max-width:900px){ .studio-grid{grid-template-columns:1fr} .wheel-box{margin-inline:auto} }
+@media (max-width:560px){ .gallery{grid-template-columns:repeat(3,1fr); gap:20px 12px} .gcard b{font-size:17px} }
+
+footer{background:var(--kiln); color:rgba(247,235,218,.7); padding-block:72px 34px; font-size:15px}
 .foot{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:36px}
 .foot .big{font-family:var(--display); font-weight:700; font-size:72px; line-height:1; color:var(--ivory)}
 html[lang="en"] .foot .big{font-size:56px}
@@ -254,10 +278,10 @@ html[lang="en"] .foot h4{font-size:19px}
 .legal{margin-top:56px; padding-top:22px; border-top:1px solid rgba(201,150,63,.18); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:rgba(247,235,218,.45)}
 @media (max-width:860px){ .foot{grid-template-columns:1fr 1fr} .foot > div:first-child{grid-column:1/-1} }
 
-/* ---------- drawer, dialog, toast ---------- */
 .scrim{position:fixed; inset:0; background:rgba(28,18,13,.6); z-index:60; opacity:0; pointer-events:none; transition:opacity .25s}
 .scrim.on{opacity:1; pointer-events:auto}
 .drawer{position:fixed; top:0; bottom:0; inset-inline-end:0; width:min(460px,100vw); z-index:70; background:var(--plaster); display:flex; flex-direction:column;
+  padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px);
   transform:translateX(-105%); transition:transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s .35s; visibility:hidden}
 html[dir="ltr"] .drawer{transform:translateX(105%)}
 .drawer.on, html[dir="ltr"] .drawer.on{transform:none; visibility:visible; transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -268,8 +292,8 @@ html[lang="en"] .drawer h2{font-size:26px}
 .x:hover{border-color:var(--ink)}
 .lines{flex:1; overflow:auto; padding:6px 26px}
 .line{display:grid; grid-template-columns:78px 1fr auto; gap:16px; align-items:center; padding:16px 0; border-bottom:1px solid rgba(51,36,26,.12)}
-.line .th{width:78px; height:92px; border-radius:6px; background:radial-gradient(80% 60% at 50% 75%, #E2C99E, #C9AA7A); display:grid; place-items:end center; padding:6px}
-.line .th svg{width:100%; height:auto}
+.line .th{width:78px; height:94px; border-radius:6px; background:radial-gradient(80% 60% at 50% 75%, #E2C99E, #C9AA7A); display:flex; align-items:flex-end; overflow:hidden}
+.line .th img{width:100%; height:auto}
 .line h3{font-family:var(--display); font-weight:700; font-size:21px; line-height:1.4; margin:0}
 html[lang="en"] .line h3{font-size:18px}
 .line .sub{font-size:13px; color:var(--ink-soft)}
@@ -278,28 +302,28 @@ html[lang="en"] .line h3{font-size:18px}
 .qty button:hover{background:rgba(51,36,26,.08)}
 .qty output{min-width:24px; text-align:center; font-weight:800; font-size:14px}
 .line .lp{font-weight:800; font-size:16px; text-align:end; white-space:nowrap}
-.line .rm{display:block; margin-top:6px; margin-inline-start:auto; background:none; border:0; padding:0; font-size:13px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px}
+.line .rm{display:block; margin-top:6px; margin-inline-start:auto; background:none; border:0; padding:0; font-size:13px; color:var(--ink-soft); text-decoration:underline}
 .cart-empty{padding:44px 0}
 .cart-empty h3{font-family:var(--display); font-weight:700; font-size:28px; margin:0 0 4px; color:var(--indigo)}
 .cart-empty p{margin:0 0 20px; color:var(--ink-soft)}
 .sum{padding:20px 26px 26px; background:var(--sand); border-top:1px solid rgba(51,36,26,.12)}
 .meter{height:4px; background:rgba(51,36,26,.15); border-radius:2px; overflow:hidden; margin-bottom:8px}
-.meter i{display:block; height:100%; background:var(--clay); border-radius:2px; transition:width .35s}
+.meter i{display:block; height:100%; background:var(--clay); transition:width .35s}
 .ship-hint{font-size:13px; color:var(--ink-soft); margin:0 0 14px}
 .sum dl{display:grid; grid-template-columns:1fr auto; gap:6px 12px; margin:0 0 16px; font-size:16px}
-.sum dt{color:var(--ink-soft)} .sum dd{margin:0; font-weight:800; text-align:end}
+.sum dt{color:var(--ink-soft)} .sum dd{margin:0; font-weight:800; text-align:end; font-variant-numeric:tabular-nums}
 .sum dd.total{font-size:21px}
 .pay{font-size:12.5px; color:var(--ink-soft); margin:12px 0 0; line-height:1.7}
 .co-msg{font-size:13px; margin:10px 0 0; color:var(--indigo); font-weight:700}
-
 dialog.pd{border:0; padding:0; width:min(1000px, calc(100vw - 32px)); max-height:calc(100vh - 32px); background:var(--plaster); color:var(--ink); border-radius:12px; overflow:auto}
-dialog.pd::backdrop{background:rgba(28,18,13,.7); backdrop-filter:blur(3px)}
+dialog.pd::backdrop{background:rgba(28,18,13,.72)}
 dialog.pd[open]{animation:dlg .3s cubic-bezier(.2,.7,.2,1)}
-@keyframes dlg{from{opacity:0; transform:translateY(14px) scale(.985)}}
+@keyframes dlg{from{opacity:0; transform:translateY(14px)}}
 .pd-grid{display:grid; grid-template-columns:1fr 1fr}
-.pd-look{display:grid; place-items:center; padding:40px; background:radial-gradient(70% 55% at 50% 72%, #EAD3AA, #C8A877 70%, #B8956A)}
-.pd-look svg{width:100%; max-width:400px; height:auto}
-.pd-body{padding:36px 36px 34px; position:relative}
+.pd-look{position:relative; min-height:460px; background:radial-gradient(70% 55% at 50% 72%, #EAD3AA, #C8A877 70%, #B8956A); touch-action:pan-y; cursor:grab}
+.pd-look canvas,.pd-look img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
+.pd-look p{position:absolute; inset-inline:0; bottom:12px; margin:0; text-align:center; font-size:13px; color:rgba(51,36,26,.65); pointer-events:none}
+.pd-body{padding:36px; position:relative; min-width:0}
 .pd-body .x{position:absolute; top:20px; inset-inline-end:20px}
 .pd-body h2{font-family:var(--display); font-weight:700; font-size:40px; line-height:1.4; margin:0; margin-inline-end:52px; color:var(--indigo)}
 html[lang="en"] .pd-body h2{font-size:32px; line-height:1.2}
@@ -307,28 +331,20 @@ html[lang="en"] .pd-body h2{font-size:32px; line-height:1.2}
 .pd-price small{font-weight:400; font-size:15px; color:var(--ink-soft)}
 .pd-body > p{margin:0 0 10px; font-size:16px; line-height:1.9}
 .pd-dim{font-size:14px; color:var(--ink-soft); margin:0 0 22px!important}
-fieldset{border:0; padding:0; margin:0 0 24px}
-legend{font-size:14px; font-weight:700; margin-bottom:10px; padding:0}
-legend span{font-weight:400; color:var(--ink-soft)}
-.bodies{display:flex; flex-wrap:wrap; gap:8px}
-.bodies input{position:absolute; opacity:0; pointer-events:none}
-.bodies label{display:flex; align-items:center; gap:9px; border:1.5px solid rgba(51,36,26,.2); border-radius:40px; padding:5px; padding-inline-end:15px; font-size:14px; cursor:pointer; transition:border-color .15s, background-color .15s}
-.bodies label i{width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(51,36,26,.3), inset 4px 4px 6px rgba(255,255,255,.25), inset -4px -4px 6px rgba(0,0,0,.2)}
-.bodies input:checked + label{border-color:var(--indigo); background:#fff}
-.bodies input:focus-visible + label{outline:3px solid var(--ember); outline-offset:2px}
+.pd-body fieldset{border:0; padding:0; margin:0 0 24px}
+.pd-body legend{font-size:14px; font-weight:700; margin-bottom:10px; padding:0}
+.pd-body legend span{font-weight:400; color:var(--ink-soft)}
 .pd-buy{display:flex; gap:12px; align-items:stretch}
 .pd-buy .qty{margin:0; height:56px}
 .pd-buy .qty button{height:54px; width:42px}
 .pd-buy .btn{flex:1}
 .pd-note{font-size:13px; color:var(--ink-soft); margin:14px 0 0!important}
-@media (max-width:760px){ .pd-grid{grid-template-columns:1fr} .pd-look{padding:20px} .pd-look svg{max-width:220px} .pd-body{padding:24px 20px} .pd-body h2{font-size:32px} }
-
-.toast{position:fixed; bottom:24px; left:50%; transform:translate(-50%, 20px); z-index:90; background:var(--kiln); color:var(--ivory); padding:12px 14px 12px 20px; border-radius:40px;
-  font-size:15px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; display:flex; gap:16px; align-items:center; white-space:nowrap; box-shadow:0 12px 30px rgba(28,18,13,.3)}
-html[dir="rtl"] .toast{padding:12px 20px 12px 14px}
+@media (max-width:760px){ .pd-grid{grid-template-columns:1fr} .pd-look{min-height:320px} .pd-body{padding:24px 20px} .pd-body h2{font-size:32px} }
+.toast{position:fixed; bottom:calc(24px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translate(-50%, 20px); z-index:90; background:var(--kiln); color:var(--ivory); padding-block:12px; padding-inline:20px 14px; border-radius:40px;
+  font-size:15px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; display:flex; gap:16px; align-items:center; max-width:calc(100vw - 32px); box-shadow:0 12px 30px rgba(28,18,13,.3)}
+.toast span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .toast.on{opacity:1; transform:translate(-50%,0); pointer-events:auto}
-.toast button{background:var(--ember); border:0; color:#2A1409; padding:7px 14px; border-radius:30px; font-size:13px; font-weight:800}
-
+.toast button{background:var(--ember); border:0; color:#2A1409; padding:7px 14px; border-radius:30px; font-size:13px; font-weight:800; white-space:nowrap}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important}
@@ -345,6 +361,7 @@ html[dir="rtl"] .toast{padding:12px 20px 12px 14px}
       <a href="#shop" data-i18n="nav_shop">المتجر</a>
       <a href="#craft" data-i18n="nav_craft">كيف نصنعها</a>
       <a href="#biz" data-i18n="nav_biz">للمقاهي والشركات</a>
+      <a href="#studio" data-i18n="nav_studio">شكّل قطعتك</a>
     </nav>
     <div class="tools">
       <button class="lang" id="langBtn" type="button" lang="en">English</button>
@@ -355,107 +372,148 @@ html[dir="rtl"] .toast{padding:12px 20px 12px 14px}
 
 <main id="top">
   <section class="hero" aria-labelledby="heroTitle">
-    <div class="wrap">
+    <div class="wrap main">
       <div>
         <h1 id="heroTitle"><span data-i18n="hero_l1">من طينِ أرضنا</span><span data-i18n="hero_l2">إلى مجلسك.</span></h1>
-        <p class="lede" data-i18n="hero_sub">فخّار سعودي يُشكَّل باليد في ورشتنا ببريدة، ويُفخَر على ٩٠٠ درجة: فناجيل، مباخر، صحون تمر وقطع للبيت، تصلك مغلّفة ضد الكسر إلى أي مدينة في المملكة.</p>
+        <p class="lede" data-i18n="hero_sub">فخّار سعودي يُشكَّل باليد في ورشتنا ببريدة، ويُفخَر على ٩٠٠ درجة.</p>
         <div class="ctas">
           <a class="btn btn-fire" href="#shop" data-i18n="cta_shop">تسوّق القطع</a>
-          <a class="btn btn-line" href="#biz" data-i18n="cta_biz">اطلب كميات لجهتك</a>
+          <a class="btn btn-line" href="#studio" data-i18n="cta_studio">شكّل قطعتك بيدك</a>
         </div>
       </div>
       <div class="stage">
-        <svg id="heroSvg" viewBox="0 0 480 560" role="img" aria-labelledby="heroSvgT"><title id="heroSvgT" data-i18n="hero_svg">جرّة تتشكّل على الدولاب ثم تُفخَر داخل الأتون</title></svg>
+        <div class="stage-box">
+          <svg id="heroSvg" viewBox="0 0 480 560" role="img" aria-labelledby="heroSvgT"><title id="heroSvgT">جرّة تتشكّل على الدولاب ثم تُفخَر داخل الأتون</title></svg>
+          <canvas id="heroGL" aria-hidden="true"></canvas>
+        </div>
         <div class="cap" aria-live="polite"><b id="stageText" data-stage="raw">طين نيّ</b><button class="replay" id="replay" type="button" hidden data-i18n="replay">شاهدها تتشكّل مجدداً</button></div>
       </div>
     </div>
-    <div class="wrap facts">
-      <ul>
-        <li><b data-i18n="f1h">توصيل لكل مدن المملكة</b><span data-i18n="f1">خلال ٢ إلى ٤ أيام عمل، ونفس اليوم داخل بريدة.</span></li>
-        <li><b data-i18n="f2h">شحن مجاني فوق ٣٠٠ ر.س</b><span data-i18n="f2">وتحتها ٢٥ ر.س للطلب كاملاً.</span></li>
-        <li><b data-i18n="f3h">نستبدل ما ينكسر بالشحن</b><span data-i18n="f3">صوّر القطعة خلال ٤٨ ساعة من الاستلام.</span></li>
-        <li><b data-i18n="f4h">صناعة سعودية بالكامل</b><span data-i18n="f4">من طين المنطقة إلى الأتون في ورشتنا.</span></li>
-      </ul>
+    <div class="wrap">
+      <div class="facts">
+        <ul>
+          <li><b data-i18n="f1h"></b><span data-i18n="f1"></span></li>
+          <li><b data-i18n="f2h"></b><span data-i18n="f2"></span></li>
+          <li><b data-i18n="f3h"></b><span data-i18n="f3"></span></li>
+          <li><b data-i18n="f4h"></b><span data-i18n="f4"></span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="shop sec" id="shop" aria-labelledby="shopTitle">
+  <section class="shop sec grain" id="shop" aria-labelledby="shopTitle">
     <div class="wrap">
       <div class="head">
         <div>
           <h2 id="shopTitle" data-i18n="shop_h">المتجر</h2>
-          <p data-i18n="shop_sub">كل قطعة في كَمّارها كما في المجلس النجدي. اضغط عليها لترى مقاساتها وتختار لون الطين.</p>
+          <p data-i18n="shop_sub"></p>
         </div>
         <div class="filters" role="group" id="filters"></div>
       </div>
-      <div class="wall" id="wall" aria-live="polite"></div>
-      <p class="note" data-i18n="shop_note">كل قطعة تختلف قليلاً عن رسمها هنا، في اللون وفي آثار الأصابع. هذا أثر اليد والنار.</p>
+      <div class="wall" id="wall"></div>
+      <p class="note" data-i18n="shop_note"></p>
     </div>
   </section>
 
-  <section class="craft sec" id="craft" aria-labelledby="craftTitle">
+  <section class="craft sec grain" id="craft" aria-labelledby="craftTitle">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <h2 id="craftTitle" data-i18n="craft_h">١٢ يوماً من الطين إلى بيتك</h2>
-          <p data-i18n="craft_sub">هذه حرارة القطعة في كل مرحلة من صنعها. مرّر على أي مرحلة لترى موضعها على المنحنى.</p>
-        </div>
-      </div>
+      <div class="head"><div>
+        <h2 id="craftTitle" data-i18n="craft_h">١٢ يوماً من الطين إلى بيتك</h2>
+        <p data-i18n="craft_sub"></p>
+      </div></div>
       <div class="craft-grid">
-        <figure class="chart" style="margin:0"><svg id="chart" viewBox="0 0 640 400" role="img" aria-labelledby="chartT"><title id="chartT" data-i18n="chart_t">منحنى حرارة القطعة خلال ١٢ يوماً، وتبلغ ذروتها ٩٠٠ درجة في اليوم العاشر</title></svg></figure>
+        <figure class="chart" style="margin:0"><svg id="chart" viewBox="0 0 640 400" role="img" aria-labelledby="chartT"><title id="chartT">منحنى الحرارة</title></svg></figure>
         <ol class="steps" id="steps"></ol>
       </div>
     </div>
   </section>
 
-  <section class="biz sec" id="biz" aria-labelledby="bizTitle">
+  <section class="biz sec grain" id="biz" aria-labelledby="bizTitle">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <h2 id="bizTitle" data-i18n="biz_h">للمقاهي والشركات</h2>
-          <p data-i18n="biz_sub">نصنع أواني التقديم والهدايا بالكمية التي تحتاجها، ويمكن أن نختم شعارك على قاعدة كل قطعة قبل الفخر.</p>
-        </div>
-      </div>
+      <div class="head"><div>
+        <h2 id="bizTitle" data-i18n="biz_h">للمقاهي والشركات</h2>
+        <p data-i18n="biz_sub"></p>
+      </div></div>
       <div class="biz-grid">
         <div>
           <div class="who">
-            <div><h3 data-i18n="who1h">المقاهي والمطاعم</h3><p data-i18n="who1">فناجيل وأكواب ودلال وصحون تمر بمقاسات ثابتة، تتحمّل غسالة الأطباق والاستخدام اليومي.</p></div>
-            <div><h3 data-i18n="who2h">الهدايا المؤسسية</h3><p data-i18n="who2">مباخر وأطقم قهوة في علب من ورق الكرتون المعاد تدويره، مع بطاقة باسم جهتك.</p></div>
+            <div><h3 data-i18n="who1h"></h3><p data-i18n="who1"></p></div>
+            <div><h3 data-i18n="who2h"></h3><p data-i18n="who2"></p></div>
           </div>
-          <table class="tiers">
-            <caption data-i18n="tiers_cap">أسعار الكميات</caption>
-            <thead><tr><th data-i18n="th1">الكمية</th><th data-i18n="th2">السعر</th><th data-i18n="th3">ما يشمله</th></tr></thead>
+          <div class="tbl"><table class="tiers">
+            <caption data-i18n="tiers_cap"></caption>
+            <thead><tr><th data-i18n="th1"></th><th data-i18n="th2"></th><th data-i18n="th3"></th></tr></thead>
             <tbody>
-              <tr><td data-i18n="t1a">من ٢٤ قطعة</td><td data-i18n="t1b">خصم ١٠٪</td><td data-i18n="t1c">أي قطعة من المتجر، بأي لون طين</td></tr>
-              <tr><td data-i18n="t2a">من ١٠٠ قطعة</td><td data-i18n="t2b">خصم ١٨٪</td><td data-i18n="t2c">ختم شعارك على القاعدة، وعيّنة قبل التنفيذ</td></tr>
-              <tr><td data-i18n="t3a">من ٥٠٠ قطعة</td><td data-i18n="t3b">سعر خاص</td><td data-i18n="t3c">شكل أو لون طين مصمّم لهويتك، ومدير طلب مخصّص</td></tr>
+              <tr><td data-i18n="t1a"></td><td data-i18n="t1b"></td><td data-i18n="t1c"></td></tr>
+              <tr><td data-i18n="t2a"></td><td data-i18n="t2b"></td><td data-i18n="t2c"></td></tr>
+              <tr><td data-i18n="t3a"></td><td data-i18n="t3b"></td><td data-i18n="t3c"></td></tr>
             </tbody>
-          </table>
-          <p class="lead" data-i18n="lead_note">مدة التنفيذ من ٣ إلى ٥ أسابيع حسب الكمية، لأن كل دفعة تحتاج ١٢ يوماً على الأقل بين التشكيل والفخر.</p>
+          </table></div>
+          <p class="lead" data-i18n="lead_note"></p>
         </div>
-
         <form class="quote" id="quote" novalidate>
-          <h3 data-i18n="q_h">اطلب عرض سعر</h3>
-          <p data-i18n="q_sub">نرد عليك خلال يوم عمل واحد على الجوال أو البريد.</p>
+          <h3 data-i18n="q_h"></h3>
+          <p data-i18n="q_sub"></p>
           <div class="fields">
-            <div class="field"><label for="qName" data-i18n="q_name">الاسم</label><input id="qName" autocomplete="name"><span class="err" id="qNameE"></span></div>
-            <div class="field"><label for="qOrg" data-i18n="q_org">اسم الجهة</label><input id="qOrg" autocomplete="organization"><span class="err" id="qOrgE"></span></div>
-            <div class="field"><label for="qPhone" data-i18n="q_phone">رقم الجوال</label><input id="qPhone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr"><span class="err" id="qPhoneE"></span></div>
-            <div class="field"><label for="qType" data-i18n="q_type">نوع الجهة</label>
-              <select id="qType"><option data-i18n="o_cafe">مقهى</option><option data-i18n="o_rest">مطعم</option><option data-i18n="o_corp">شركة</option><option data-i18n="o_gov">جهة حكومية</option><option data-i18n="o_event">مناسبة أو حفل</option></select></div>
-            <div class="field"><label for="qQty" data-i18n="q_qty">الكمية التقريبية</label><input id="qQty" type="number" min="24" step="1" inputmode="numeric" placeholder="100"><span class="err" id="qQtyE"></span></div>
-            <div class="field"><label for="qDate" data-i18n="q_date">متى تحتاجها؟</label><input id="qDate" type="date"></div>
-            <div class="field full"><label for="qMsg" data-i18n="q_msg">ما القطع التي تبحث عنها؟</label><textarea id="qMsg" data-i18n-ph="q_msg_ph" placeholder="مثال: ٢٠٠ فنجال أبيض و٢٠ دلّة للتقديم"></textarea></div>
-            <div class="field full"><label class="check"><input type="checkbox" id="qLogo"><span data-i18n="q_logo">أريد ختم شعار جهتي على القطع</span></label></div>
+            <div class="field"><label for="qName" data-i18n="q_name"></label><input id="qName" autocomplete="name"><span class="err" id="qNameE"></span></div>
+            <div class="field"><label for="qOrg" data-i18n="q_org"></label><input id="qOrg" autocomplete="organization"><span class="err" id="qOrgE"></span></div>
+            <div class="field"><label for="qPhone" data-i18n="q_phone"></label><input id="qPhone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr"><span class="err" id="qPhoneE"></span></div>
+            <div class="field"><label for="qType" data-i18n="q_type"></label>
+              <select id="qType"><option data-i18n="o_cafe"></option><option data-i18n="o_rest"></option><option data-i18n="o_corp"></option><option data-i18n="o_gov"></option><option data-i18n="o_event"></option></select></div>
+            <div class="field"><label for="qQty" data-i18n="q_qty"></label><input id="qQty" type="number" min="24" step="1" inputmode="numeric" placeholder="100"><span class="err" id="qQtyE"></span></div>
+            <div class="field"><label for="qDate" data-i18n="q_date"></label><input id="qDate" type="date"></div>
+            <div class="field full"><label for="qMsg" data-i18n="q_msg"></label><textarea id="qMsg" data-i18n-ph="q_msg_ph"></textarea></div>
+            <div class="field full"><label class="check"><input type="checkbox" id="qLogo"><span data-i18n="q_logo"></span></label></div>
           </div>
-          <button class="btn btn-fire btn-block" type="submit" data-i18n="q_send">أرسل طلب عرض السعر</button>
+          <button class="btn btn-fire btn-block" type="submit" data-i18n="q_send"></button>
           <div class="sent" role="status" tabindex="-1" id="sent">
-            <h3 data-i18n="sent_h">وصل طلب عرض السعر</h3>
-            <p data-i18n="sent_p">سنتواصل معك خلال يوم عمل بعرض مفصّل وصور للقطع المقترحة.</p>
-            <button type="button" class="btn btn-light btn-sm" id="newQuote" data-i18n="sent_again">أرسل طلباً آخر</button>
+            <h3 data-i18n="sent_h"></h3>
+            <p data-i18n="sent_p"></p>
+            <button type="button" class="btn btn-light btn-sm" id="newQuote" data-i18n="sent_again"></button>
           </div>
         </form>
       </div>
+    </div>
+  </section>
+
+  <section class="studio sec grain" id="studio" aria-labelledby="studioTitle">
+    <div class="wrap">
+      <div class="head"><div>
+        <h2 id="studioTitle" data-i18n="studio_h">شكّل قطعتك</h2>
+        <p data-i18n="studio_sub"></p>
+      </div></div>
+      <div class="studio-grid">
+        <div class="wheel-box" id="wheelBox" role="img" data-i18n-aria="wheel_aria">
+          <canvas id="wheelGL"></canvas>
+          <p class="wheel-hint" id="wheelHint"><b data-i18n="hint_h"></b><span data-i18n="hint_p"></span></p>
+          <div class="wheel-fail" id="wheelFail" hidden data-i18n="wheel_fail"></div>
+        </div>
+        <div class="panel">
+          <fieldset>
+            <legend data-i18n="shape_l"></legend>
+            <div class="shapes" id="shapes">
+              <button type="button" data-shape="jar" data-i18n="sh_jar"></button>
+              <button type="button" data-shape="vase" data-i18n="sh_vase"></button>
+              <button type="button" data-shape="bowl" data-i18n="sh_bowl"></button>
+              <button type="button" data-shape="lump" data-i18n="sh_lump"></button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="body_l"></legend>
+            <div class="bodies" id="studioBodies"></div>
+          </fieldset>
+          <div class="name-field">
+            <label for="pieceName" data-i18n="name_l"></label>
+            <input id="pieceName" maxlength="24" autocomplete="given-name">
+            <span class="name-err" id="pieceNameE"></span>
+          </div>
+          <button class="btn btn-indigo btn-block" type="button" id="savePiece" data-i18n="save_piece"></button>
+          <p class="studio-msg" id="studioMsg" role="status"></p>
+        </div>
+      </div>
+      <div class="gal-head"><h3 id="galTitle"></h3><p id="galMeta"></p></div>
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <p class="gal-note" id="galNote" hidden data-i18n="gal_local"></p>
     </div>
   </section>
 </main>
@@ -463,54 +521,54 @@ html[dir="rtl"] .toast{padding:12px 20px 12px 14px}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><div class="big" data-i18n="brand">أتون</div><p data-i18n="foot_about">ورشة فخّار في بريدة. نشكّل كل قطعة على الدولاب ونفخرها في أتون يعمل بالغاز على ٩٠٠ درجة.</p></div>
-      <div><h4 data-i18n="fh1">المتجر</h4><ul>
-        <li><a href="#shop" data-filter="coffee" data-i18n="c_coffee">القهوة</a></li>
-        <li><a href="#shop" data-filter="incense" data-i18n="c_incense">البخور</a></li>
-        <li><a href="#shop" data-filter="dates" data-i18n="c_dates">التمر والتقديم</a></li>
-        <li><a href="#shop" data-filter="home" data-i18n="c_home">للبيت</a></li></ul></div>
-      <div><h4 data-i18n="fh2">الطلبات</h4><ul>
-        <li><a href="#biz" data-i18n="fl_biz">طلبات الجملة</a></li>
-        <li><a href="#" data-i18n="fl_ship">الشحن والتوصيل</a></li>
-        <li><a href="#" data-i18n="fl_return">الاستبدال والكسر</a></li>
-        <li><a href="#" data-i18n="fl_care">العناية بالفخّار</a></li></ul></div>
-      <div><h4 data-i18n="fh3">تواصل معنا</h4><ul>
-        <li><a href="#" data-i18n="fl_wa">واتساب الورشة</a></li>
-        <li><a href="#" data-i18n="fl_visit">زيارة الورشة في بريدة</a></li>
-        <li><a href="#" data-i18n="fl_ig">إنستغرام</a></li></ul></div>
+      <div><div class="big" data-i18n="brand">أتون</div><p data-i18n="foot_about"></p></div>
+      <div><h4 data-i18n="fh1"></h4><ul>
+        <li><a href="#shop" data-filter="coffee" data-i18n="c_coffee"></a></li>
+        <li><a href="#shop" data-filter="incense" data-i18n="c_incense"></a></li>
+        <li><a href="#shop" data-filter="dates" data-i18n="c_dates"></a></li>
+        <li><a href="#shop" data-filter="home" data-i18n="c_home"></a></li></ul></div>
+      <div><h4 data-i18n="fh2"></h4><ul>
+        <li><a href="#biz" data-i18n="fl_biz"></a></li>
+        <li><a href="#studio" data-i18n="nav_studio"></a></li>
+        <li><a href="#" data-i18n="fl_ship"></a></li>
+        <li><a href="#" data-i18n="fl_return"></a></li></ul></div>
+      <div><h4 data-i18n="fh3"></h4><ul>
+        <li><a href="#" data-i18n="fl_wa"></a></li>
+        <li><a href="#" data-i18n="fl_visit"></a></li>
+        <li><a href="#" data-i18n="fl_ig"></a></li></ul></div>
     </div>
-    <div class="legal"><span data-i18n="legal1">الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة ١٥٪.</span><span data-i18n="legal2">© ٢٠٢٦ أتون للفخّار</span></div>
+    <div class="legal"><span data-i18n="legal1"></span><span data-i18n="legal2"></span></div>
   </div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerT">
-  <header><h2 id="drawerT" data-i18n="cart_h">سلة التسوق</h2><button class="x" id="closeCart" type="button" data-i18n-aria="close" aria-label="إغلاق">✕</button></header>
+  <header><h2 id="drawerT" data-i18n="cart_h"></h2><button class="x" id="closeCart" type="button" data-i18n-aria="close" aria-label="إغلاق">✕</button></header>
   <div class="lines" id="lines"></div>
   <div class="sum" id="sum"></div>
 </aside>
 <dialog class="pd" id="pd" aria-labelledby="pdT"></dialog>
-<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastBtn" data-i18n="view_cart">اعرض السلة</button></div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastBtn" data-i18n="view_cart"></button></div>
 
 <script>
 (() => {
-/* ================= i18n ================= */
-const T = {
+/* ============================================================ i18n */
+const T={
 ar:{
-  skip:"انتقل إلى المتجر", brand:"أتون", brand_sub:"فخّار سعودي<br>من بريدة", title:"أتون | فخّار سعودي من بريدة", nav_l:"الأقسام", filters_l:"تصفية حسب الاستخدام",
-  nav_shop:"المتجر", nav_craft:"كيف نصنعها", nav_biz:"للمقاهي والشركات", cart:"السلة", lang:"English",
+  skip:"انتقل إلى المتجر", brand:"أتون", brand_sub:"فخّار سعودي<br>من بريدة", title:"أتون للفخّار", nav_l:"الأقسام", filters_l:"تصفية حسب الاستخدام",
+  nav_shop:"المتجر", nav_craft:"كيف نصنعها", nav_biz:"للمقاهي والشركات", nav_studio:"شكّل قطعتك", cart:"السلة", lang:"English",
   hero_l1:"من طينِ أرضنا", hero_l2:"إلى مجلسك.",
   hero_sub:"فخّار سعودي يُشكَّل باليد في ورشتنا ببريدة، ويُفخَر على ٩٠٠ درجة: فناجيل، مباخر، صحون تمر وقطع للبيت، تصلك مغلّفة ضد الكسر إلى أي مدينة في المملكة.",
-  cta_shop:"تسوّق القطع", cta_biz:"اطلب كميات لجهتك", hero_svg:"جرّة تتشكّل على الدولاب ثم تُفخَر داخل الأتون",
+  cta_shop:"تسوّق القطع", cta_studio:"شكّل قطعتك بيدك", hero_svg:"جرّة تتشكّل على الدولاب ثم تُفخَر داخل الأتون",
   st_raw:"طين نيّ", st_wheel:"على الدولاب", st_kiln:"في الأتون، ٩٠٠ درجة", st_done:"جرّة مفخورة", replay:"شاهدها تتشكّل مجدداً",
   f1h:"توصيل لكل مدن المملكة", f1:"خلال ٢ إلى ٤ أيام عمل، ونفس اليوم داخل بريدة.",
   f2h:"شحن مجاني فوق ٣٠٠ ر.س", f2:"وتحتها ٢٥ ر.س للطلب كاملاً.",
   f3h:"نستبدل ما ينكسر بالشحن", f3:"صوّر القطعة خلال ٤٨ ساعة من الاستلام.",
   f4h:"صناعة سعودية بالكامل", f4:"من طين المنطقة إلى الأتون في ورشتنا.",
-  shop_h:"المتجر", shop_sub:"كل قطعة في كَمّارها كما في المجلس النجدي. اضغط عليها لترى مقاساتها وتختار لون الطين.",
-  shop_note:"كل قطعة تختلف قليلاً عن رسمها هنا، في اللون وفي آثار الأصابع. هذا أثر اليد والنار.",
+  shop_h:"المتجر", shop_sub:"كل قطعة في كَمّارها كما في المجلس النجدي. اضغط عليها لتدوّرها بيدك وتختار لون الطين.",
+  shop_note:"كل قطعة تختلف قليلاً عن صورتها هنا، في اللون وفي آثار الأصابع. هذا أثر اليد والنار.",
   c_all:"الكل", c_coffee:"القهوة", c_incense:"البخور", c_dates:"التمر والتقديم", c_home:"للبيت",
-  add:"أضف للسلة", added:"أُضيفت إلى السلة", view_cart:"اعرض السلة", bodies_n:"ألوان الطين المتوفرة", sar:"ر.س",
+  add:"أضف للسلة", added:"أُضيفت إلى السلة", view_cart:"اعرض السلة", bodies_n:"ألوان الطين المتوفرة",
   empty_cat:"لا توجد قطع في هذا القسم حالياً. اختر «الكل» لترى المتجر كاملاً.",
   craft_h:"١٢ يوماً من الطين إلى بيتك", craft_sub:"هذه حرارة القطعة في كل مرحلة من صنعها. مرّر على أي مرحلة لترى موضعها على المنحنى.",
   chart_t:"منحنى حرارة القطعة خلال ١٢ يوماً، وتبلغ ذروتها ٩٠٠ درجة في اليوم العاشر", day:"اليوم", deg:"°م",
@@ -529,8 +587,21 @@ ar:{
   q_send:"أرسل طلب عرض السعر", sent_h:"وصل طلب عرض السعر", sent_p:"سنتواصل معك خلال يوم عمل بعرض مفصّل وصور للقطع المقترحة.", sent_again:"أرسل طلباً آخر",
   e_name:"اكتب اسمك حتى نعرف بمن نتصل.", e_org:"اكتب اسم المقهى أو الشركة أو الجهة.",
   e_phone:"اكتب رقم جوال سعودي من ١٠ أرقام يبدأ بـ ٠٥.", e_qty:"طلبات الجملة تبدأ من ٢٤ قطعة. للكميات الأقل اطلب من المتجر مباشرة.",
+  studio_h:"شكّل قطعتك", studio_sub:"الطين يدور أمامك على الدولاب. اسحب إصبعك على جانبه: للداخل فيرتفع ويضيق، وللخارج فيتّسع. حين تعجبك القطعة اكتب اسمك وضعها في معرض هذا الشهر.",
+  wheel_aria:"دولاب فخّار تفاعلي: اسحب على الطين لتشكيله، أو اختر شكلاً جاهزاً من الأزرار", hint_h:"اسحب على جانب الطين", hint_p:"للداخل ليرتفع، وللخارج ليتّسع",
+  wheel_fail:"يحتاج الدولاب متصفحاً يدعم الرسم ثلاثي الأبعاد (WebGL).",
+  shape_l:"ابدأ من شكل جاهز", sh_jar:"جرّة", sh_vase:"مزهرية", sh_bowl:"زبدية", sh_lump:"كتلة طين جديدة",
+  name_l:"اسمك كما سيظهر تحت القطعة", save_piece:"أضف قطعتي إلى معرض الشهر",
+  e_pname:"اكتب اسمك ليظهر تحت قطعتك.", saved:"أُضيفت قطعتك إلى معرض الشهر.", saving:"نضيف قطعتك…",
+  e_limit:"أضفت ٦ قطع هذا الشهر، وهو الحد لكل زائر. يمكنك إضافة المزيد في أول الشهر القادم.",
+  e_perm:"لا تملك صلاحية الإضافة إلى المعرض. اطلب من صاحب الموقع صلاحية المشاركة.",
+  e_signin:"سجّل الدخول لتضيف قطعتك إلى المعرض.", e_full:"المعرض ممتلئ هذا الشهر.", e_save:"لم تُحفَظ القطعة بسبب انقطاع الاتصال. حاول مرة أخرى.",
+  gal_title:"معرض {m}", gal_meta:"{n} شكّلها زوّارنا. يبدأ معرض جديد في {d}.", gal_meta0:"يبدأ معرض جديد في {d}.",
+  gal_empty:"لم يشكّل أحد قطعة هذا الشهر بعد. شكّل قطعتك فوق وكن أول اسم في المعرض.", gal_loading:"نحمّل قطع هذا الشهر…", gal_slow:"لم نصل إلى المعرض بعد. تظهر القطع حين يعود الاتصال.",
+  gal_local:"تُحفظ القطع في هذه النسخة داخل متصفحك فقط. في الموقع المنشور يرى كل الزوار المعرض نفسه.",
+  piece_n:{one:"قطعة واحدة", two:"قطعتان", few:"{n} قطع", many:"{n} قطعة"},
   foot_about:"ورشة فخّار في بريدة. نشكّل كل قطعة على الدولاب ونفخرها في أتون يعمل بالغاز على ٩٠٠ درجة.",
-  fh1:"المتجر", fh2:"الطلبات", fh3:"تواصل معنا", fl_biz:"طلبات الجملة", fl_ship:"الشحن والتوصيل", fl_return:"الاستبدال والكسر", fl_care:"العناية بالفخّار",
+  fh1:"المتجر", fh2:"الطلبات", fh3:"تواصل معنا", fl_biz:"طلبات الجملة", fl_ship:"الشحن والتوصيل", fl_return:"الاستبدال والكسر",
   fl_wa:"واتساب الورشة", fl_visit:"زيارة الورشة في بريدة", fl_ig:"إنستغرام",
   legal1:"الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة ١٥٪.", legal2:"© ٢٠٢٦ أتون للفخّار",
   cart_h:"سلة التسوق", close:"إغلاق", cart_empty_h:"السلة فارغة", cart_empty_p:"أضف قطعة من المتجر وستظهر هنا.", cart_empty_cta:"تصفّح المتجر",
@@ -538,24 +609,24 @@ ar:{
   ship_left:"أضف قطعاً بقيمة {x} ليصبح الشحن مجانياً.", ship_ok:"شحنك مجاني.",
   checkout:"إتمام الطلب", pay:"ادفع بمدى أو Apple Pay أو STC Pay، أو قسّم المبلغ على ٤ دفعات مع تابي.",
   checkout_msg:"هذه نسخة تصميم، والدفع غير مفعّل فيها بعد.",
-  remove:"احذف", dec:"أنقص الكمية", inc:"زد الكمية", qty:"الكمية",
+  remove:"احذف", dec:"أنقص الكمية", inc:"زد الكمية", qty:"الكمية", drag:"اسحب لتدوير القطعة",
   body_l:"لون الطين", buy_note:"تُشحن خلال يومي عمل. القطع المصنوعة حسب الطلب تحتاج ١٢ يوماً."
 },
 en:{
-  skip:"Skip to shop", brand:"Atoon", brand_sub:"Saudi pottery<br>from Buraidah", title:"Atoon | Saudi pottery from Buraidah", nav_l:"Sections", filters_l:"Filter by use",
-  nav_shop:"Shop", nav_craft:"How we make it", nav_biz:"For cafés & companies", cart:"Cart", lang:"العربية",
+  skip:"Skip to shop", brand:"Atoon", brand_sub:"Saudi pottery<br>from Buraidah", title:"Atoon Pottery", nav_l:"Sections", filters_l:"Filter by use",
+  nav_shop:"Shop", nav_craft:"How we make it", nav_biz:"For cafés & companies", nav_studio:"Shape your piece", cart:"Cart", lang:"العربية",
   hero_l1:"From our soil", hero_l2:"to your majlis.",
   hero_sub:"Saudi pottery thrown by hand in our Buraidah workshop and fired at 900°C: coffee cups, incense burners, date plates and pieces for the home, packed against breakage and delivered anywhere in the Kingdom.",
-  cta_shop:"Shop the pieces", cta_biz:"Order for your business", hero_svg:"A jar thrown on the wheel, then fired inside the kiln",
+  cta_shop:"Shop the pieces", cta_studio:"Shape a piece yourself", hero_svg:"A jar thrown on the wheel, then fired inside the kiln",
   st_raw:"Raw clay", st_wheel:"On the wheel", st_kiln:"In the kiln, 900°C", st_done:"Fired jar", replay:"Watch it take shape again",
   f1h:"Delivery across Saudi Arabia", f1:"In 2 to 4 working days, same day within Buraidah.",
   f2h:"Free shipping over SAR 300", f2:"Below that, SAR 25 for the whole order.",
   f3h:"Broken in transit? We replace it", f3:"Send a photo within 48 hours of delivery.",
   f4h:"Made entirely in Saudi Arabia", f4:"From local clay to the kiln in our workshop.",
-  shop_h:"Shop", shop_sub:"Each piece sits in its kammar, the wall niche of a Najdi majlis. Open one to see its size and choose a clay colour.",
-  shop_note:"Each piece differs a little from its drawing here, in colour and in finger marks. That is the trace of hand and fire.",
+  shop_h:"Shop", shop_sub:"Each piece sits in its kammar, the wall niche of a Najdi majlis. Open one to turn it in your hand and choose a clay colour.",
+  shop_note:"Each piece differs a little from its picture here, in colour and in finger marks. That is the trace of hand and fire.",
   c_all:"All", c_coffee:"Coffee", c_incense:"Incense", c_dates:"Dates & serving", c_home:"Home",
-  add:"Add to cart", added:"Added to cart", view_cart:"View cart", bodies_n:"Available clay colours", sar:"SAR",
+  add:"Add to cart", added:"Added to cart", view_cart:"View cart", bodies_n:"Available clay colours",
   empty_cat:"Nothing in this category right now. Choose All to see the whole shop.",
   craft_h:"12 days from clay to your home", craft_sub:"This is the temperature of a piece at each stage of making. Hover over a stage to see it on the curve.",
   chart_t:"Temperature of a piece over 12 days, peaking at 900°C on day 10", day:"Day", deg:"°C",
@@ -574,8 +645,21 @@ en:{
   q_send:"Send quote request", sent_h:"Quote request received", sent_p:"We'll contact you within one working day with a detailed quote and photos of suggested pieces.", sent_again:"Send another request",
   e_name:"Enter your name so we know who to call.", e_org:"Enter the name of your café, company or organisation.",
   e_phone:"Enter a 10-digit Saudi mobile number starting with 05.", e_qty:"Wholesale orders start at 24 pieces. For fewer, order from the shop directly.",
+  studio_h:"Shape your piece", studio_sub:"The clay is turning on the wheel in front of you. Drag along its side: inward and it rises and narrows, outward and it widens. When you like it, add your name and put it in this month's gallery.",
+  wheel_aria:"Interactive potter's wheel: drag on the clay to shape it, or pick a starting shape from the buttons", hint_h:"Drag along the side of the clay", hint_p:"Inward to raise it, outward to widen it",
+  wheel_fail:"The wheel needs a browser that supports 3D graphics (WebGL).",
+  shape_l:"Start from a shape", sh_jar:"Jar", sh_vase:"Vase", sh_bowl:"Bowl", sh_lump:"Fresh lump of clay",
+  name_l:"Your name, as it will appear under the piece", save_piece:"Add my piece to this month's gallery",
+  e_pname:"Enter your name so it can appear under your piece.", saved:"Your piece is in this month's gallery.", saving:"Adding your piece…",
+  e_limit:"You've added 6 pieces this month, the limit per visitor. You can add more at the start of next month.",
+  e_perm:"You don't have permission to add to the gallery. Ask the site owner for contributor access.",
+  e_signin:"Sign in to add your piece to the gallery.", e_full:"The gallery is full this month.", e_save:"The piece wasn't saved because the connection dropped. Try again.",
+  gal_title:"{m} gallery", gal_meta:"{n} shaped by our visitors. A new gallery starts on {d}.", gal_meta0:"A new gallery starts on {d}.",
+  gal_empty:"Nobody has shaped a piece this month yet. Shape yours above and be the first name in the gallery.", gal_loading:"Loading this month's pieces…", gal_slow:"We can't reach the gallery yet. Pieces will appear when the connection returns.",
+  gal_local:"In this copy, pieces are saved in your browser only. On the published site every visitor sees the same gallery.",
+  piece_n:{one:"1 piece", two:"2 pieces", few:"{n} pieces", many:"{n} pieces"},
   foot_about:"A pottery workshop in Buraidah. We throw every piece on the wheel and fire it in a gas kiln at 900°C.",
-  fh1:"Shop", fh2:"Orders", fh3:"Contact", fl_biz:"Wholesale orders", fl_ship:"Shipping & delivery", fl_return:"Replacements & breakage", fl_care:"Caring for pottery",
+  fh1:"Shop", fh2:"Orders", fh3:"Contact", fl_biz:"Wholesale orders", fl_ship:"Shipping & delivery", fl_return:"Replacements & breakage",
   fl_wa:"Workshop WhatsApp", fl_visit:"Visit the workshop in Buraidah", fl_ig:"Instagram",
   legal1:"Prices in Saudi riyals, including 15% VAT.", legal2:"© 2026 Atoon Pottery",
   cart_h:"Your cart", close:"Close", cart_empty_h:"Your cart is empty", cart_empty_p:"Add a piece from the shop and it will appear here.", cart_empty_cta:"Browse the shop",
@@ -583,175 +667,65 @@ en:{
   ship_left:"Add {x} more for free shipping.", ship_ok:"Your shipping is free.",
   checkout:"Check out", pay:"Pay with mada, Apple Pay or STC Pay, or split it into 4 payments with Tabby.",
   checkout_msg:"This is a design prototype; payment isn't connected yet.",
-  remove:"Remove", dec:"Decrease quantity", inc:"Increase quantity", qty:"Quantity",
+  remove:"Remove", dec:"Decrease quantity", inc:"Increase quantity", qty:"Quantity", drag:"Drag to turn the piece",
   body_l:"Clay colour", buy_note:"Ships within 2 working days. Made-to-order pieces take 12 days."
 }};
 let lang='ar';
 try{ lang=localStorage.getItem('atoon-lang')||'ar'; }catch(e){}
+if(!T[lang]) lang='ar';
 const t=k=>(T[lang][k] ?? T.ar[k] ?? k);
 const num=x=>x.toLocaleString(lang==='ar'?'ar-SA':'en-US',{maximumFractionDigits:1});
 const money=x=>lang==='ar'?`${num(x)} ر.س`:`SAR ${num(x)}`;
 const moneyH=x=>lang==='ar'?`${num(x)} <small>ر.س</small>`:`<small>SAR</small> ${num(x)}`;
 const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ================= Clay renderer ================= */
+/* ============================================================ data */
 const BODIES={
-  red:   {c:'#B0532E', g:.22, ar:'طين أحمر', en:'Red clay'},
-  smoke: {c:'#3B312D', g:.34, ar:'مدخّن', en:'Smoke-fired'},
-  white: {c:'#EEE4D2', g:.26, ar:'بطانة بيضاء', en:'White slip'},
-  indigo:{c:'#2A4383', g:.55, ar:'مزجّج نيلي', en:'Indigo glaze'}
+  red:   {c:'#B25A35', ar:'طين أحمر', en:'Red clay'},
+  smoke: {c:'#3B312D', ar:'مدخّن', en:'Smoke-fired'},
+  white: {c:'#EEE4D2', ar:'بطانة بيضاء', en:'White slip'},
+  indigo:{c:'#2A4383', ar:'مزجّج نيلي', en:'Indigo glaze'}
 };
-const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const rgb2hex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
-const shade=(h,f)=>{ const c=hex2rgb(h); return rgb2hex(f<1?c.map(v=>v*f):c.map(v=>v+(255-v)*(f-1))); };
-const mix=(a,b,k)=>{ const A=hex2rgb(a),B=hex2rgb(b); return rgb2hex(A.map((v,i)=>v+(B[i]-v)*k)); };
-let uid=0;
-const f1=v=>v.toFixed(1);
-function curve(pts){
-  let d='';
-  for(let i=0;i<pts.length-1;i++){
-    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
-    d+=`C${f1(p1[0]+(p2[0]-p0[0])/6)} ${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)} ${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])} ${f1(p2[1])}`;
-  }
-  return d;
-}
-/* A wheel-thrown body from a half profile [[y, radius], ...], rim to foot */
-function lathe(prof,o={}){
-  const cx=o.cx??100, c=o.color, tilt=o.tilt??.17, id='v'+(++uid), gloss=o.gloss??.24, n=prof.length;
-  const R=prof.map(([y,r])=>[cx+r,y]), L=prof.map(([y,r])=>[cx-r,y]).reverse();
-  const d=`M${f1(R[0][0])} ${f1(R[0][1])}${curve(R)}L${f1(L[0][0])} ${f1(L[0][1])}${curve(L)}Z`;
-  const top=prof[0][0], bot=prof[n-1][0], foot=prof[n-1][1], rmax=Math.max(...prof.map(p=>p[1])), H=bot-top||1;
-  // light from the upper left: surfaces facing up catch light, undersides fall into shade
-  let vs='';
-  prof.forEach(([y,r],i)=>{ const a=prof[Math.max(0,i-1)], b=prof[Math.min(n-1,i+1)];
-    const sl=(b[1]-a[1])/((b[0]-a[0])||1), op=Math.min(.5,Math.abs(sl)*.42);
-    vs+=`<stop offset="${((y-top)/H).toFixed(3)}" stop-color="${sl>0?'#fff8ea':'#120804'}" stop-opacity="${(sl>0?op*.35:op).toFixed(3)}"/>`; });
-  vs+=`<stop offset="1" stop-color="#120804" stop-opacity=".42"/>`;
-  const SL=prof.map(([y,r])=>[cx-r*.6,y]), SR=prof.map(([y,r])=>[cx-r*.46,y]).reverse();
-  const spec=`M${f1(SL[0][0])} ${f1(SL[0][1]+3)}${curve(SL)}L${f1(SR[0][0])} ${f1(SR[0][1])}${curve(SR)}Z`;
-  let s=`<defs>
-    <linearGradient id="${id}h" x1="0" x2="1">
-      <stop offset="0" stop-color="${shade(c,.36)}"/><stop offset=".1" stop-color="${shade(c,.55)}"/><stop offset=".28" stop-color="${shade(c,1.1)}"/>
-      <stop offset=".42" stop-color="${shade(c,1.02)}"/><stop offset=".64" stop-color="${shade(c,.8)}"/><stop offset=".86" stop-color="${shade(c,.54)}"/><stop offset="1" stop-color="${shade(c,.4)}"/></linearGradient>
-    <linearGradient id="${id}v" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${top}" y2="${bot}">${vs}</linearGradient>
-    <linearGradient id="${id}i" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${shade(c,.72)}"/><stop offset=".55" stop-color="${shade(c,.34)}"/><stop offset="1" stop-color="${shade(c,.2)}"/></linearGradient>
-    <clipPath id="${id}c"><path d="${d}"/></clipPath>
-    <filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(rmax*.05+1).toFixed(1)}"/></filter>
-    <filter id="${id}s" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="${(foot*.12+2).toFixed(1)}"/></filter>
-    ${o.grain!==false?`<filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${o.gf||.9}" numOctaves="2" seed="${uid%9}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 1.1 -.35"/></filter>`:''}
-    ${o.rimLight?`<linearGradient id="${id}r" x1="0" x2="1"><stop offset="0" stop-color="${o.rimLight}" stop-opacity=".85"/><stop offset=".16" stop-color="${o.rimLight}" stop-opacity="0"/><stop offset=".8" stop-color="${o.rimLight}" stop-opacity="0"/><stop offset="1" stop-color="${o.rimLight}" stop-opacity=".95"/></linearGradient>`:''}
-  </defs>`;
-  if(o.shadow!==false){
-    s+=`<ellipse cx="${cx}" cy="${bot+1}" rx="${f1(foot*2.1)}" ry="${f1(Math.max(5,foot*.26))}" fill="#1A0E08" opacity="${o.shadowOp??.28}" filter="url(#${id}s)"/>`;
-    s+=`<ellipse cx="${cx}" cy="${bot}" rx="${f1(foot*1.08)}" ry="${f1(Math.max(2.5,foot*.11))}" fill="#1A0E08" opacity=".55" filter="url(#${id}b)"/>`;
-  }
-  s+=`<path d="${d}" fill="url(#${id}h)"/><g clip-path="url(#${id}c)">`;
-  s+=`<rect x="${cx-rmax-4}" y="${top-4}" width="${rmax*2+8}" height="${H+8}" fill="url(#${id}v)"/>`;
-  if(o.rings!==false){
-    const g=o.ringGap||10;
-    for(let y=top+12;y<bot-5;y+=g){
-      const p=`M${f1(cx-rmax-2)} ${f1(y)}A${f1(rmax+2)} ${f1((rmax+2)*tilt)} 0 0 0 ${f1(cx+rmax+2)} ${f1(y)}`;
-      s+=`<path d="${p}" fill="none" stroke="#1A0E08" stroke-width="1.1" opacity=".13"/><path d="${p}" transform="translate(0 1.4)" fill="none" stroke="#fff6e6" stroke-width=".9" opacity=".08"/>`;
-    }
-  }
-  if(o.inside) s+=o.inside;
-  if(o.grain!==false) s+=`<rect x="${cx-rmax-4}" y="${top-4}" width="${rmax*2+8}" height="${H+8}" filter="url(#${id}n)" opacity="${o.grainOp??.55}"/>`;
-  s+=`<path d="${spec}" fill="#fffaf0" opacity="${gloss}" filter="url(#${id}b)"/>`;
-  if(o.rimLight) s+=`<rect x="${cx-rmax-4}" y="${top-4}" width="${rmax*2+8}" height="${H+8}" fill="url(#${id}r)" opacity="${o.rimOp??1}" style="mix-blend-mode:screen"/>`;
-  s+=`</g>`;
-  if(o.rim!==false){
-    const r0=prof[0][1], ry=r0*tilt, lip=Math.max(1.6,r0*.075);
-    s+=`<ellipse cx="${cx}" cy="${top}" rx="${f1(r0)}" ry="${f1(ry)}" fill="${shade(c,1.14)}"/>`;
-    s+=`<ellipse cx="${cx}" cy="${f1(top+ry*.1)}" rx="${f1(r0-lip)}" ry="${f1(ry-lip*tilt*1.1)}" fill="${o.fill||`url(#${id}i)`}"/>`;
-    if(o.fill) s+=`<ellipse cx="${f1(cx-r0*.15)}" cy="${f1(top+ry*.05)}" rx="${f1(r0*.35)}" ry="${f1(ry*.25)}" fill="#fff" opacity=".18"/>`;
-  }
-  return s+(o.extra||'');
-}
-const yo=(p,dy,k=1)=>p.map(([y,r])=>[y*k+dy,r*k]);
-const sv=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
-
-const DRAW={
-  finjan(c,g){
-    const cup=[[0,26],[3,25],[16,23],[30,17],[38,14],[42,14]];
-    const one=(cx,dy,k,fill)=>lathe(yo(cup,dy,k),{cx,color:c,gloss:g,tilt:.3,ringGap:8,fill,gf:1.3});
-    return sv(200,240, one(58,128,1.0)+one(142,128,1.0)+one(100,148,1.3,'#C99A3A'));
-  },
-  dallah(c,g){
-    const body=[[56,9],[62,12],[80,15],[98,19],[108,30],[118,25],[140,27],[170,40],[196,46],[212,44],[222,40]];
-    return sv(200,240,
-      `<path d="M79 160C66 140 56 112 36 82L26 70L40 72C54 96 68 122 86 140Z" fill="${shade(c,.7)}"/><path d="M40 72L26 70L33 80Z" fill="${shade(c,1.1)}"/>`+
-      lathe(body,{color:c,gloss:g,rim:false})+
-      `<path d="M125 108C162 112 164 168 136 190" fill="none" stroke="${shade(c,.5)}" stroke-width="8" stroke-linecap="round"/><path d="M127 106C158 112 160 162 136 186" fill="none" stroke="${shade(c,1.05)}" stroke-width="2" stroke-linecap="round" opacity=".5"/>`+
-      `<circle cx="100" cy="50" r="7" fill="${shade(c,.9)}"/><circle cx="98" cy="48" r="2.6" fill="#fff" opacity=".35"/>`);
-  },
-  mabkhara(c,g){
-    const p=[[96,52],[104,50],[122,36],[138,16],[156,13],[176,16],[196,32],[212,46],[222,46]];
-    const tri=[]; for(let k=-3;k<=3;k++){ const a=k*.42, x=100+Math.sin(a)*40, w=8*Math.cos(a); tri.push(`<path d="M${f1(x-w)} 128L${f1(x)} 112L${f1(x+w)} 128Z" fill="#1A0E08" opacity=".8"/><path d="M${f1(x-w*.5)} 127L${f1(x)} 119L${f1(x+w*.5)} 127Z" fill="#E8692A" opacity=".55"/>`); }
-    return sv(200,240,
-      `<path d="M96 88C88 70 104 60 96 42S100 22 94 8" fill="none" stroke="#8A7A6A" stroke-width="2.2" opacity=".4" stroke-linecap="round"/><path d="M108 86C114 72 104 64 110 50" fill="none" stroke="#8A7A6A" stroke-width="1.6" opacity=".3" stroke-linecap="round"/>`+
-      lathe(p,{color:c,gloss:g,tilt:.24,fill:'#3A160A',inside:tri.join('')})+
-      `<ellipse cx="100" cy="97" rx="27" ry="6" fill="#B8441A"/><ellipse cx="97" cy="96" rx="12" ry="3" fill="#F49A3A"/><ellipse cx="95" cy="95.5" rx="5" ry="1.4" fill="#FFE0A0"/>`);
-  },
-  plate(c,g){
-    const p=[[150,88],[156,86],[174,68],[186,48],[194,46]];
-    const dates=[[-34,0,-18],[-12,-6,10],[12,-2,-6],[34,2,16],[0,8,4],[-20,10,-30],[22,12,24]]
-      .map(([dx,dy,a])=>`<g transform="translate(${100+dx} ${150+dy}) rotate(${a})"><ellipse rx="13" ry="6.6" fill="#4A2010"/><ellipse rx="13" ry="6.6" fill="none" stroke="#2A1006" stroke-width=".8"/><ellipse rx="8" ry="2" cy="-2.6" fill="#9A5A2A" opacity=".75"/></g>`).join('');
-    return sv(200,240, lathe(p,{color:c,gloss:g,tilt:.36})+dates);
-  },
-  hibb(c,g){
-    const p=[[44,30],[50,27],[62,29],[90,52],[128,66],[166,62],[196,46],[214,34],[222,32]];
-    return sv(200,240, lathe(p,{color:c,gloss:g})+
-      `<path d="M64 74C52 78 52 96 62 100" fill="none" stroke="${shade(c,.55)}" stroke-width="6.5" stroke-linecap="round"/><path d="M136 74C148 78 148 96 138 100" fill="none" stroke="${shade(c,.45)}" stroke-width="6.5" stroke-linecap="round"/>`);
-  },
-  taqa(c,g){
-    const p=[[34,24],[40,21],[64,24],[100,40],[146,52],[184,48],[208,38],[222,34]];
-    const tri=[];
-    [[118,140,9,51],[146,162,6.5,50]].forEach(([y1,y2,w0,r],row)=>{ for(let k=-4;k<=4;k++){ const a=(k+(row?.5:0))*.36; if(Math.abs(a)>1.35) continue;
-      const x=100+Math.sin(a)*r, w=w0*Math.cos(a); tri.push(`<path d="M${f1(x-w)} ${y2}L${f1(x)} ${y1}L${f1(x+w)} ${y2}Z" fill="#1A0E08" opacity=".78"/>`); }});
-    return sv(200,240, lathe(p,{color:c,gloss:g,inside:tri.join('')}));
-  },
-  cup(c,g){
-    const p=[[112,40],[118,39],[160,38],[198,34],[216,29],[222,28]];
-    return sv(200,240,
-      `<path d="M136 136C176 132 178 196 132 196" fill="none" stroke="${shade(c,.55)}" stroke-width="10" stroke-linecap="round"/><path d="M138 134C172 132 174 190 134 192" fill="none" stroke="${shade(c,1.1)}" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>`+
-      lathe(p,{color:c,gloss:g,tilt:.26,fill:'#3A1E10'})+`<ellipse cx="94" cy="114" rx="15" ry="3.2" fill="#D2AB7E" opacity=".55"/>`);
-  },
-  burma(c,g){
-    const body=[[122,64],[128,68],[156,76],[188,70],[210,56],[222,48]];
-    const lid=[[74,7],[80,9],[88,18],[100,42],[112,60],[122,70]];
-    return sv(200,240,
-      `<path d="M30 132C19 134 19 149 32 151M170 132C181 134 181 149 168 151" fill="none" stroke="${shade(c,.5)}" stroke-width="6.5" stroke-linecap="round"/>`+
-      lathe(body,{color:c,gloss:g,rim:false})+`<ellipse cx="100" cy="122" rx="66" ry="7" fill="#1A0E08" opacity=".35"/>`+
-      lathe(lid,{color:shade(c,1.05),gloss:g,rim:false,shadow:false,ringGap:9})+
-      `<ellipse cx="100" cy="72" rx="9" ry="5" fill="${shade(c,1.15)}"/>`);
-  }
-};
-
-/* ================= Products ================= */
 const P=[
- {id:'finjan', draw:'finjan', cat:'coffee', price:145, bodies:['white','red','smoke','indigo'],
+ {id:'finjan', cat:'coffee', price:145, bodies:['white','red','smoke','indigo'],
   n:{ar:'طقم فناجيل قهوة',en:'Coffee cup set'}, d:{ar:'ستة فناجيل بلا مقابض بالحجم المعتاد للقهوة السعودية، حافتها رقيقة ومصقولة لتريح الشفاه.',en:'Six handleless cups sized for Saudi coffee, with a thin polished rim.'}, m:{ar:'٦ فناجيل، سعة الفنجال ٧٠ مل',en:'6 cups, 70 ml each'}},
- {id:'dallah', draw:'dallah', cat:'coffee', price:260, bodies:['red','smoke','white'],
+ {id:'dallah', cat:'coffee', price:260, bodies:['red','smoke','white'],
   n:{ar:'دلّة فخّار للتقديم',en:'Clay serving dallah'}, d:{ar:'دلّة بمنقار طويل وغطاء مخروطي، تحفظ حرارة القهوة أطول من الدلال المعدنية. للتقديم فقط وليست للنار المباشرة.',en:'A long-beaked dallah with a conical lid that keeps coffee hot longer than metal. For serving only, not for direct flame.'}, m:{ar:'ارتفاع ٢٨ سم، سعة لتر',en:'28 cm tall, 1 litre'}},
- {id:'mabkhara', draw:'mabkhara', cat:'incense', price:180, bodies:['smoke','red','white','indigo'],
+ {id:'mabkhara', cat:'incense', price:180, bodies:['smoke','red','white','indigo'],
   n:{ar:'مبخرة نجدية',en:'Najdi incense burner'}, d:{ar:'مبخرة على ساق عالية، في جانبها طاقات مثلثة مثل فتحات التهوية في البيوت النجدية، فيبقى الجمر مشتعلاً.',en:'A tall-stemmed burner with triangular vents like those in Najdi mud houses, so the coal keeps burning.'}, m:{ar:'ارتفاع ٢٢ سم، تتسع لقطعتي جمر',en:'22 cm tall, holds two coals'}},
- {id:'plate', draw:'plate', cat:'dates', price:120, bodies:['red','white','smoke'],
+ {id:'plate', cat:'dates', price:120, bodies:['red','white','smoke'],
   n:{ar:'صحن تمر بقاعدة',en:'Footed date plate'}, d:{ar:'صحن واسع على قاعدة منخفضة يتسع لنحو نصف كيلو من التمر، صُمّم لمجالس القهوة في القصيم.',en:'A wide plate on a low foot that holds about half a kilo of dates, made for coffee gatherings in Qassim.'}, m:{ar:'قطر ٣٢ سم',en:'32 cm across'}},
- {id:'hibb', draw:'hibb', cat:'home', price:340, bodies:['red','white'],
+ {id:'hibb', cat:'home', price:340, bodies:['red','white'],
   n:{ar:'جرّة ماء «حِبّ»',en:'Hibb water jar'}, d:{ar:'جرّة بمسام مفتوحة تبرّد الماء بالتبخّر كما كانت في البيوت قديماً، أو تُوضع فارغة في زاوية المجلس.',en:'An unglazed, porous jar that cools water by evaporation as homes once did, or stands empty as a centrepiece.'}, m:{ar:'ارتفاع ٤٥ سم، سعة ١٢ لتراً',en:'45 cm tall, 12 litres'}},
- {id:'taqa', draw:'taqa', cat:'home', price:210, bodies:['white','red','smoke','indigo'],
+ {id:'taqa', cat:'home', price:210, bodies:['white','red','smoke','indigo'],
   n:{ar:'مزهرية الطاقات',en:'Taqa vase'}, d:{ar:'مزهرية محفورة بصفّين من الطاقات المثلثة، يمر منها الضوء إذا وُضعت أمام نافذة أو شمعة.',en:'A vase carved with two rows of triangular vents that let light through when set before a window or candle.'}, m:{ar:'ارتفاع ٣٤ سم',en:'34 cm tall'}},
- {id:'cup', draw:'cup', cat:'coffee', price:65, bodies:['white','smoke','indigo','red'],
+ {id:'cup', cat:'coffee', price:65, bodies:['white','smoke','indigo','red'],
   n:{ar:'كوب قهوة مختصة',en:'Specialty coffee mug'}, d:{ar:'كوب سعة ٢٤٠ مل بجدار سميك يحفظ الحرارة، مزجّج من الداخل ويتحمّل غسالة الأطباق. الأكثر طلباً من المقاهي.',en:'A 240 ml mug with a thick heat-holding wall, glazed inside and dishwasher safe. Our most requested piece for cafés.'}, m:{ar:'سعة ٢٤٠ مل',en:'240 ml'}},
- {id:'burma', draw:'burma', cat:'dates', price:230, bodies:['red','smoke'],
+ {id:'burma', cat:'dates', price:230, bodies:['red','smoke'],
   n:{ar:'قِدر تقديم بغطاء',en:'Lidded serving pot'}, d:{ar:'قِدر واسع بغطاء لتقديم الجريش والمرقوق والقرصان على السفرة، يحفظ حرارة الطعام حتى آخر صحن.',en:'A wide lidded pot for serving jareesh, marqooq and qursan at the table, keeping food hot to the last plate.'}, m:{ar:'قطر ٣٠ سم، يكفي ٦ أشخاص',en:'30 cm across, serves 6'}}
 ];
 const CATS=['all','coffee','incense','dates','home'];
 const byId=id=>P.find(p=>p.id===id);
-const draw=(p,b)=>DRAW[p.draw](BODIES[b].c,BODIES[b].g);
 const bName=b=>BODIES[b][lang];
 
-/* ================= Shop ================= */
+/* pictures are rendered once by the 3D engine, then reused as images */
+let E=null; const thumbCache=new Map(), thumbWaiters=new Map(), pending=[], rq=[]; let rqBusy=false;
+function queueRender(fn){ rq.push(fn); if(rqBusy) return; rqBusy=true;
+  const step=()=>{ const f=rq.shift(); if(!f){ rqBusy=false; return; } try{ f(); }catch(e){ console.error(e); } setTimeout(step,24); }; setTimeout(step,0); }
+function thumbFor(kind,key,spec){
+  const k=kind+':'+key;
+  if(thumbCache.has(k)) return Promise.resolve(thumbCache.get(k));
+  if(!thumbWaiters.has(k)) thumbWaiters.set(k,new Promise(res=>{ const go=()=>{ const url=E.render(kind,spec); thumbCache.set(k,url); res(url); }; E? queueRender(go) : pending.push(()=>queueRender(go)); }));
+  return thumbWaiters.get(k);
+}
+function fillImg(img,kind,key,spec){
+  const k=kind+':'+key; img.dataset.k=k;
+  thumbFor(kind,key,spec).then(url=>{ if(img.dataset.k!==k) return; img.onload=()=>img.classList.add('on'); img.src=url; if(img.complete&&img.naturalWidth) img.classList.add('on'); });
+}
+
+/* ============================================================ shop */
 let filter='all';
 function renderFilters(){
   const f=$('#filters'); f.setAttribute('aria-label',t('filters_l'));
@@ -761,12 +735,13 @@ function renderWall(){
   const list=P.filter(p=>filter==='all'||p.cat===filter);
   $('#wall').innerHTML=list.length? list.map(p=>`
     <article class="piece">
-      <div class="frame"><button class="niche" type="button" data-open="${p.id}" aria-label="${p.n[lang]}"><span class="niche-in">${draw(p,p.bodies[0])}</span></button></div>
+      <div class="frame"><button class="niche" type="button" data-open="${p.id}" aria-label="${esc(p.n[lang])}"><span class="niche-in"><img alt="" data-prod="${p.id}" data-body="${p.bodies[0]}"></span></button></div>
       <h3>${p.n[lang]}</h3>
       <p class="meta">${p.m[lang]}</p>
       <div class="dots" role="img" aria-label="${t('bodies_n')}: ${p.bodies.map(bName).join('، ')}">${p.bodies.map(b=>`<i style="background:${BODIES[b].c}" title="${bName(b)}"></i>`).join('')}</div>
       <div class="buy"><span class="price">${moneyH(p.price)}</span><button class="add" type="button" data-add="${p.id}">${t('add')}</button></div>
     </article>`).join('') : `<p class="empty">${t('empty_cat')}</p>`;
+  $('#wall').querySelectorAll('img[data-prod]').forEach(img=>fillImg(img,'prod',img.dataset.prod+'/'+img.dataset.body,{id:img.dataset.prod, body:img.dataset.body}));
 }
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-cat]'); if(f){ filter=f.dataset.cat; renderFilters(); renderWall(); }
@@ -775,13 +750,13 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-add]'); if(a){ const p=byId(a.dataset.add); addToCart(p.id,p.bodies[0],1); }
 });
 
-/* ================= Product dialog ================= */
+/* ============================================================ product dialog */
 const dlg=$('#pd'); let pd=null;
-function openProduct(id){ const p=byId(id); pd={id,body:p.bodies[0],qty:1}; renderPD(); dlg.showModal(); }
+function openProduct(id){ const p=byId(id); pd={id,body:p.bodies[0],qty:1}; renderPD(); dlg.showModal(); if(E) E.viewer.show($('#pdLook'), pd.id, pd.body); }
 function renderPD(){
   const p=byId(pd.id);
   dlg.innerHTML=`<div class="pd-grid">
-    <div class="pd-look" id="pdLook">${draw(p,pd.body)}</div>
+    <div class="pd-look" id="pdLook"><img alt="" id="pdImg"><p>${t('drag')}</p></div>
     <div class="pd-body">
       <button class="x" type="button" id="pdClose" aria-label="${t('close')}">✕</button>
       <h2 id="pdT">${p.n[lang]}</h2>
@@ -797,17 +772,19 @@ function renderPD(){
       </div>
       <p class="pd-note">${t('buy_note')}</p>
     </div></div>`;
-  dlg.querySelectorAll('input[name=pdb]').forEach(r=>r.addEventListener('change',()=>{ pd.body=r.value; $('#pdLook').innerHTML=draw(p,r.value); $('#pdBody').textContent=bName(r.value); }));
+  fillImg($('#pdImg'),'prod',pd.id+'/'+pd.body,{id:pd.id, body:pd.body});
+  dlg.querySelectorAll('input[name=pdb]').forEach(r=>r.addEventListener('change',()=>{ pd.body=r.value; $('#pdBody').textContent=bName(r.value); if(E) E.viewer.setBody(r.value); else fillImg($('#pdImg'),'prod',pd.id+'/'+pd.body,{id:pd.id,body:pd.body}); }));
   $('#pdDec').onclick=()=>{ pd.qty=Math.max(1,pd.qty-1); $('#pdQty').textContent=num(pd.qty); };
   $('#pdInc').onclick=()=>{ pd.qty=Math.min(99,pd.qty+1); $('#pdQty').textContent=num(pd.qty); };
   $('#pdAdd').onclick=()=>{ addToCart(pd.id,pd.body,pd.qty); dlg.close(); };
   $('#pdClose').onclick=()=>dlg.close();
 }
 dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+dlg.addEventListener('close',()=>{ if(E) E.viewer.hide(); });
 
-/* ================= Cart ================= */
+/* ============================================================ cart */
 let cart=[];
-try{ cart=JSON.parse(localStorage.getItem('atoon-cart')||'[]').filter(l=>byId(l.id)&&BODIES[l.body]); }catch(e){ cart=[]; }
+try{ cart=JSON.parse(localStorage.getItem('atoon-cart')||'[]').filter(l=>byId(l.id)&&BODIES[l.body]&&l.qty>0); }catch(e){ cart=[]; }
 const save=()=>{ try{ localStorage.setItem('atoon-cart',JSON.stringify(cart)); }catch(e){} };
 const FREE=300, SHIP=25;
 function addToCart(id,body,qty){
@@ -815,7 +792,7 @@ function addToCart(id,body,qty){
   l? l.qty=Math.min(99,l.qty+qty) : cart.push({id,body,qty});
   save(); renderCart();
   const b=$('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
-  toast(`${t('added')}: ${byId(id).n[lang]}`);
+  toast(`${t('added')}: ${byId(id).n[lang]}`, true);
 }
 function renderCart(){
   $('#cartCount').textContent=num(cart.reduce((s,l)=>s+l.qty,0));
@@ -826,11 +803,12 @@ function renderCart(){
   $('#sum').hidden=false;
   $('#lines').innerHTML=cart.map((l,i)=>{ const p=byId(l.id); return `
     <div class="line">
-      <div class="th">${draw(p,l.body)}</div>
+      <div class="th"><img alt="" data-ci="${i}"></div>
       <div><h3>${p.n[lang]}</h3><div class="sub">${bName(l.body)}</div>
         <div class="qty" role="group" aria-label="${t('qty')}"><button type="button" data-q="${i}" data-d="-1" aria-label="${t('dec')}">−</button><output>${num(l.qty)}</output><button type="button" data-q="${i}" data-d="1" aria-label="${t('inc')}">+</button></div></div>
       <div class="lp">${money(p.price*l.qty)}<button class="rm" type="button" data-rm="${i}">${t('remove')}</button></div>
     </div>`; }).join('');
+  $('#lines').querySelectorAll('img[data-ci]').forEach(img=>{ const l=cart[+img.dataset.ci]; fillImg(img,'prod',l.id+'/'+l.body,{id:l.id,body:l.body}); });
   const sub=cart.reduce((s,l)=>s+byId(l.id).price*l.qty,0), ship=sub>=FREE?0:SHIP;
   $('#sum').innerHTML=`
     <div class="meter" aria-hidden="true"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div>
@@ -856,109 +834,44 @@ document.addEventListener('keydown',e=>{
     if(e.shiftKey&&document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
     else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
 });
-let tt; function toast(m){ $('#toastMsg').textContent=m; $('#toast').classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>$('#toast').classList.remove('on'),3400); }
+let tt; function toast(m,withCart){ $('#toastMsg').textContent=m; $('#toastBtn').hidden=!withCart; $('#toast').classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>$('#toast').classList.remove('on'),3400); }
 $('#toastBtn').onclick=()=>{ $('#toast').classList.remove('on'); openCart(); };
 
-/* ================= Hero: thrown on the wheel, fired in the kiln ================= */
-const RAW='#9E9282', HOT='#F0703A', FIRED='#A8481F';
-const KF=[
-  [[402,58],[408,80],[422,96],[442,104],[462,108],[476,108],[488,104],[496,98],[500,92]],
-  [[246,70],[266,68],[308,68],[350,70],[392,72],[432,74],[466,76],[488,76],[500,74]],
-  [[186,62],[201,52],[232,60],[284,104],[346,130],[402,126],[452,100],[486,74],[500,66]]
-];
-const svg=$('#heroSvg'), CX=240;
-const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-const lerpP=(a,b,k)=>a.map((p,i)=>[p[0]+(b[i][0]-p[0])*k, p[1]+(b[i][1]-p[1])*k]);
-function buildHeroStatic(){
-  // kiln mouth: a brick arch
-  const x0=58, x1=422, spring=246, R=(x1-x0)/2, base=528, ring=26;
+/* ============================================================ hero kiln arch (static SVG; only its glow changes) */
+const svg=$('#heroSvg');
+function buildArch(){
+  const CX=240, x0=58, x1=422, spring=246, R=(x1-x0)/2, base=528, ring=26;
   const inner=`M${x0} ${base}V${spring}A${R} ${R} 0 0 1 ${x1} ${spring}V${base}Z`;
   let bricks='';
   for(let a=0;a<=180;a+=9){ const r=a*Math.PI/180, c=Math.cos(r), s=Math.sin(r);
-    bricks+=`<line x1="${f1(CX-c*R)}" y1="${f1(spring-s*R)}" x2="${f1(CX-c*(R+ring))}" y2="${f1(spring-s*(R+ring))}"/>`; }
-  for(let y=spring+24, row=0;y<base;y+=24,row++){
+    bricks+=`<line x1="${(CX-c*R).toFixed(1)}" y1="${(spring-s*R).toFixed(1)}" x2="${(CX-c*(R+ring)).toFixed(1)}" y2="${(spring-s*(R+ring)).toFixed(1)}"/>`; }
+  for(let y=spring+24,row=0;y<base;y+=24,row++){
     bricks+=`<line x1="${x0-ring}" y1="${y}" x2="${x0}" y2="${y}"/><line x1="${x1}" y1="${y}" x2="${x1+ring}" y2="${y}"/>`;
     const off=row%2?ring*.5:0; bricks+=`<line x1="${x0-ring+off+4}" y1="${y}" x2="${x0-ring+off+4}" y2="${y+24}"/><line x1="${x1+off+8}" y1="${y}" x2="${x1+off+8}" y2="${y+24}"/>`;
   }
   const outer=`M${x0-ring} ${base}V${spring}A${R+ring} ${R+ring} 0 0 1 ${x1+ring} ${spring}V${base}Z`;
-  return `<title id="heroSvgT">${t('hero_svg')}</title><defs>
+  svg.innerHTML=`<title id="heroSvgT">${t('hero_svg')}</title><defs>
     <radialGradient id="kglow" cx=".5" cy=".86" r=".78"><stop offset="0" stop-color="#FFD089"/><stop offset=".22" stop-color="#F58A3A"/><stop offset=".5" stop-color="#B8441A" stop-opacity=".8"/><stop offset=".85" stop-color="#5A1E0A" stop-opacity=".35"/><stop offset="1" stop-color="#3A1206" stop-opacity="0"/></radialGradient>
-    <radialGradient id="kfloor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB060" stop-opacity=".55"/><stop offset="1" stop-color="#FFB060" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haze" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E8692A" stop-opacity=".55"/><stop offset=".6" stop-color="#E8692A" stop-opacity=".12"/><stop offset="1" stop-color="#E8692A" stop-opacity="0"/></radialGradient>
     <linearGradient id="brick" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4A2C1C"/><stop offset="1" stop-color="#2E1B11"/></linearGradient>
-    <linearGradient id="wheelG" x1="0" x2="1"><stop offset="0" stop-color="#4E4238"/><stop offset=".35" stop-color="#8A7C6C"/><stop offset="1" stop-color="#3E342C"/></linearGradient>
-    <clipPath id="kmouth"><path d="${inner}"/></clipPath>
-    <filter id="sparkB" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.4"/></filter>
-    <filter id="haze" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
-  </defs>
-  <ellipse id="outerGlow" cx="${CX}" cy="380" rx="260" ry="250" fill="#E8692A" opacity="0" filter="url(#haze)"/>
+    <clipPath id="kmouth"><path d="${inner}"/></clipPath></defs>
+  <ellipse id="outerGlow" cx="${CX}" cy="380" rx="300" ry="290" fill="url(#haze)" opacity="0"/>
   <path d="${outer}" fill="url(#brick)"/>
   <g stroke="#1A0E08" stroke-width="1.6" opacity=".7">${bricks}</g>
   <path d="${inner}" fill="#120A06"/>
-  <g clip-path="url(#kmouth)">
-    <rect id="kglowR" x="${x0}" y="${spring-R}" width="${x1-x0}" height="${base-spring+R}" fill="url(#kglow)" opacity="0"/>
-    <ellipse id="kfloorE" cx="${CX}" cy="${base-14}" rx="190" ry="34" fill="url(#kfloor)" opacity="0"/>
-  </g>
+  <g clip-path="url(#kmouth)"><rect id="kglowR" x="${x0}" y="${spring-R}" width="${x1-x0}" height="${base-spring+R}" fill="url(#kglow)" opacity="0"/></g>
   <path id="archEdge" d="M${x0} ${base}V${spring}A${R} ${R} 0 0 1 ${x1} ${spring}V${base}" fill="none" stroke="#FFB060" stroke-width="2" opacity="0"/>
-  <rect x="${x0-ring-12}" y="${base}" width="${x1-x0+ring*2+24}" height="10" fill="#2A1910"/>
-  <g id="wheel"><ellipse cx="${CX}" cy="510" rx="150" ry="24" fill="#1A0E08" opacity=".5"/><ellipse cx="${CX}" cy="503" rx="148" ry="24" fill="url(#wheelG)"/><ellipse cx="${CX}" cy="500" rx="148" ry="24" fill="#9C8E7C"/><g id="ticks"></g></g>
-  <g id="vessel"></g><g id="sparks"></g>`;
-}
-let raf, rot=0, sparks=[];
-function setStage(k){ const el=$('#stageText'); el.dataset.stage=k; el.textContent=t('st_'+k); }
-function ticks(spin){
-  let s=''; for(let i=0;i<28;i++){ const a=(i/28)*Math.PI*2+rot, sn=Math.sin(a); if(sn<-.15) continue;
-    s+=`<circle cx="${f1(CX+Math.cos(a)*140)}" cy="${f1(500+sn*22)}" r="2" fill="#2A1A10" opacity="${((.15+.4*Math.max(0,sn))*(.35+spin*.65)).toFixed(2)}"/>`; }
-  $('#ticks').innerHTML=s;
-}
-function vessel(prof,color,glow,final){
-  uid=5000;
-  $('#vessel').innerHTML=lathe(prof,{cx:CX,color,tilt:.16,ringGap:13,gloss:.12,shadowOp:.4,grain:!!final,gf:.75,grainOp:.45,rimLight:glow>.02?'#FF9A48':null,rimOp:Math.min(.7,glow*.62)});
+  <rect x="${x0-ring-12}" y="${base}" width="${x1-x0+ring*2+24}" height="10" fill="#2A1910"/>`;
 }
 function setGlow(g){
-  $('#kglowR').setAttribute('opacity',Math.min(1,g).toFixed(3));
-  $('#kfloorE').setAttribute('opacity',Math.min(1,g).toFixed(3));
+  const k=$('#kglowR'); if(!k) return;
+  k.setAttribute('opacity',Math.min(1,g).toFixed(3));
   $('#archEdge').setAttribute('opacity',(g*.55).toFixed(3));
-  $('#outerGlow').setAttribute('opacity',(g*.32).toFixed(3));
+  $('#outerGlow').setAttribute('opacity',(g*.7).toFixed(3));
 }
-function stepSparks(spawn){
-  for(let i=0;i<spawn;i++) sparks.push({x:CX+(Math.random()-.5)*300, y:500-Math.random()*40, vx:(Math.random()-.5)*.6, vy:-(1.2+Math.random()*2.4), life:1, r:.8+Math.random()*1.8});
-  sparks.forEach(p=>{ p.x+=p.vx+Math.sin(p.y*.05)*.3; p.y+=p.vy; p.vy*=.995; p.life-=.011+Math.random()*.008; });
-  sparks=sparks.filter(p=>p.life>0&&p.y>40);
-  $('#sparks').innerHTML=sparks.map(p=>`<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r)}" fill="${p.life>.5?'#FFD58E':'#F07A34'}" opacity="${p.life.toFixed(2)}" filter="url(#sparkB)"/>`).join('');
-}
-function finalHero(){
-  vessel(KF[2],FIRED,.85,true); setGlow(.85); $('#wheel').setAttribute('opacity',0); $('#ticks').innerHTML='';
-  $('#heroTitle').classList.add('lit'); setStage('done'); $('#replay').hidden=false;
-}
-function playHero(){
-  cancelAnimationFrame(raf); svg.innerHTML=buildHeroStatic(); sparks=[];
-  $('#replay').hidden=true; $('#heroTitle').classList.remove('lit');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ finalHero(); return; }
-  const t0=performance.now(); let stage='';
-  const go=now=>{
-    const s=(now-t0)/1000; let prof=KF[2], color=RAW, glow=0, spin=1, st, spawn=0, wheel=1;
-    if(s<.7){ prof=KF[0]; st='raw'; spin=s/.7; }
-    else if(s<1.8){ prof=lerpP(KF[0],KF[1],ease((s-.7)/1.1)); st='wheel'; }
-    else if(s<3.0){ prof=lerpP(KF[1],KF[2],ease((s-1.8)/1.2)); st='wheel'; }
-    else if(s<5.2){ const k=(s-3.0)/2.2; st='kiln';
-      color=k<.45? mix(RAW,HOT,ease(k/.45)) : mix(HOT,FIRED,ease((k-.45)/.55));
-      glow=k<.45? 1.25*ease(k/.45) : 1.25-.4*ease((k-.45)/.55);
-      spin=Math.max(0,1-k*3); wheel=Math.max(0,1-k*2.6); spawn=k<.7?3:1;
-      if(k>.3) $('#heroTitle').classList.add('lit'); }
-    else if(s<6.6){ st='done'; color=FIRED; glow=.85; wheel=0; spin=0; }
-    else { finalHero(); $('#sparks').innerHTML=''; return; }
-    if(st!==stage){ stage=st; setStage(st==='done'?'done':st); }
-    rot+=.1*spin; if(wheel>0) ticks(spin);
-    $('#wheel').setAttribute('opacity',wheel.toFixed(3));
-    vessel(prof,color,glow,false); setGlow(glow); stepSparks(spawn);
-    raf=requestAnimationFrame(go);
-  };
-  vessel(KF[0],RAW,0,false); ticks(0); setStage('raw');
-  raf=requestAnimationFrame(go);
-}
-$('#replay').onclick=playHero;
+function setStage(k){ const el=$('#stageText'); el.dataset.stage=k; el.textContent=t('st_'+k); }
 
-/* ================= Firing chart ================= */
+/* ============================================================ firing chart */
 const STEPS=[
   {d:[0,2],    ar:['تحضير الطين','اليوم ١ و٢','ننخل طين المنطقة ونعجنه بالقدم ثم باليد حتى تخرج منه فقاعات الهواء.'], en:['Preparing the clay','Days 1–2','We sieve local clay and knead it by foot, then by hand, until the air is out.']},
   {d:[2,3],    ar:['التشكيل على الدولاب','اليوم ٣','يرفع الحِرفي الكتلة على الدولاب ويشكّلها في دقائق، ثم تُترك حتى تتماسك لتركيب المقابض.'], en:['Throwing on the wheel','Day 3','The potter raises the clay on the wheel in minutes, then leaves it to firm up before handles go on.']},
@@ -970,18 +883,17 @@ const STEPS=[
 const CURVE=[[0,25],[2,25],[3,25],[9,38],[9.25,180],[9.6,620],[9.95,900],[10.25,900],[10.6,520],[11.4,90],[12,25]];
 function tempAt(d){ for(let i=0;i<CURVE.length-1;i++){ const [a,ta]=CURVE[i],[b,tb]=CURVE[i+1]; if(d>=a&&d<=b) return ta+(tb-ta)*((d-a)/(b-a)||0); } return 25; }
 function renderChart(){
-  const W=640,H=400,l=62,r=14,tp=40,b=52, rtl=lang==='ar';
+  const W=640,H=400,l=62,r=14,tp=40,b=52, rtl=lang==='ar', f1=v=>v.toFixed(1);
   const X=d=>{ const x=l+(d/12)*(W-l-r); return rtl? W-x : x; }, Y=v=>tp+(1-v/1000)*(H-tp-b), axX=rtl? W-l : l;
   let s=`<title id="chartT">${t('chart_t')}</title><defs>
     <linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F58A3A" stop-opacity=".55"/><stop offset=".6" stop-color="#B8441A" stop-opacity=".18"/><stop offset="1" stop-color="#B8441A" stop-opacity="0"/></linearGradient>
-    <linearGradient id="heatS" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(0)}" x2="0" y2="${Y(900)}"><stop offset="0" stop-color="#D9C096"/><stop offset=".5" stop-color="#F58A3A"/><stop offset="1" stop-color="#FFD089"/></linearGradient>
-    <filter id="cglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+    <linearGradient id="heatS" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(0)}" x2="0" y2="${Y(900)}"><stop offset="0" stop-color="#D9C096"/><stop offset=".5" stop-color="#F58A3A"/><stop offset="1" stop-color="#FFD089"/></linearGradient></defs>`;
   [0,300,600,900].forEach(v=>{ s+=`<line class="gl" x1="${X(0)}" x2="${X(12)}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${rtl?axX+12:axX-12}" y="${Y(v)+5}" text-anchor="${rtl?'start':'end'}">${num(v)}${v===900?t('deg'):''}</text>`; });
   for(let d=0;d<=12;d+=2) s+=`<text x="${X(d)}" y="${H-b+28}" text-anchor="middle">${num(d)}</text>`;
   s+=`<text x="${X(6)}" y="${H-2}" text-anchor="middle">${t('day')}</text>`;
   const pts=CURVE.map(([d,v])=>`${f1(X(d))},${f1(Y(v))}`);
   s+=`<path d="M${X(0)},${Y(0)}L${pts.join('L')}L${X(12)},${Y(0)}Z" fill="url(#heat)"/>`;
-  s+=`<path d="M${pts.join('L')}" fill="none" stroke="#F58A3A" stroke-width="8" opacity=".55" filter="url(#cglow)"/>`;
+  s+=`<path d="M${pts.join('L')}" fill="none" stroke="#F58A3A" stroke-width="10" opacity=".22" stroke-linejoin="round"/>`;
   STEPS.forEach((st,i)=>{ const seg=[[st.d[0],tempAt(st.d[0])],...CURVE.filter(([d])=>d>st.d[0]&&d<st.d[1]),[st.d[1],tempAt(st.d[1])]];
     s+=`<path class="seg" data-s="${i}" d="M${seg.map(([d,v])=>`${f1(X(d))},${f1(Y(v))}`).join('L')}"/>`; });
   s+=`<path d="M${pts.join('L')}" fill="none" stroke="url(#heatS)" stroke-width="3" stroke-linejoin="round"/>`;
@@ -994,7 +906,7 @@ function renderChart(){
 function hi(i){ document.querySelectorAll('#chart [data-s], #steps [data-s]').forEach(el=>el.classList.toggle('on',+el.dataset.s===i)); }
 ['mouseover','focusin'].forEach(ev=>$('#steps').addEventListener(ev,e=>{ const li=e.target.closest('li'); if(li) hi(+li.dataset.s); }));
 
-/* ================= Quote form ================= */
+/* ============================================================ quote form */
 const form=$('#quote');
 function validate(){
   const v={name:$('#qName').value.trim(), org:$('#qOrg').value.trim(), phone:$('#qPhone').value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)), qty:+$('#qQty').value};
@@ -1007,25 +919,481 @@ form.addEventListener('submit',e=>{ e.preventDefault(); const bad=validate(); if
 form.addEventListener('input',e=>{ if(e.target.getAttribute('aria-invalid')==='true') validate(); });
 $('#newQuote').onclick=()=>{ form.reset(); form.classList.remove('done'); form.querySelectorAll('[aria-invalid]').forEach(x=>x.setAttribute('aria-invalid','false')); form.querySelectorAll('.err').forEach(x=>x.textContent=''); $('#qName').focus(); };
 
-/* ================= Language ================= */
-function applyLang(first){
+/* ============================================================ studio + monthly gallery */
+const K=36;
+const now=new Date();
+const MONTH=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+const nextMonth=new Date(now.getFullYear(), now.getMonth()+1, 1);
+const fmt=(d,o)=>new Intl.DateTimeFormat(lang==='ar'?'ar-SA-u-ca-gregory-nu-arab':'en-GB',o).format(d);
+const studio={body:'red'};
+function renderStudioBodies(){
+  $('#studioBodies').innerHTML=Object.keys(BODIES).map(b=>`<input type="radio" name="sb" id="sb-${b}" value="${b}" ${b===studio.body?'checked':''}><label for="sb-${b}"><i style="background:${BODIES[b].c}"></i>${bName(b)}</label>`).join('');
+}
+$('#studioBodies').addEventListener('change',e=>{ if(e.target.name==='sb'){ studio.body=e.target.value; if(E&&E.wheel) E.wheel.setBody(studio.body); } });
+$('#shapes').addEventListener('click',e=>{ const b=e.target.closest('[data-shape]'); if(b&&E&&E.wheel) E.wheel.preset(b.dataset.shape); });
+
+const G={mode:'local', items:[], db:null, user:null, loaded:false, seen:new Set(), err:false};
+function cleanItem(it, uid){
+  if(!it||typeof it!=='object') return null;
+  const R=Array.isArray(it.R)&&it.R.length===K ? it.R.map(v=>Math.min(1.6,Math.max(.1,+v||.5))) : null;
+  if(!R) return null;
+  return {id:String(it.id||'').replace(/[^a-z0-9]/gi,'').slice(0,40)||'x', name:String(it.name||'').slice(0,24), body:BODIES[it.body]?it.body:'red', R, H:Math.min(2.9,Math.max(.3,+it.H||1)), month:String(it.month||''), at:+it.at||0, uid};
+}
+function pieceCount(n){ const f=T[lang].piece_n; const s= n===1?f.one : n===2?f.two : (lang==='ar'&&n>=3&&n<=10)?f.few : f.many; return s.replace('{n}',num(n)); }
+function renderGallery(){
+  const items=G.items.filter(i=>i.month===MONTH).sort((a,b)=>b.at-a.at);
+  $('#galTitle').textContent=t('gal_title').replace('{m}',fmt(now,{month:'long',year:'numeric'}));
+  const d=fmt(nextMonth,{day:'numeric',month:'long'});
+  $('#galMeta').textContent= items.length? t('gal_meta').replace('{n}',pieceCount(items.length)).replace('{d}',d) : t('gal_meta0').replace('{d}',d);
+  const box=$('#gallery'); box.textContent='';
+  const note=k=>{ const p=document.createElement('p'); p.className='gal-empty'; p.id='galState'; p.textContent=t(k); box.append(p); };
+  if(!G.loaded){ note(G.err?'gal_slow':'gal_loading'); return; }
+  if(!items.length){ note(G.err?'gal_slow':'gal_empty'); return; }
+  items.forEach(it=>{
+    const card=document.createElement('figure'); card.className='gcard'+(G.seen.has(it.id)?' old':'');
+    G.seen.add(it.id);
+    const fr=document.createElement('div'); fr.className='niche'; const inn=document.createElement('span'); inn.className='niche-in'; const img=document.createElement('img'); img.alt=''; inn.append(img); fr.append(inn);
+    const nm=document.createElement('b'); nm.textContent=it.name;
+    const dt=document.createElement('small'); dt.textContent=fmt(new Date(it.at),{day:'numeric',month:'long'});
+    card.append(fr,nm,dt); box.append(card);
+    fillImg(img,'piece',it.uid+'/'+it.id+'/'+it.body,{R:it.R,H:it.H,body:it.body});
+  });
+}
+function loadLocal(){ try{ return (JSON.parse(localStorage.getItem('atoon-gallery')||'[]')||[]).map(i=>cleanItem(i,'me')).filter(Boolean); }catch(e){ return []; } }
+function goLocal(){ G.mode='local'; G.items=loadLocal(); G.loaded=true; $('#galNote').hidden=false; renderGallery(); }
+async function connectGallery(){
+  const use=window.claude&&window.claude.use;
+  if(!use){ goLocal(); return; }
+  let db=null, user=null;
+  try{ [db,user]=await Promise.all([window.claude.use('db'), window.claude.use('user')]); }catch(e){}
+  if(!db){ goLocal(); return; }
+  G.mode='db'; G.db=db; G.user=user; renderGallery();
+  const timer=setTimeout(()=>{ if(!G.loaded){ G.err=true; renderGallery(); } },10000);
+  db.collection('pieces').onSnapshot(snap=>{
+    const all=[]; snap.docs.forEach(d=>{ const data=d.data()||{}; (Array.isArray(data.items)?data.items:[]).forEach(i=>{ const c=cleanItem(i,d.id); if(c) all.push(c); }); });
+    G.items=all;
+    if(!snap.metadata||!snap.metadata.fromCache){ G.loaded=true; G.err=false; clearTimeout(timer); } else if(all.length) G.loaded=true;
+    renderGallery();
+  }, ()=>{ clearTimeout(timer); G.err=true; renderGallery(); });
+}
+function msg(k){ $('#studioMsg').textContent=k?t(k):''; }
+$('#savePiece').addEventListener('click', async ()=>{
+  const inp=$('#pieceName'), name=inp.value.trim().replace(/\s+/g,' ').slice(0,24);
+  if(!name){ inp.setAttribute('aria-invalid','true'); inp.setAttribute('aria-describedby','pieceNameE'); $('#pieceNameE').textContent=t('e_pname'); inp.focus(); return; }
+  inp.setAttribute('aria-invalid','false'); $('#pieceNameE').textContent='';
+  if(!E||!E.wheel) return;
+  const shape=E.wheel.shape();
+  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7), name, body:studio.body, R:shape.R.map(v=>+v.toFixed(3)), H:+shape.H.toFixed(3), month:MONTH, at:Date.now()};
+  const btn=$('#savePiece'); btn.disabled=true; msg('saving');
+  try{
+    if(G.mode==='db'){
+      const uid=G.user? await G.user.id() : null;
+      if(!uid){ msg('e_signin'); return; }
+      const ref=G.db.doc('pieces/'+uid);
+      let mine=[];
+      try{ const s=await ref.get(); if(s.exists) mine=((s.data()||{}).items||[]).filter(i=>i&&i.month===MONTH); }
+      catch(e){ msg('e_save'); return; }
+      if(mine.length>=6){ msg('e_limit'); return; }
+      mine.push(item);
+      try{ await ref.set({items:mine}); }
+      catch(e){ msg(e&&e.code==='invalid_argument'?'e_perm': e&&e.code==='quota_exceeded'?'e_full':'e_save'); return; }
+    } else {
+      const arr=loadLocal().filter(i=>i.month===MONTH);
+      if(arr.length>=6){ msg('e_limit'); return; }
+      arr.push(cleanItem(item,'me'));
+      try{ localStorage.setItem('atoon-gallery',JSON.stringify(arr)); }catch(e){}
+      G.items=arr; renderGallery();
+    }
+    msg('saved'); toast(t('saved'),false);
+    $('#gallery').scrollIntoView({behavior:reduce?'auto':'smooth', block:'nearest'});
+  } finally { btn.disabled=false; }
+});
+$('#pieceName').addEventListener('input',e=>{ if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim()){ e.target.setAttribute('aria-invalid','false'); $('#pieceNameE').textContent=''; } });
+
+/* ============================================================ language */
+function applyLang(){
   const h=document.documentElement; h.lang=lang; h.dir=lang==='ar'?'rtl':'ltr';
   document.title=t('title');
-  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=t(el.dataset.i18n); if(v.includes('<br>')) el.innerHTML=v; else el.textContent=v; });
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=t(el.dataset.i18n); if(typeof v!=='string') return; if(v.includes('<br>')) el.innerHTML=v; else el.textContent=v; });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
   const lb=$('#langBtn'); lb.textContent=t('lang'); lb.lang=lang==='ar'?'en':'ar';
   setStage($('#stageText').dataset.stage||'raw');
-  const tt=svg.querySelector('title'); if(tt) tt.textContent=t('hero_svg');
+  const st=svg.querySelector('title'); if(st) st.textContent=t('hero_svg');
   if([...form.querySelectorAll('.err')].some(x=>x.textContent)) validate();
-  renderFilters(); renderWall(); renderCart(); renderChart();
-  if(dlg.open) renderPD();
+  renderFilters(); renderWall(); renderCart(); renderChart(); renderStudioBodies(); renderGallery();
+  if(dlg.open){ renderPD(); if(E) E.viewer.show($('#pdLook'), pd.id, pd.body); }
 }
 $('#langBtn').onclick=()=>{ lang=lang==='ar'?'en':'ar'; try{ localStorage.setItem('atoon-lang',lang); }catch(e){} applyLang(); };
 
-applyLang(true);
-svg.innerHTML=buildHeroStatic(); vessel(KF[0],RAW,0,false); ticks(0);
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(playHero,300));
+buildArch(); applyLang(); connectGallery();
+
+/* ============================================================ 3D engine (three.js, loaded after the page is usable) */
+Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js')])
+  .then(([THREE,{RoomEnvironment}])=>{ E=makeEngine(THREE,RoomEnvironment); pending.splice(0).forEach(f=>f()); E.startHero(); E.startWheel(); if(dlg.open) E.viewer.show($('#pdLook'), pd.id, pd.body); })
+  .catch(err=>{ console.error(err); setGlow(.85); $('#heroTitle').classList.add('lit'); setStage('done'); $('#wheelFail').hidden=false; $('#wheelHint').hidden=true; });
+
+function makeEngine(THREE, RoomEnvironment){
+  const TAU=Math.PI*2;
+  /* ---- procedural clay surface: grog specks, firing mottle and throwing rings */
+  function rng(seed){ let s=seed>>>0||1; return ()=>{ s^=s<<13; s^=s>>>17; s^=s<<5; return ((s>>>0)%1000003)/1000003; }; }
+  function cnv(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
+  function wrapDraw(W,x,pad,fn){ fn(x); if(x<pad) fn(x+W); if(x>W-pad) fn(x-W); }
+  function makeCanvases(kind){
+    const W=1024,H=1024, r=rng(kind==='smoke'?11:kind==='glaze'?5:3);
+    const col=cnv(W,H), g=col.getContext('2d');
+    g.fillStyle='#ececec'; g.fillRect(0,0,W,H);
+    const blobs=kind==='smoke'?90:kind==='glaze'?30:46;
+    for(let i=0;i<blobs;i++){ const x=r()*W, y=r()*H, rad=50+r()*240, dark=r()<.6, a=kind==='smoke'?.12+r()*.3:kind==='glaze'?.05+r()*.08:.04+r()*.08;
+      wrapDraw(W,x,rad,xx=>{ const gr=g.createRadialGradient(xx,y,0,xx,y,rad); gr.addColorStop(0,dark?`rgba(20,10,4,${a})`:`rgba(255,250,240,${a*.8})`); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(xx-rad,y-rad,rad*2,rad*2); }); }
+    for(let y=0;y<H;y+=2+r()*5){ g.strokeStyle=r()<.55?`rgba(30,15,6,${.025+r()*.05})`:`rgba(255,250,240,${.03+r()*.05})`; g.lineWidth=.6+r()*1.8; g.beginPath(); const ph=r()*TAU, amp=r()*2.2;
+      for(let x=0;x<=W;x+=16){ const yy=y+Math.sin(x/W*TAU*2+ph)*amp; x?g.lineTo(x,yy):g.moveTo(x,yy); } g.stroke(); }
+    const dots=kind==='glaze'?3000:16000;
+    for(let i=0;i<dots;i++){ const x=r()*W, y=r()*H, s=.35+r()*r()*2.1; g.fillStyle=r()<.72?`rgba(45,25,12,${.12+r()*.42})`:`rgba(255,248,236,${.15+r()*.35})`; wrapDraw(W,x,4,xx=>{ g.beginPath(); g.arc(xx,y,s,0,TAU); g.fill(); }); }
+    const bmp=cnv(W,H), b=bmp.getContext('2d'); const r2=rng(kind==='smoke'?29:17);
+    b.fillStyle='#808080'; b.fillRect(0,0,W,H);
+    for(let y=0;y<H;y+=3+r2()*6){ const lt=r2()<.5; b.strokeStyle=lt?`rgba(255,255,255,${.06+r2()*.12})`:`rgba(0,0,0,${.06+r2()*.12})`; b.lineWidth=1+r2()*3; b.beginPath(); const ph=r2()*TAU, amp=r2()*2;
+      for(let x=0;x<=W;x+=16){ const yy=y+Math.sin(x/W*TAU*2+ph)*amp; x?b.lineTo(x,yy):b.moveTo(x,yy); } b.stroke(); }
+    for(let i=0;i<(kind==='glaze'?1500:12000);i++){ const x=r2()*W, y=r2()*H, s=.4+r2()*r2()*2; b.fillStyle=r2()<.5?`rgba(0,0,0,${.2+r2()*.4})`:`rgba(255,255,255,${.2+r2()*.4})`; wrapDraw(W,x,4,xx=>{ b.beginPath(); b.arc(xx,y,s,0,TAU); b.fill(); }); }
+    return {col,bmp};
+  }
+  const CAN={}, TEX={};
+  function tex(kind){
+    if(TEX[kind]) return TEX[kind];
+    CAN[kind]=CAN[kind]||makeCanvases(kind);
+    const mk=(c,srgb)=>{ const x=new THREE.CanvasTexture(c); x.wrapS=x.wrapT=THREE.RepeatWrapping; x.repeat.set(2,1); if(srgb) x.colorSpace=THREE.SRGBColorSpace; x.anisotropy=8; return x; };
+    return TEX[kind]={map:mk(CAN[kind].col,true), bump:mk(CAN[kind].bmp,false)};
+  }
+  const MAT={
+    red:   {color:'#C06A44', rough:.92, bump:1.6, clear:0,   kind:'std'},
+    smoke: {color:'#463C37', rough:.55, bump:1.0, clear:.3,  kind:'smoke'},
+    white: {color:'#F4ECDD', rough:.8,  bump:1.2, clear:0,   kind:'std'},
+    indigo:{color:'#2E4C93', rough:.2,  bump:.5,  clear:1,   kind:'glaze'},
+    raw:   {color:'#958A7A', rough:.42, bump:1.8, clear:.25, kind:'std'}
+  };
+  function clayMat(body, o={}){
+    const m=MAT[body]||MAT.red, tx=o.tex||tex(m.kind);
+    return new THREE.MeshPhysicalMaterial({color:m.color, map:tx.map, bumpMap:tx.bump, bumpScale:m.bump, roughness:m.rough, clearcoat:m.clear, clearcoatRoughness:.16, envMapIntensity:.6, vertexColors:o.vc!==false});
+  }
+  /* ---- a wheel-thrown body from its outer profile: foot, wall, rounded rim, inner wall and floor */
+  function sampleOuter(O,n){
+    const curve=new THREE.CatmullRomCurve3(O.map(p=>new THREE.Vector3(p.R,p.Y,0)),false,'centripetal');
+    const d=curve.getSpacedPoints(360); const y0=d[0].y, y1=d[d.length-1].y, out=[]; let j=0;
+    for(let k=0;k<=n;k++){ const Y=y0+(y1-y0)*k/n; while(j<d.length-2&&d[j+1].y<Y) j++; const a=d[j],b=d[j+1]; const f=(b.y-a.y)?Math.min(1,Math.max(0,(Y-a.y)/(b.y-a.y))):0; out.push({Y,R:Math.max(.004,a.x+(b.x-a.x)*f)}); }
+    return out;
+  }
+  function latheGeo(Oin,o={}){
+    const O=sampleOuter(Oin,o.n||72), n=O.length-1, y0=O[0].Y, Ytop=O[n].Y, rmax=Math.max(...O.map(p=>p.R));
+    const t=o.thick??Math.max(.028,rmax*.06), segs=o.segs||112, P=[], V=(x,y)=>P.push(new THREE.Vector2(Math.max(.0006,x),y));
+    V(0,y0); V(O[0].R*.84,y0); V(O[0].R*.97,y0+.006);
+    const oS=P.length; O.forEach((p,k)=>V(p.R, k===0? y0+.014 : p.Y)); const oE=P.length-1;
+    let innerR=null, floorY=null, iS=0;
+    if(o.closed){ V(O[n].R*.55,Ytop+.01); V(0,Ytop+.014); }
+    else{
+      const cx=O[n].R-t/2; for(let a=1;a<=8;a++){ const an=a/8*Math.PI; V(cx+Math.cos(an)*t/2, Ytop+Math.sin(an)*t*.55); }
+      iS=P.length; const inn=[];
+      for(let k=n;k>=0;k--){ const Y=O[k].Y, R=O[k].R-t; if(Y<y0+t*1.7||R<(o.minInner??.05)){ floorY=Math.max(Y,y0+t*1.7); break; } inn.push({Y,R}); }
+      if(floorY==null) floorY=y0+t*1.7;
+      if(!inn.length) inn.push({Y:Ytop-t, R:Math.max(.02,O[n].R-t)});
+      inn.forEach(p=>V(p.R,p.Y)); const last=inn[inn.length-1]; V(last.R*.85,floorY); V(0,floorY);
+      innerR=Y=>{ if(Y>=inn[0].Y) return inn[0].R; for(let i=0;i<inn.length-1;i++){ const a=inn[i],b=inn[i+1]; if(Y<=a.Y&&Y>=b.Y){ const f=(Y-b.Y)/((a.Y-b.Y)||1); return b.R+(a.R-b.R)*f; } } return last.R; };
+    }
+    const geo=new THREE.LatheGeometry(P,segs), cnt=P.length, col=new Float32Array((segs+1)*cnt*3);
+    const ao=P.map((p,j)=>{ if(j<oS) return .5; if(j<=oE) return p.y-y0<.06? .66+.34*((p.y-y0)/.06) : 1; if(o.closed||j<iS) return 1;
+      const depth=(Ytop-p.y)/Math.max(.05,Ytop-floorY); return Math.max(.14,.8-.66*Math.pow(Math.min(1,depth),.65)); });
+    for(let i=0;i<=segs;i++) for(let j=0;j<cnt;j++){ const v=ao[j], x=(i*cnt+j)*3; col[x]=col[x+1]=col[x+2]=v; }
+    geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    geo.userData={vOf:Y=>(oS+(Y-y0)/(Ytop-y0)*(oE-oS))/(cnt-1), innerR, floorY, Ytop, rmax, t};
+    return geo;
+  }
+  const toW=(prof,ground)=>{ const g=ground??prof[prof.length-1][0]; return prof.map(([y,r])=>({Y:(g-y)/100,R:r/100})).reverse(); };
+  function vessel(O,body,o={}){ const geo=latheGeo(O,o); const m=new THREE.Mesh(geo,o.mat||clayMat(body,{tex:o.tex})); m.castShadow=m.receiveShadow=true; return m; }
+  function tube(pts,r,body,taper){
+    const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]||0)));
+    const TS=48, RS=16, g=new THREE.TubeGeometry(curve,TS,r,RS,false);
+    if(taper){ const pos=g.attributes.position, c=new THREE.Vector3(), v=new THREE.Vector3();
+      for(let i=0;i<=TS;i++){ curve.getPointAt(i/TS,c); const s=1+(taper-1)*(i/TS); for(let j=0;j<=RS;j++){ const idx=i*(RS+1)+j; v.fromBufferAttribute(pos,idx).sub(c).multiplyScalar(s).add(c); pos.setXYZ(idx,v.x,v.y,v.z); } }
+      pos.needsUpdate=true; g.computeVertexNormals(); }
+    const m=new THREE.Mesh(g, clayMat(body,{vc:false})); m.castShadow=m.receiveShadow=true; return m;
+  }
+  /* carved triangles (Najdi vents) painted into the colour, bump and glow maps */
+  function decoTex(kind, gd, rows, glow){
+    CAN[kind]=CAN[kind]||makeCanvases(kind);
+    const W=1024,H=1024, col=cnv(W,H), bmp=cnv(W,H), cg=col.getContext('2d'), bg=bmp.getContext('2d');
+    cg.drawImage(CAN[kind].col,0,0,W/2,H); cg.drawImage(CAN[kind].col,W/2,0,W/2,H);
+    bg.drawImage(CAN[kind].bmp,0,0,W/2,H); bg.drawImage(CAN[kind].bmp,W/2,0,W/2,H);
+    let em=null, eg=null; if(glow){ em=cnv(512,512); eg=em.getContext('2d'); eg.fillStyle='#000'; eg.fillRect(0,0,512,512); }
+    const tri=(g,yA,yB,cx,w)=>{ g.beginPath(); g.moveTo(cx-w/2,yA); g.lineTo(cx,yB); g.lineTo(cx+w/2,yA); g.closePath(); g.fill(); };
+    rows.forEach(rw=>{ const ya=(1-gd.vOf(rw.y0))*H, yb=(1-gd.vOf(rw.y1))*H, tw=W/rw.count*rw.w;
+      for(let k=0;k<rw.count;k++){ const cx=(k+.5+(rw.off||0))/rw.count*W;
+        cg.fillStyle='rgba(22,10,4,.94)'; tri(cg,ya,yb,cx,tw);
+        bg.fillStyle='#141414'; tri(bg,ya,yb,cx,tw); bg.strokeStyle='rgba(255,255,255,.5)'; bg.lineWidth=3; bg.stroke();
+        if(eg){ const s=512/W; eg.fillStyle='#ff6a1c'; tri(eg,(ya-(ya-yb)*.18)*s,(yb+(ya-yb)*.35)*s,cx*s,tw*s*.5); }
+      } });
+    const mk=(c,srgb)=>{ const x=new THREE.CanvasTexture(c); if(srgb) x.colorSpace=THREE.SRGBColorSpace; x.wrapS=THREE.RepeatWrapping; x.anisotropy=8; return x; };
+    const out={map:mk(col,true), bump:mk(bmp,false)}; if(em) out.emissive=mk(em,true);
+    return out;
+  }
+  const blobTex=(()=>{ const c=cnv(256,256), g=c.getContext('2d'); const gr=g.createRadialGradient(128,128,0,128,128,128); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.45,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gr; g.fillRect(0,0,256,256); return new THREE.CanvasTexture(c); })();
+  function aoBlob(r,op=.6){ const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2), new THREE.MeshBasicMaterial({map:blobTex,color:0x1a0e08,transparent:true,opacity:op,depthWrite:false})); m.rotation.x=-Math.PI/2; m.position.y=.003; m.renderOrder=-1; return m; }
+
+  /* ---- the catalogue, modelled from the potters' profiles */
+  const DECO={};
+  function product(id, body){
+    const g=new THREE.Group(); let frame={x0:-1,x1:1,y0:-.18,y1:2.22};
+    const liquid=(m,frac,color,rough)=>{ const u=m.geometry.userData, Y=u.floorY+(u.Ytop-u.floorY)*frac, r=u.innerR(Y)*.985;
+      const d=new THREE.Mesh(new THREE.CircleGeometry(r,64), new THREE.MeshPhysicalMaterial({color,roughness:rough,clearcoat:1,clearcoatRoughness:.05})); d.rotation.x=-Math.PI/2; d.position.y=Y; return d; };
+    if(id==='finjan'){
+      const cup=toW([[0,26],[3,25],[16,23],[30,17],[38,14],[42,14]]);
+      [[-.5,-.34,1.5,0],[.5,-.34,1.5,1],[0,.3,1.95,1]].forEach(([x,z,k,fill])=>{
+        const m=vessel(cup.map(p=>({Y:p.Y*k,R:p.R*k})),body,{thick:.02*k,minInner:.02}); const s=new THREE.Group(); s.add(m); s.add(aoBlob(.2*k,.55));
+        if(fill) s.add(liquid(m,.62,'#B9893A',.12)); s.position.set(x,0,z); g.add(s); });
+      frame={x0:-.98,x1:.98,y0:-.36,y1:1.99};
+    }
+    if(id==='dallah'){
+      g.add(vessel(toW([[56,9],[62,12],[80,15],[98,19],[108,30],[118,25],[140,27],[170,40],[196,46],[212,44],[222,40]],222),body,{closed:true}));
+      const fin=new THREE.Mesh(new THREE.SphereGeometry(.06,32,16), clayMat(body,{vc:false})); fin.position.y=1.71; fin.castShadow=true; g.add(fin);
+      g.add(tube([[.25,1.12],[.5,1.07],[.61,.78],[.53,.47],[.4,.34]],.036,body));
+      g.add(tube([[-.24,.5],[-.42,.79],[-.56,1.08],[-.68,1.36],[-.78,1.52]],.08,body,.36));
+      g.add(aoBlob(.6)); g.rotation.y=.42;
+    }
+    if(id==='mabkhara'){
+      const O=toW([[96,52],[104,50],[122,36],[138,16],[156,13],[176,16],[196,32],[212,46],[222,46]]);
+      const geo=latheGeo(O,{thick:.035,minInner:.1}), key='mab:'+body, kind=(MAT[body]||MAT.red).kind;
+      DECO[key]=DECO[key]||decoTex(kind, geo.userData, [{y0:.97,y1:1.13,count:9,w:.5}], true);
+      const mat=clayMat(body,{tex:DECO[key]}); mat.emissiveMap=DECO[key].emissive; mat.emissive=new THREE.Color(0xffffff); mat.emissiveIntensity=1.3;
+      const m=new THREE.Mesh(geo,mat); m.castShadow=m.receiveShadow=true; g.add(m);
+      const u=geo.userData, Yc=u.Ytop-.09, rc=u.innerR(Yc)*.94;
+      const coal=new THREE.Mesh(new THREE.CircleGeometry(rc,48), new THREE.MeshStandardMaterial({color:0x2a1208, emissive:0xff5a14, emissiveIntensity:1.4, emissiveMap:tex('std').map, roughness:1})); coal.rotation.x=-Math.PI/2; coal.position.y=Yc; g.add(coal);
+      const lumpM=new THREE.MeshStandardMaterial({color:0x221008, emissive:0xff7a2a, emissiveIntensity:.55, roughness:.95});
+      for(let i=0;i<7;i++){ const a=i/7*TAU+.3, rr=rc*(i%2?.55:.25); const l=new THREE.Mesh(new THREE.IcosahedronGeometry(.045+.02*(i%3),1), lumpM); l.position.set(Math.cos(a)*rr,Yc+.025,Math.sin(a)*rr); l.rotation.set(i,i*2,i*.5); g.add(l); }
+      const pl=new THREE.PointLight(0xff7a30,1.6,1.4,2); pl.position.set(0,Yc+.25,0); g.add(pl);
+      g.add(aoBlob(.6));
+    }
+    if(id==='plate'){
+      const m=vessel(toW([[150,88],[156,86],[174,68],[186,48],[194,46]]),body,{thick:.034}); g.add(m); g.add(aoBlob(.75,.5));
+      const u=m.geometry.userData, heightAt=r=>{ let Y=u.floorY; while(Y<u.Ytop&&u.innerR(Y)<r) Y+=.004; return Y; };
+      const dm=new THREE.MeshPhysicalMaterial({color:'#5A2810', roughness:.38, clearcoat:.7, clearcoatRoughness:.3, bumpMap:tex('std').bump, bumpScale:3});
+      [[-.3,.02,-.4],[-.1,-.12,.3],[.12,-.04,-.2],[.32,.06,.5],[0,.16,.1],[-.2,.24,-.9],[.22,.26,.8],[-.38,-.18,1.2],[.36,-.2,-1]].forEach(([x,z,a])=>{
+        const r=Math.hypot(x,z); const d=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),dm); d.scale.set(.125,.062,.064); d.rotation.y=a; d.rotation.z=.08;
+        d.position.set(x,heightAt(r)+.05,z); d.castShadow=true; d.receiveShadow=true; g.add(d); });
+      frame={x0:-1.12,x1:1.12,y0:-.32,y1:2.37};
+    }
+    if(id==='hibb'){
+      g.add(vessel(toW([[44,30],[50,27],[62,29],[90,52],[128,66],[166,62],[196,46],[214,34],[222,32]]),body));
+      g.add(tube([[.36,1.5],[.52,1.55],[.62,1.4],[.58,1.22]],.034,body)); g.add(tube([[-.36,1.5],[-.52,1.55],[-.62,1.4],[-.58,1.22]],.034,body));
+      g.add(aoBlob(.6)); g.rotation.y=.28;
+    }
+    if(id==='taqa'){
+      const O=toW([[34,24],[40,21],[64,24],[100,40],[146,52],[184,48],[208,38],[222,34]]);
+      const geo=latheGeo(O,{}), key='taqa:'+body, kind=(MAT[body]||MAT.red).kind;
+      DECO[key]=DECO[key]||decoTex(kind, geo.userData, [{y0:.82,y1:1.04,count:16,w:.6},{y0:.6,y1:.76,count:16,w:.5,off:.5}], false);
+      const m=new THREE.Mesh(geo, clayMat(body,{tex:DECO[key]})); m.castShadow=m.receiveShadow=true; g.add(m); g.add(aoBlob(.5));
+    }
+    if(id==='cup'){
+      const m=vessel(toW([[112,40],[118,39],[160,38],[198,34],[216,29],[222,28]]),body,{thick:.05}); g.add(m);
+      g.add(liquid(m,.8,'#2E160B',.08));
+      g.add(tube([[.36,.86],[.6,.85],[.69,.58],[.59,.3],[.33,.25]],.046,body)); g.add(aoBlob(.55)); g.rotation.y=-.55;
+    }
+    if(id==='burma'){
+      g.add(vessel(toW([[122,64],[128,68],[156,76],[188,70],[210,56],[222,48]],222),body));
+      g.add(vessel(toW([[74,7],[80,9],[88,18],[100,42],[112,60],[122,70]],222),body,{closed:true}));
+      const k=new THREE.Mesh(new THREE.SphereGeometry(.085,32,16),clayMat(body,{vc:false})); k.scale.y=.6; k.position.y=1.5; k.castShadow=true; g.add(k);
+      g.add(tube([[.68,.94],[.84,.92],[.86,.76],[.7,.7]],.04,body)); g.add(tube([[-.68,.94],[-.84,.92],[-.86,.76],[-.7,.7]],.04,body));
+      g.add(aoBlob(.75)); g.rotation.y=.2;
+    }
+    return {g,frame};
+  }
+  function pieceFromShape(R,H,body){
+    const O=R.map((r,i)=>({Y:i/(R.length-1)*H, R:r}));
+    const g=new THREE.Group(); g.add(vessel(O,body,{thick:.07,minInner:.06})); g.add(aoBlob(R[0]*1.6,.6));
+    return g;
+  }
+
+  /* ---- shared studio lighting */
+  function stage(renderer,o={}){
+    const scene=new THREE.Scene();
+    const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture; pm.dispose();
+    scene.add(new THREE.HemisphereLight(0xfff1dc,0x5a3a22,o.hemi??.55));
+    const key=new THREE.DirectionalLight(0xfff0dc,o.key??2.7); key.position.set(-3.2,6,4.5); key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+    Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:22}); key.shadow.bias=-.0004; key.shadow.normalBias=.025; key.shadow.radius=5;
+    scene.add(key,key.target);
+    const rim=new THREE.DirectionalLight(o.rimColor??0xffd2a0,o.rim??1); rim.position.set(3.5,3,-4); scene.add(rim);
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(16,16), new THREE.ShadowMaterial({opacity:o.shadow??.32})); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+    return {scene,key,rim};
+  }
+  /* off-axis framing: the eye sits above the piece but looks level, so verticals stay straight like a product photo */
+  function frameCam(cam,f,eyeY,D){ cam.position.set(0,eyeY,D); cam.lookAt(0,eyeY,0); cam.updateMatrixWorld(); const n=.1;
+    cam.near=n; cam.far=200; cam.projectionMatrix.makePerspective(n*f.x0/D, n*f.x1/D, n*(f.y1-eyeY)/D, n*(f.y0-eyeY)/D, n, 200); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); }
+  function mkRenderer(canvas,o={}){
+    const r=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:!!o.keep, powerPreference:'high-performance'});
+    r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=o.exposure??1.05;
+    r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; r.setClearColor(0x000000,0); return r;
+  }
+  function disposeTree(o){ o.traverse(x=>{ if(x.geometry) x.geometry.dispose(); if(x.material){ (Array.isArray(x.material)?x.material:[x.material]).forEach(m=>{ if(!m.userData.keep) m.dispose(); }); } }); }
+
+  /* ---- one offscreen renderer: each picture is drawn once, then served as an image */
+  const offCanvas=cnv(500,600); const OR=mkRenderer(offCanvas,{keep:true}); OR.setPixelRatio(1); OR.setSize(500,600,false);
+  const OS=stage(OR); const OC=new THREE.PerspectiveCamera();
+  function render(kind,spec){
+    let built;
+    if(kind==='prod') built=product(spec.id,spec.body);
+    else built={g:pieceFromShape(spec.R,spec.H,spec.body), frame:{x0:-1.6,x1:1.6,y0:-.3,y1:3.54}};
+    OS.scene.add(built.g); const f=built.frame, h=f.y1-f.y0;
+    frameCam(OC,f, f.y0+h*1.55, h*5.2);
+    OR.render(OS.scene,OC);
+    let url=offCanvas.toDataURL('image/webp',.9);
+    if(url.indexOf('image/webp')<0) url=offCanvas.toDataURL('image/png');
+    OS.scene.remove(built.g); disposeTree(built.g);
+    return url;
+  }
+
+  /* ---- live viewer in the product dialog: drag to turn the piece */
+  const viewer=(()=>{
+    let R3=null, S=null, cam=null, grp=null, host=null, raf=0, rotY=0, vel=.004, drag=null, cur=null, f=null;
+    function size(){ if(!host||!f) return; const w=host.clientWidth, h=host.clientHeight; if(!w||!h) return; R3.setPixelRatio(Math.min(devicePixelRatio,2)); R3.setSize(w,h,false);
+      const fh=f.y1-f.y0, fw=f.x1-f.x0, asp=w/h, ff={...f}; if(asp>fw/fh){ const nw=fh*asp; ff.x0=-nw/2; ff.x1=nw/2; } else { const nh=fw/asp, cy=(f.y0+f.y1)/2; ff.y0=cy-nh/2; ff.y1=cy+nh/2; }
+      frameCam(cam,ff,ff.y0+(ff.y1-ff.y0)*1.55,(ff.y1-ff.y0)*5.2); }
+    function build(){ if(grp){ S.scene.remove(grp); disposeTree(grp); } const b=product(cur.id,cur.body); grp=new THREE.Group(); grp.add(b.g); f=b.frame; S.scene.add(grp); size(); }
+    function loop(){ raf=requestAnimationFrame(loop); if(!drag){ rotY+=vel; vel+=(.004-vel)*.02; } grp.rotation.y=rotY; R3.render(S.scene,cam); }
+    return {
+      show(el,id,body){
+        host=el; cur={id,body};
+        if(!R3){ const c=document.createElement('canvas'); R3=mkRenderer(c); S=stage(R3); cam=new THREE.PerspectiveCamera(); }
+        el.prepend(R3.domElement);
+        build(); const img=el.querySelector('img'); if(img) img.style.visibility='hidden';
+        const cv=R3.domElement;
+        cv.onpointerdown=e=>{ drag={x:e.clientX, r:rotY}; cv.setPointerCapture(e.pointerId); el.style.cursor='grabbing'; };
+        cv.onpointermove=e=>{ if(!drag) return; const nr=drag.r+(e.clientX-drag.x)*.012; vel=(nr-rotY)*.6; rotY=nr; };
+        cv.onpointerup=cv.onpointercancel=()=>{ drag=null; el.style.cursor=''; };
+        cancelAnimationFrame(raf); if(reduce) R3.render(S.scene,cam); else loop();
+      },
+      setBody(b){ if(!cur) return; cur.body=b; build(); if(reduce) R3.render(S.scene,cam); },
+      resize(){ if(host){ size(); if(reduce) R3.render(S.scene,cam); } },
+      hide(){ cancelAnimationFrame(raf); raf=0; if(grp){ S.scene.remove(grp); disposeTree(grp); grp=null; } host=null; }
+    };
+  })();
+  addEventListener('resize',()=>viewer.resize());
+
+  /* ---- hero: the lump is thrown into a jar, then fired; the loop stops when it is done */
+  function startHero(){
+    const canvas=$('#heroGL'); const R3=mkRenderer(canvas,{exposure:1.1});
+    const S=stage(R3,{key:2.2, hemi:.35, rim:.4, shadow:.5}); const cam=new THREE.PerspectiveCamera();
+    const F={x0:-2.4,x1:2.4,y0:-.6,y1:5.0};
+    const kiln=new THREE.PointLight(0xff8a3a,0,9,1.6); kiln.position.set(0,1.5,-1.8); S.scene.add(kiln);
+    const under=new THREE.PointLight(0xffa860,0,5,2); under.position.set(0,.25,1.2); S.scene.add(under);
+    const RAW=new THREE.Color('#958A7A'), HOT=new THREE.Color('#FF7A3A'), FIRED=new THREE.Color('#B4532C');
+    const mat=clayMat('raw'); const emis=new THREE.Color(0xff4a10);
+    const KF=[
+      [[402,58],[408,80],[422,96],[442,104],[462,108],[476,108],[488,104],[496,98],[500,92]],
+      [[246,70],[266,68],[308,68],[350,70],[392,72],[432,74],[466,76],[488,76],[500,74]],
+      [[186,62],[201,52],[232,60],[284,104],[346,130],[402,126],[452,100],[486,74],[500,66]]].map(k=>toW(k,500));
+    const lerpO=(a,b,k)=>a.map((p,i)=>({Y:p.Y+(b[i].Y-p.Y)*k, R:p.R+(b[i].R-p.R)*k}));
+    const pot=new THREE.Mesh(new THREE.BufferGeometry(),mat); pot.castShadow=pot.receiveShadow=true; S.scene.add(pot);
+    const wheelMat=new THREE.MeshStandardMaterial({color:0x6e655c, roughness:.45, metalness:.35, transparent:true});
+    const wheel=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.5,.09,96),wheelMat); wheel.position.y=-.046; wheel.receiveShadow=true; S.scene.add(wheel);
+    S.scene.add(aoBlob(.95,.5));
+    const NS=160, sp=new Float32Array(NS*3), sc=new Float32Array(NS*3), life=new Float32Array(NS), vel=new Float32Array(NS*3);
+    const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(sp,3)); sg.setAttribute('color',new THREE.BufferAttribute(sc,3));
+    const dot=(()=>{ const c=cnv(64,64), g=c.getContext('2d'); const gr=g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.3,'rgba(255,220,160,.8)'); gr.addColorStop(1,'rgba(255,140,40,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+    S.scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:.09,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+    let si=0; function spawn(n){ for(let k=0;k<n;k++){ const i=si++%NS; sp[i*3]=(Math.random()-.5)*2.8; sp[i*3+1]=Math.random()*.4; sp[i*3+2]=(Math.random()-.5)*1.2; vel[i*3]=(Math.random()-.5)*.006; vel[i*3+1]=.012+Math.random()*.026; life[i]=1; } }
+    function stepSparks(){ for(let i=0;i<NS;i++){ if(life[i]<=0){ sc[i*3]=sc[i*3+1]=sc[i*3+2]=0; continue; } sp[i*3]+=vel[i*3]+Math.sin(sp[i*3+1]*4+i)*.002; sp[i*3+1]+=vel[i*3+1]; life[i]-=.011+Math.random()*.008; const L=Math.max(0,life[i]); sc[i*3]=L; sc[i*3+1]=L*.75; sc[i*3+2]=L*.45; }
+      sg.attributes.position.needsUpdate=true; sg.attributes.color.needsUpdate=true; }
+    function size(){ const w=canvas.clientWidth, h=canvas.clientHeight; if(!w) return; R3.setPixelRatio(Math.min(devicePixelRatio,2)); R3.setSize(w,h,false); frameCam(cam,F,6.6,20); }
+    function shape(O){ pot.geometry.dispose(); pot.geometry=latheGeo(O,{thick:.09,segs:96,n:56}); }
+    function look(c,rough,clear,e,glow){ mat.color.copy(c); mat.roughness=rough; mat.clearcoat=clear; mat.emissive.copy(emis).multiplyScalar(e); kiln.intensity=glow*22; under.intensity=glow*3; setGlow(glow); }
+    const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    let raf=0, done=false;
+    function final(){ cancelAnimationFrame(raf); raf=0; done=true; shape(KF[2]); look(FIRED,.92,0,0,.85); wheel.visible=false; sc.fill(0); sg.attributes.color.needsUpdate=true; pot.rotation.y=.6;
+      R3.render(S.scene,cam); $('#heroTitle').classList.add('lit'); setStage('done'); $('#replay').hidden=false; }
+    function play(){
+      cancelAnimationFrame(raf); done=false; size(); $('#replay').hidden=true; $('#heroTitle').classList.remove('lit'); wheel.visible=true; wheelMat.opacity=1; life.fill(0);
+      if(reduce){ final(); return; }
+      const t0=performance.now(); let st='';
+      const go=nowT=>{
+        const s=(nowT-t0)/1000; let O=KF[2], c=RAW, rough=.42, clear=.25, e=0, glow=0, spin=1, wop=1, sn=0, stg;
+        if(s<.7){ O=KF[0]; stg='raw'; spin=s/.7; }
+        else if(s<1.8){ O=lerpO(KF[0],KF[1],ease((s-.7)/1.1)); stg='wheel'; }
+        else if(s<3.0){ O=lerpO(KF[1],KF[2],ease((s-1.8)/1.2)); stg='wheel'; }
+        else if(s<5.2){ const k=(s-3)/2.2; stg='kiln';
+          c=k<.45? RAW.clone().lerp(HOT,ease(k/.45)) : HOT.clone().lerp(FIRED,ease((k-.45)/.55));
+          rough=.42+.5*Math.min(1,k*1.6); clear=.25*(1-Math.min(1,k*2)); e=k<.45? ease(k/.45)*.9 : .9*(1-ease((k-.45)/.55));
+          glow=k<.45? 1.25*ease(k/.45) : 1.25-.4*ease((k-.45)/.55); spin=Math.max(0,1-k*3); wop=Math.max(0,1-k*2.6); sn=k<.7?3:1;
+          if(k>.3) $('#heroTitle').classList.add('lit'); }
+        else if(s<6.6){ stg='done'; c=FIRED; rough=.92; clear=0; glow=.85; spin=0; wop=0; }
+        else { final(); return; }
+        if(stg!==st){ st=stg; setStage(stg); }
+        if(s<3.05) shape(O);
+        look(c,rough,clear,e,glow); pot.rotation.y+=.22*spin; wheel.rotation.y+=.22*spin; wheelMat.opacity=wop; wheel.visible=wop>.01;
+        spawn(sn); stepSparks(); R3.render(S.scene,cam);
+        raf=requestAnimationFrame(go);
+      };
+      shape(KF[0]); look(RAW,.42,.25,0,0); raf=requestAnimationFrame(go);
+    }
+    new ResizeObserver(()=>{ size(); if(done) R3.render(S.scene,cam); }).observe(canvas);
+    $('#replay').onclick=play;
+    size(); play();
+  }
+
+  /* ---- the visitors' wheel: renders only while on screen */
+  function startWheel(){
+    const box=$('#wheelBox'), canvas=$('#wheelGL'), hint=$('#wheelHint');
+    let R3; try{ R3=mkRenderer(canvas,{exposure:1.1}); }catch(e){ $('#wheelFail').hidden=false; hint.hidden=true; return; }
+    const S=stage(R3,{key:2.4, hemi:.45, rim:.9, shadow:.45}); const cam=new THREE.PerspectiveCamera();
+    const F={x0:-1.8,x1:1.8,y0:-.45,y1:3.15};
+    const head=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.3,.1,96), new THREE.MeshStandardMaterial({color:0x4d4741, roughness:.5, metalness:.4})); head.position.y=-.05; head.receiveShadow=true; S.scene.add(head);
+    const pan=new THREE.Mesh(new THREE.TorusGeometry(1.75,.07,16,96), new THREE.MeshStandardMaterial({color:0x2b2622, roughness:.6})); pan.rotation.x=Math.PI/2; pan.position.y=-.06; S.scene.add(pan);
+    const pivot=new THREE.Group(); S.scene.add(pivot);
+    let R=new Array(K).fill(.62), H=.95, V0=0, mat=clayMat(studio.body), mesh=null;
+    const vol=()=>R.reduce((s,r)=>s+r*r,0)/K*H;
+    function rebuild(){ if(mesh){ pivot.remove(mesh); mesh.geometry.dispose(); }
+      const O=R.map((r,i)=>({Y:i/(K-1)*H, R:r})); mesh=new THREE.Mesh(latheGeo(O,{thick:.07,minInner:.06,segs:96,n:60}),mat); mesh.castShadow=mesh.receiveShadow=true; pivot.add(mesh); }
+    const PRE={ jar:[[.55,.92,1.02,.82,.4,.46],1.75], vase:[[.46,.72,.6,.34,.26,.42],2.35], bowl:[[.42,.72,1.02,1.24,1.36,1.42],.62], lump:[[.62,.62,.62,.62,.6,.56],.95] };
+    const expand=a=>{ const c=new THREE.CatmullRomCurve3(a.map((r,i)=>new THREE.Vector3(r,i/(a.length-1),0))); return new Array(K).fill(0).map((_,i)=>c.getPoint(i/(K-1)).x); };
+    R=expand(PRE.lump[0]); H=PRE.lump[1]; V0=vol(); rebuild();
+    let anim=null;
+    function preset(name){ const p=PRE[name]; if(!p) return; anim={t0:performance.now(), from:R.slice(), to:expand(p[0]), h0:H, h1:p[1]}; hint.classList.add('off'); kick(); }
+    function size(){ const w=canvas.clientWidth, h=canvas.clientHeight; if(!w) return; R3.setPixelRatio(Math.min(devicePixelRatio,2)); R3.setSize(w,h,false); frameCam(cam,F,5.4,15); }
+    const ray=new THREE.Raycaster(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),0), hit=new THREE.Vector3(), ndc=new THREE.Vector2();
+    let press=null;
+    function toWorld(e){ const r=canvas.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,cam); return ray.ray.intersectPlane(plane,hit)? hit.clone() : null; }
+    box.addEventListener('pointerdown',e=>{ const p=toWorld(e); if(!p) return; press=p; box.setPointerCapture(e.pointerId); box.classList.add('shaping'); hint.classList.add('off'); anim=null; kick(); });
+    box.addEventListener('pointermove',e=>{ if(press){ const p=toWorld(e); if(p) press=p; } });
+    const end=()=>{ press=null; box.classList.remove('shaping'); };
+    box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
+    function sculpt(){
+      if(!press) return false;
+      const y=press.y, target=Math.min(1.5,Math.max(.14,Math.abs(press.x)));
+      if(y<-.05||y>H+.3) return false;
+      const sig=.1+.1*H; let changed=false;
+      for(let i=0;i<K;i++){ const yi=i/(K-1)*H, w=Math.exp(-Math.pow((yi-Math.min(y,H))/sig,2)); if(w<.01) continue; const d=(target-R[i])*w*.16; if(Math.abs(d)>1e-4){ R[i]+=d; changed=true; } }
+      if(!changed) return false;
+      const s=R.slice(); for(let i=1;i<K-1;i++) R[i]=s[i]*.8+(s[i-1]+s[i+1])*.1;
+      R=R.map(r=>Math.min(1.55,Math.max(.14,r)));
+      const mean=R.reduce((a,r)=>a+r*r,0)/K; H=Math.min(2.85,Math.max(.32,V0/mean));
+      return true;
+    }
+    let visible=false, raf=0;
+    function frame(){
+      raf=0; let dirty=false;
+      if(anim){ const k=Math.min(1,(performance.now()-anim.t0)/450), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; R=anim.from.map((r,i)=>r+(anim.to[i]-r)*e); H=anim.h0+(anim.h1-anim.h0)*e; dirty=true; if(k>=1){ anim=null; V0=vol(); } }
+      if(sculpt()) dirty=true;
+      if(dirty) rebuild();
+      if(!reduce){ pivot.rotation.y+=.11; head.rotation.y+=.11; }
+      R3.render(S.scene,cam);
+      if(visible&&(!reduce||anim||press)) raf=requestAnimationFrame(frame);
+    }
+    function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
+    new IntersectionObserver(es=>{ visible=es[0].isIntersecting&&document.visibilityState==='visible'; if(visible) kick(); },{threshold:.05}).observe(box);
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') visible=false; else { const r=box.getBoundingClientRect(); visible=r.bottom>0&&r.top<innerHeight; if(visible) kick(); } });
+    new ResizeObserver(()=>{ size(); kick(); }).observe(canvas);
+    size(); kick();
+    api.wheel={ preset, setBody(b){ mat.dispose(); mat=clayMat(b); if(mesh) mesh.material=mat; kick(); }, shape(){ return {R:R.slice(), H}; } };
+  }
+  const api={render, viewer, startHero, startWheel, wheel:null};
+  return api;
+}
 })();
 </script>
 </body>
