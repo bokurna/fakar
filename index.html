@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أتون | فخّار سعودي من بريدة</title>
+<meta name="description" content="فخّار سعودي يُشكَّل باليد في بريدة ويُفخَر على ٩٠٠ درجة: فناجيل، مباخر، صحون تمر وقطع للبيت، وطلبات بالجملة للمقاهي والشركات.">
+<meta name="theme-color" content="#1C120D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kiln:#1C120D;      /* inside the kiln */
+  --kiln-2:#2B1B12;
+  --kiln-3:#3D2618;
+  --ember:#EE8A3E;     /* live coal */
+  --ember-hi:#FFC47E;
+  --clay:#B0532E;      /* fired red clay */
+  --sand:#E6D2AE;      /* Najdi mud plaster */
+  --sand-2:#D9C096;
+  --plaster:#F3E7D0;
+  --indigo:#1F2C5F;    /* painted Najdi door */
+  --indigo-2:#152046;
+  --ink:#33241A;
+  --ink-soft:#6A5442;
+  --ivory:#F7EBDA;
+  --gold:#C9963F;
+
+  --display:"Aref Ruqaa", "Amiri", serif;
+  --sans:"Almarai", "Segoe UI", Tahoma, sans-serif;
+  --gutter:clamp(18px, 4.4vw, 64px);
+  --maxw:1360px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .06  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--sand); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.85; -webkit-font-smoothing:antialiased}
+html[lang="en"] body{line-height:1.65}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--ember); outline-offset:3px; border-radius:4px}
+.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter)}
+.skip{position:absolute; inset-inline-start:12px; top:-60px; background:var(--ember); color:var(--kiln); padding:8px 14px; z-index:100; border-radius:4px; text-decoration:none; font-weight:700}
+.skip:focus{top:12px}
+section[id]{scroll-margin-top:76px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; font-family:var(--sans); font-weight:700; font-size:17px; line-height:1;
+  padding:18px 32px; border-radius:60px; border:1.5px solid transparent; text-decoration:none; transition:background-color .18s, color .18s, border-color .18s, transform .18s}
+.btn:active{transform:translateY(1px)}
+.btn-fire{background:var(--ember); color:#2A1409}
+.btn-fire:hover{background:var(--ember-hi)}
+.btn-line{border-color:rgba(247,235,218,.4); color:var(--ivory)}
+.btn-line:hover{border-color:var(--ivory); background:rgba(247,235,218,.06)}
+.btn-indigo{background:var(--indigo); color:var(--ivory)}
+.btn-indigo:hover{background:var(--indigo-2)}
+.btn-ghost{border-color:var(--indigo); color:var(--indigo)}
+.btn-ghost:hover{background:var(--indigo); color:var(--ivory)}
+.btn-sm{font-size:15px; padding:11px 18px}
+.btn-block{width:100%}
+
+/* ---------- header ---------- */
+.top{position:sticky; top:0; z-index:40; background:rgba(28,18,13,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:var(--ivory); border-bottom:1px solid rgba(201,150,63,.18)}
+.top .wrap{display:flex; align-items:center; gap:32px; height:76px}
+.mark{display:flex; align-items:center; gap:12px; text-decoration:none}
+.mark b{font-family:var(--display); font-weight:700; font-size:40px; line-height:1; color:var(--ivory); transform:translateY(-3px)}
+html[lang="en"] .mark b{font-size:32px; transform:none}
+.mark span{font-size:13px; color:rgba(247,235,218,.6); border-inline-start:1px solid rgba(201,150,63,.35); padding-inline-start:12px; line-height:1.3}
+.nav{display:flex; gap:30px; margin-inline-start:auto}
+.nav a{font-size:16px; text-decoration:none; color:rgba(247,235,218,.82); padding:6px 0; position:relative}
+.nav a:hover{color:var(--ivory)}
+.nav a::after{content:""; position:absolute; inset-inline:0; bottom:0; height:1.5px; background:var(--ember); transform:scaleX(0); transition:transform .2s}
+.nav a:hover::after{transform:scaleX(1)}
+.tools{display:flex; gap:10px; align-items:center}
+.lang{background:none; border:1px solid rgba(247,235,218,.25); color:var(--ivory); border-radius:40px; padding:8px 16px; font-size:15px}
+.lang:hover{border-color:var(--ivory)}
+.cart-btn{display:flex; align-items:center; gap:10px; background:var(--ivory); color:var(--kiln); border:0; border-radius:40px; padding:8px 10px 8px 16px; font-size:15px; font-weight:700}
+html[dir="rtl"] .cart-btn{padding:8px 16px 8px 10px}
+.cart-btn .count{min-width:26px; height:26px; border-radius:13px; background:var(--ember); color:#2A1409; display:inline-grid; place-items:center; font-size:13px; font-weight:800; padding:0 7px}
+.cart-btn.bump .count{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.4)}}
+@media (max-width:900px){ .nav{display:none} .tools{margin-inline-start:auto} .mark span{display:none} }
+
+/* ---------- hero (inside the kiln) ---------- */
+.hero{position:relative; color:var(--ivory); overflow:hidden; isolation:isolate;
+  background:radial-gradient(70% 80% at 28% 72%, #4A2A19 0%, #2B1A11 42%, var(--kiln) 75%)}
+html[dir="ltr"] .hero{background:radial-gradient(70% 80% at 72% 72%, #4A2A19 0%, #2B1A11 42%, var(--kiln) 75%)}
+.hero::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.55; mix-blend-mode:overlay; z-index:-1; pointer-events:none}
+.hero .wrap{display:grid; grid-template-columns:1.08fr .92fr; gap:32px; align-items:center; min-height:min(calc(100svh - 76px - 96px), 860px); padding-block:48px 40px}
+.hero h1{font-family:var(--display); font-weight:700; margin:0; font-size:clamp(66px, 8.6vw, 142px); line-height:1.32;
+  background:linear-gradient(180deg, #F8EDDD 0%, #F8EDDD 44%, #FFD7A0 70%, #F29A4A 86%, #E0702E 100%);
+  background-size:100% 230%; background-position:0 0; -webkit-background-clip:text; background-clip:text; color:transparent;
+  transition:background-position 1.6s cubic-bezier(.3,.6,.2,1), filter 1.6s ease; padding-bottom:.08em}
+.hero h1.lit{background-position:0 100%; filter:drop-shadow(0 0 34px rgba(238,138,62,.28))}
+.hero h1 span{display:block}
+.hero h1 span + span{padding-inline-start:.9em}
+html[lang="en"] .hero h1{font-size:clamp(52px, 6.2vw, 100px); line-height:1.1; letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.45vw,20px); line-height:2; color:rgba(247,235,218,.78); max-width:31em; margin:26px 0 38px; font-weight:300}
+html[lang="en"] .lede{line-height:1.7}
+.ctas{display:flex; flex-wrap:wrap; gap:14px}
+.stage{position:relative; display:flex; flex-direction:column; align-items:center}
+.stage svg{width:100%; max-width:520px; height:auto; overflow:visible}
+.cap{display:flex; align-items:center; gap:18px; margin-top:4px; font-size:15px; color:rgba(247,235,218,.6); min-height:28px}
+.cap b{font-family:var(--display); font-weight:700; font-size:24px; color:var(--ember-hi); line-height:1}
+html[lang="en"] .cap b{font-size:20px}
+.replay{background:none; border:0; padding:0; color:rgba(247,235,218,.7); font-size:14px; text-decoration:underline; text-underline-offset:4px}
+.replay:hover{color:var(--ivory)}
+.replay[hidden]{display:none}
+
+.facts{position:relative; border-top:1px solid rgba(201,150,63,.22)}
+.facts ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr)}
+.facts li{padding:22px 0 26px; padding-inline-end:24px; font-size:14px; line-height:1.6; color:rgba(247,235,218,.6)}
+.facts b{display:block; color:var(--ivory); font-weight:700; font-size:15px; margin-bottom:3px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr; min-height:0; padding-block:20px 36px; gap:4px}
+  .stage{order:-1} .stage svg{max-width:340px}
+  .lede{margin:18px 0 28px}
+  .facts ul{grid-template-columns:1fr 1fr} .facts li{padding:16px 0 18px; padding-inline-end:14px}
+}
+
+/* ---------- section heads ---------- */
+.sec{padding-block:clamp(72px, 10vw, 136px)}
+.head{display:flex; align-items:flex-end; justify-content:space-between; gap:28px; flex-wrap:wrap; margin-bottom:clamp(36px,5vw,64px)}
+.head h2{font-family:var(--display); font-weight:700; font-size:clamp(48px,5.8vw,84px); line-height:1.3; margin:0; color:var(--indigo)}
+html[lang="en"] .head h2{line-height:1.1}
+.head p{margin:10px 0 0; max-width:34em; color:var(--ink-soft); font-size:17px}
+
+/* ---------- shop: a majlis wall of niches ---------- */
+.shop{position:relative; isolation:isolate}
+.shop::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.5; mix-blend-mode:multiply; z-index:-1; pointer-events:none}
+.filters{display:flex; flex-wrap:wrap; gap:8px}
+.filters button{font-size:15px; font-weight:700; padding:10px 20px; border-radius:40px; border:1.5px solid rgba(31,44,95,.28); background:transparent; color:var(--indigo)}
+.filters button:hover{border-color:var(--indigo)}
+.filters button[aria-pressed="true"]{background:var(--indigo); border-color:var(--indigo); color:var(--ivory)}
+.wall{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(40px,4vw,64px) clamp(22px,2.6vw,40px)}
+.piece{display:flex; flex-direction:column}
+.frame{position:relative; filter:drop-shadow(0 1px 0 rgba(255,250,240,.7)) drop-shadow(0 -1px 0 rgba(120,80,40,.25))}
+.frame:focus-within{outline:3px solid var(--ember); outline-offset:6px; border-radius:4px}
+.niche{all:unset; cursor:pointer; display:block; width:100%; aspect-ratio:3/4.1; box-sizing:border-box; padding:9px;
+  background:linear-gradient(180deg, #F6EBD6, #EAD8B6);
+  clip-path:polygon(0 20%, 50% 0, 100% 20%, 100% 100%, 0 100%)}
+.niche-in{position:relative; display:flex; align-items:flex-end; justify-content:center; width:100%; height:100%;
+  clip-path:polygon(0 19.4%, 50% 0, 100% 19.4%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(0deg, #CDAE7E 0 7.5%, #B99766 7.5% 8.4%, transparent 8.4%),
+    linear-gradient(180deg, rgba(74,42,22,.55) 0%, rgba(74,42,22,.18) 30%, rgba(74,42,22,0) 58%),
+    linear-gradient(90deg, rgba(74,42,22,.22), rgba(74,42,22,0) 16%, rgba(74,42,22,0) 84%, rgba(74,42,22,.22)),
+    radial-gradient(80% 50% at 50% 78%, #E2C99E, #C9AA7A);
+  padding-bottom:5.5%}
+.niche-in svg{width:88%; height:auto; max-height:84%; position:relative; z-index:1}
+.niche:hover .niche-in{background-color:transparent}
+.piece h3{font-family:var(--display); font-weight:700; font-size:27px; line-height:1.45; margin:20px 0 0; color:var(--ink)}
+html[lang="en"] .piece h3{font-size:23px; line-height:1.25}
+.piece .meta{font-size:14px; color:var(--ink-soft); margin:2px 0 0; line-height:1.6}
+.buy{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
+.price{font-weight:800; font-size:18px; color:var(--ink); white-space:nowrap}
+.price small{font-weight:400; font-size:13px; color:var(--ink-soft)}
+.add{background:none; border:1.5px solid var(--indigo); color:var(--indigo); border-radius:40px; padding:8px 16px; font-size:14px; font-weight:700; transition:background-color .15s, color .15s}
+.add:hover{background:var(--indigo); color:var(--ivory)}
+.dots{display:flex; gap:6px; margin-top:10px}
+.dots i{width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(51,36,26,.3), 0 1px 0 rgba(255,255,255,.5)}
+.note{margin-top:56px; font-size:15px; color:var(--ink-soft); max-width:40em}
+.empty{grid-column:1/-1; padding:40px 0; font-size:18px}
+@media (max-width:1080px){ .wall{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:700px){ .wall{grid-template-columns:1fr 1fr; gap:34px 16px} .piece h3{font-size:22px; margin-top:14px} .buy{flex-wrap:wrap} .add{width:100%} }
+
+/* ---------- craft (back in the kiln) ---------- */
+.craft{position:relative; background:var(--kiln); color:var(--ivory); isolation:isolate; margin-top:30px}
+.craft::after{content:""; position:absolute; inset:0; background:var(--grain); opacity:.5; mix-blend-mode:overlay; z-index:-1; pointer-events:none}
+.craft::before{content:""; position:absolute; inset-inline:0; top:-29px; height:30px; background:var(--kiln);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 30V22h7v-8h7V6h8V0h16v6h8v8h7v8h7v8z'/%3E%3C/svg%3E") repeat-x bottom / 60px 30px;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 30V22h7v-8h7V6h8V0h16v6h8v8h7v8h7v8z'/%3E%3C/svg%3E") repeat-x bottom / 60px 30px}
+.craft .head h2{color:var(--ivory)}
+.craft .head p{color:rgba(247,235,218,.65)}
+.craft-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(32px,5vw,80px); align-items:start}
+.chart svg{width:100%; height:auto; overflow:visible; direction:ltr}
+.chart text{fill:rgba(247,235,218,.55); font-family:var(--sans); font-size:15px}
+.chart .gl{stroke:rgba(247,235,218,.08)}
+.chart .lbl{font-family:var(--display); font-weight:700; font-size:24px; fill:var(--ember-hi); opacity:0; transition:opacity .25s}
+.chart .lbl.on{opacity:1}
+.chart .seg{fill:none; stroke:var(--ember-hi); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .25s}
+.chart .seg.on{opacity:.9}
+.steps{list-style:none; margin:0; padding:0; counter-reset:s}
+.steps li{counter-increment:s; display:grid; grid-template-columns:52px 1fr; gap:0 10px; padding:16px 14px 18px; border-radius:6px; cursor:default; transition:background-color .2s}
+.steps li::before{content:counter(s, arabic-indic); grid-row:span 2; font-family:var(--display); font-weight:700; font-size:36px; line-height:1.2; color:rgba(238,138,62,.45); transition:color .2s}
+html[lang="en"] .steps li::before{content:counter(s)}
+.steps li.on{background:rgba(238,138,62,.1)}
+.steps li.on::before{color:var(--ember)}
+.steps b{font-family:var(--display); font-weight:700; font-size:25px; line-height:1.5}
+html[lang="en"] .steps b{font-size:21px; line-height:1.3}
+.steps b em{font-style:normal; font-family:var(--sans); font-weight:400; font-size:13px; color:rgba(247,235,218,.5); margin-inline-start:10px}
+.steps span{font-size:15px; line-height:1.85; color:rgba(247,235,218,.72); font-weight:300}
+@media (max-width:900px){ .craft-grid{grid-template-columns:1fr} }
+@media (max-width:560px){ .chart text{font-size:24px} .chart .lbl{font-size:34px} }
+
+/* ---------- business ---------- */
+.biz{background:var(--sand-2); position:relative; isolation:isolate}
+.biz::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.45; mix-blend-mode:multiply; z-index:-1; pointer-events:none}
+.biz-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,5vw,88px); align-items:start}
+.who{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:44px}
+.who h3{font-family:var(--display); font-weight:700; font-size:30px; line-height:1.4; margin:0 0 6px; color:var(--indigo)}
+html[lang="en"] .who h3{font-size:24px}
+.who p{margin:0; font-size:16px; color:var(--ink-soft)}
+table.tiers{width:100%; border-collapse:collapse; font-size:16px}
+.tiers caption{text-align:start; font-family:var(--display); font-weight:700; font-size:30px; color:var(--indigo); padding-bottom:8px}
+html[lang="en"] .tiers caption{font-size:24px}
+.tiers th,.tiers td{text-align:start; padding:16px 0; padding-inline-end:16px; border-bottom:1px solid rgba(51,36,26,.18); vertical-align:top; line-height:1.6}
+.tiers thead th{font-size:13px; font-weight:700; color:var(--ink-soft); border-bottom:1.5px solid var(--ink)}
+.tiers td:first-child{font-weight:800; white-space:nowrap}
+.tiers td:nth-child(2){color:var(--clay); font-weight:700; white-space:nowrap}
+.lead{font-size:15px; color:var(--ink-soft); margin-top:16px}
+
+form.quote{background:var(--indigo); color:var(--ivory); border-radius:10px; padding:clamp(24px,3.4vw,44px); position:relative; overflow:hidden}
+form.quote h3{font-family:var(--display); font-weight:700; font-size:38px; line-height:1.3; margin:0 0 4px}
+html[lang="en"] form.quote h3{font-size:30px}
+form.quote > p{margin:0 0 26px; color:rgba(247,235,218,.7); font-size:15px}
+.fields{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.field{display:flex; flex-direction:column; gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px; font-weight:700; color:rgba(247,235,218,.85)}
+.field input,.field select,.field textarea{font:inherit; font-size:16px; color:var(--ink); background:var(--plaster); border:1.5px solid transparent; border-radius:6px; padding:12px 14px; line-height:1.4; width:100%}
+.field textarea{min-height:96px; resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:var(--ember); box-shadow:0 0 0 3px rgba(238,138,62,.3)}
+.field [aria-invalid="true"]{border-color:#FF9C84; box-shadow:0 0 0 3px rgba(255,156,132,.25)}
+.err{color:#FFC1B0; font-size:13px; line-height:1.5}
+.err:empty{display:none}
+.check{display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.6; color:rgba(247,235,218,.85)}
+.check input{width:20px; height:20px; margin-top:3px; accent-color:var(--ember)}
+form.quote .btn{margin-top:24px}
+.sent{display:none}
+.sent h3{margin-bottom:8px}
+.sent p{color:rgba(247,235,218,.8); margin:0 0 20px}
+form.quote.done .fields, form.quote.done > .btn, form.quote.done > p, form.quote.done > h3{display:none}
+form.quote.done .sent{display:block}
+.btn-light{border-color:rgba(247,235,218,.5); color:var(--ivory)}
+.btn-light:hover{background:var(--ivory); color:var(--indigo)}
+@media (max-width:900px){ .biz-grid{grid-template-columns:1fr} }
+@media (max-width:560px){ .fields,.who{grid-template-columns:1fr} }
+
+/* ---------- footer ---------- */
+footer{background:var(--kiln); color:rgba(247,235,218,.7); padding-block:72px 34px; font-size:15px; position:relative; isolation:isolate}
+footer::before{content:""; position:absolute; inset:0; background:var(--grain); opacity:.5; mix-blend-mode:overlay; z-index:-1}
+.foot{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:36px}
+.foot .big{font-family:var(--display); font-weight:700; font-size:72px; line-height:1; color:var(--ivory)}
+html[lang="en"] .foot .big{font-size:56px}
+.foot p{margin:18px 0 0; max-width:25em; line-height:1.9}
+.foot h4{font-family:var(--display); font-weight:700; font-size:22px; color:var(--ember-hi); margin:0 0 12px}
+html[lang="en"] .foot h4{font-size:19px}
+.foot ul{list-style:none; margin:0; padding:0; line-height:2.2}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ivory)}
+.legal{margin-top:56px; padding-top:22px; border-top:1px solid rgba(201,150,63,.18); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:rgba(247,235,218,.45)}
+@media (max-width:860px){ .foot{grid-template-columns:1fr 1fr} .foot > div:first-child{grid-column:1/-1} }
+
+/* ---------- drawer, dialog, toast ---------- */
+.scrim{position:fixed; inset:0; background:rgba(28,18,13,.6); z-index:60; opacity:0; pointer-events:none; transition:opacity .25s}
+.scrim.on{opacity:1; pointer-events:auto}
+.drawer{position:fixed; top:0; bottom:0; inset-inline-end:0; width:min(460px,100vw); z-index:70; background:var(--plaster); display:flex; flex-direction:column;
+  transform:translateX(-105%); transition:transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s .35s; visibility:hidden}
+html[dir="ltr"] .drawer{transform:translateX(105%)}
+.drawer.on, html[dir="ltr"] .drawer.on{transform:none; visibility:visible; transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.drawer header{display:flex; align-items:center; justify-content:space-between; padding:18px 26px; border-bottom:1px solid rgba(51,36,26,.14)}
+.drawer h2{font-family:var(--display); font-weight:700; font-size:32px; margin:0; color:var(--indigo); line-height:1.4}
+html[lang="en"] .drawer h2{font-size:26px}
+.x{background:none; border:1.5px solid rgba(51,36,26,.2); border-radius:50%; width:40px; height:40px; display:grid; place-items:center; font-size:18px; line-height:1; color:var(--ink)}
+.x:hover{border-color:var(--ink)}
+.lines{flex:1; overflow:auto; padding:6px 26px}
+.line{display:grid; grid-template-columns:78px 1fr auto; gap:16px; align-items:center; padding:16px 0; border-bottom:1px solid rgba(51,36,26,.12)}
+.line .th{width:78px; height:92px; border-radius:6px; background:radial-gradient(80% 60% at 50% 75%, #E2C99E, #C9AA7A); display:grid; place-items:end center; padding:6px}
+.line .th svg{width:100%; height:auto}
+.line h3{font-family:var(--display); font-weight:700; font-size:21px; line-height:1.4; margin:0}
+html[lang="en"] .line h3{font-size:18px}
+.line .sub{font-size:13px; color:var(--ink-soft)}
+.qty{display:inline-flex; align-items:center; border:1.5px solid rgba(51,36,26,.2); border-radius:40px; margin-top:8px; overflow:hidden}
+.qty button{background:none; border:0; width:32px; height:30px; font-size:17px; line-height:1}
+.qty button:hover{background:rgba(51,36,26,.08)}
+.qty output{min-width:24px; text-align:center; font-weight:800; font-size:14px}
+.line .lp{font-weight:800; font-size:16px; text-align:end; white-space:nowrap}
+.line .rm{display:block; margin-top:6px; margin-inline-start:auto; background:none; border:0; padding:0; font-size:13px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px}
+.cart-empty{padding:44px 0}
+.cart-empty h3{font-family:var(--display); font-weight:700; font-size:28px; margin:0 0 4px; color:var(--indigo)}
+.cart-empty p{margin:0 0 20px; color:var(--ink-soft)}
+.sum{padding:20px 26px 26px; background:var(--sand); border-top:1px solid rgba(51,36,26,.12)}
+.meter{height:4px; background:rgba(51,36,26,.15); border-radius:2px; overflow:hidden; margin-bottom:8px}
+.meter i{display:block; height:100%; background:var(--clay); border-radius:2px; transition:width .35s}
+.ship-hint{font-size:13px; color:var(--ink-soft); margin:0 0 14px}
+.sum dl{display:grid; grid-template-columns:1fr auto; gap:6px 12px; margin:0 0 16px; font-size:16px}
+.sum dt{color:var(--ink-soft)} .sum dd{margin:0; font-weight:800; text-align:end}
+.sum dd.total{font-size:21px}
+.pay{font-size:12.5px; color:var(--ink-soft); margin:12px 0 0; line-height:1.7}
+.co-msg{font-size:13px; margin:10px 0 0; color:var(--indigo); font-weight:700}
+
+dialog.pd{border:0; padding:0; width:min(1000px, calc(100vw - 32px)); max-height:calc(100vh - 32px); background:var(--plaster); color:var(--ink); border-radius:12px; overflow:auto}
+dialog.pd::backdrop{background:rgba(28,18,13,.7); backdrop-filter:blur(3px)}
+dialog.pd[open]{animation:dlg .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes dlg{from{opacity:0; transform:translateY(14px) scale(.985)}}
+.pd-grid{display:grid; grid-template-columns:1fr 1fr}
+.pd-look{display:grid; place-items:center; padding:40px; background:radial-gradient(70% 55% at 50% 72%, #EAD3AA, #C8A877 70%, #B8956A)}
+.pd-look svg{width:100%; max-width:400px; height:auto}
+.pd-body{padding:36px 36px 34px; position:relative}
+.pd-body .x{position:absolute; top:20px; inset-inline-end:20px}
+.pd-body h2{font-family:var(--display); font-weight:700; font-size:40px; line-height:1.4; margin:0; margin-inline-end:52px; color:var(--indigo)}
+html[lang="en"] .pd-body h2{font-size:32px; line-height:1.2}
+.pd-price{font-weight:800; font-size:24px; margin:6px 0 18px}
+.pd-price small{font-weight:400; font-size:15px; color:var(--ink-soft)}
+.pd-body > p{margin:0 0 10px; font-size:16px; line-height:1.9}
+.pd-dim{font-size:14px; color:var(--ink-soft); margin:0 0 22px!important}
+fieldset{border:0; padding:0; margin:0 0 24px}
+legend{font-size:14px; font-weight:700; margin-bottom:10px; padding:0}
+legend span{font-weight:400; color:var(--ink-soft)}
+.bodies{display:flex; flex-wrap:wrap; gap:8px}
+.bodies input{position:absolute; opacity:0; pointer-events:none}
+.bodies label{display:flex; align-items:center; gap:9px; border:1.5px solid rgba(51,36,26,.2); border-radius:40px; padding:5px; padding-inline-end:15px; font-size:14px; cursor:pointer; transition:border-color .15s, background-color .15s}
+.bodies label i{width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(51,36,26,.3), inset 4px 4px 6px rgba(255,255,255,.25), inset -4px -4px 6px rgba(0,0,0,.2)}
+.bodies input:checked + label{border-color:var(--indigo); background:#fff}
+.bodies input:focus-visible + label{outline:3px solid var(--ember); outline-offset:2px}
+.pd-buy{display:flex; gap:12px; align-items:stretch}
+.pd-buy .qty{margin:0; height:56px}
+.pd-buy .qty button{height:54px; width:42px}
+.pd-buy .btn{flex:1}
+.pd-note{font-size:13px; color:var(--ink-soft); margin:14px 0 0!important}
+@media (max-width:760px){ .pd-grid{grid-template-columns:1fr} .pd-look{padding:20px} .pd-look svg{max-width:220px} .pd-body{padding:24px 20px} .pd-body h2{font-size:32px} }
+
+.toast{position:fixed; bottom:24px; left:50%; transform:translate(-50%, 20px); z-index:90; background:var(--kiln); color:var(--ivory); padding:12px 14px 12px 20px; border-radius:40px;
+  font-size:15px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; display:flex; gap:16px; align-items:center; white-space:nowrap; box-shadow:0 12px 30px rgba(28,18,13,.3)}
+html[dir="rtl"] .toast{padding:12px 20px 12px 14px}
+.toast.on{opacity:1; transform:translate(-50%,0); pointer-events:auto}
+.toast button{background:var(--ember); border:0; color:#2A1409; padding:7px 14px; border-radius:30px; font-size:13px; font-weight:800}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop" data-i18n="skip">انتقل إلى المتجر</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top"><b data-i18n="brand">أتون</b><span data-i18n="brand_sub">فخّار سعودي<br>من بريدة</span></a>
+    <nav class="nav" aria-label="الأقسام" data-i18n-aria="nav_l">
+      <a href="#shop" data-i18n="nav_shop">المتجر</a>
+      <a href="#craft" data-i18n="nav_craft">كيف نصنعها</a>
+      <a href="#biz" data-i18n="nav_biz">للمقاهي والشركات</a>
+    </nav>
+    <div class="tools">
+      <button class="lang" id="langBtn" type="button" lang="en">English</button>
+      <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><span data-i18n="cart">السلة</span><span class="count" id="cartCount">٠</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div>
+        <h1 id="heroTitle"><span data-i18n="hero_l1">من طينِ أرضنا</span><span data-i18n="hero_l2">إلى مجلسك.</span></h1>
+        <p class="lede" data-i18n="hero_sub">فخّار سعودي يُشكَّل باليد في ورشتنا ببريدة، ويُفخَر على ٩٠٠ درجة: فناجيل، مباخر، صحون تمر وقطع للبيت، تصلك مغلّفة ضد الكسر إلى أي مدينة في المملكة.</p>
+        <div class="ctas">
+          <a class="btn btn-fire" href="#shop" data-i18n="cta_shop">تسوّق القطع</a>
+          <a class="btn btn-line" href="#biz" data-i18n="cta_biz">اطلب كميات لجهتك</a>
+        </div>
+      </div>
+      <div class="stage">
+        <svg id="heroSvg" viewBox="0 0 480 560" role="img" aria-labelledby="heroSvgT"><title id="heroSvgT" data-i18n="hero_svg">جرّة تتشكّل على الدولاب ثم تُفخَر داخل الأتون</title></svg>
+        <div class="cap" aria-live="polite"><b id="stageText" data-stage="raw">طين نيّ</b><button class="replay" id="replay" type="button" hidden data-i18n="replay">شاهدها تتشكّل مجدداً</button></div>
+      </div>
+    </div>
+    <div class="wrap facts">
+      <ul>
+        <li><b data-i18n="f1h">توصيل لكل مدن المملكة</b><span data-i18n="f1">خلال ٢ إلى ٤ أيام عمل، ونفس اليوم داخل بريدة.</span></li>
+        <li><b data-i18n="f2h">شحن مجاني فوق ٣٠٠ ر.س</b><span data-i18n="f2">وتحتها ٢٥ ر.س للطلب كاملاً.</span></li>
+        <li><b data-i18n="f3h">نستبدل ما ينكسر بالشحن</b><span data-i18n="f3">صوّر القطعة خلال ٤٨ ساعة من الاستلام.</span></li>
+        <li><b data-i18n="f4h">صناعة سعودية بالكامل</b><span data-i18n="f4">من طين المنطقة إلى الأتون في ورشتنا.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="shop sec" id="shop" aria-labelledby="shopTitle">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="shopTitle" data-i18n="shop_h">المتجر</h2>
+          <p data-i18n="shop_sub">كل قطعة في كَمّارها كما في المجلس النجدي. اضغط عليها لترى مقاساتها وتختار لون الطين.</p>
+        </div>
+        <div class="filters" role="group" id="filters"></div>
+      </div>
+      <div class="wall" id="wall" aria-live="polite"></div>
+      <p class="note" data-i18n="shop_note">كل قطعة تختلف قليلاً عن رسمها هنا، في اللون وفي آثار الأصابع. هذا أثر اليد والنار.</p>
+    </div>
+  </section>
+
+  <section class="craft sec" id="craft" aria-labelledby="craftTitle">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="craftTitle" data-i18n="craft_h">١٢ يوماً من الطين إلى بيتك</h2>
+          <p data-i18n="craft_sub">هذه حرارة القطعة في كل مرحلة من صنعها. مرّر على أي مرحلة لترى موضعها على المنحنى.</p>
+        </div>
+      </div>
+      <div class="craft-grid">
+        <figure class="chart" style="margin:0"><svg id="chart" viewBox="0 0 640 400" role="img" aria-labelledby="chartT"><title id="chartT" data-i18n="chart_t">منحنى حرارة القطعة خلال ١٢ يوماً، وتبلغ ذروتها ٩٠٠ درجة في اليوم العاشر</title></svg></figure>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="biz sec" id="biz" aria-labelledby="bizTitle">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="bizTitle" data-i18n="biz_h">للمقاهي والشركات</h2>
+          <p data-i18n="biz_sub">نصنع أواني التقديم والهدايا بالكمية التي تحتاجها، ويمكن أن نختم شعارك على قاعدة كل قطعة قبل الفخر.</p>
+        </div>
+      </div>
+      <div class="biz-grid">
+        <div>
+          <div class="who">
+            <div><h3 data-i18n="who1h">المقاهي والمطاعم</h3><p data-i18n="who1">فناجيل وأكواب ودلال وصحون تمر بمقاسات ثابتة، تتحمّل غسالة الأطباق والاستخدام اليومي.</p></div>
+            <div><h3 data-i18n="who2h">الهدايا المؤسسية</h3><p data-i18n="who2">مباخر وأطقم قهوة في علب من ورق الكرتون المعاد تدويره، مع بطاقة باسم جهتك.</p></div>
+          </div>
+          <table class="tiers">
+            <caption data-i18n="tiers_cap">أسعار الكميات</caption>
+            <thead><tr><th data-i18n="th1">الكمية</th><th data-i18n="th2">السعر</th><th data-i18n="th3">ما يشمله</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="t1a">من ٢٤ قطعة</td><td data-i18n="t1b">خصم ١٠٪</td><td data-i18n="t1c">أي قطعة من المتجر، بأي لون طين</td></tr>
+              <tr><td data-i18n="t2a">من ١٠٠ قطعة</td><td data-i18n="t2b">خصم ١٨٪</td><td data-i18n="t2c">ختم شعارك على القاعدة، وعيّنة قبل التنفيذ</td></tr>
+              <tr><td data-i18n="t3a">من ٥٠٠ قطعة</td><td data-i18n="t3b">سعر خاص</td><td data-i18n="t3c">شكل أو لون طين مصمّم لهويتك، ومدير طلب مخصّص</td></tr>
+            </tbody>
+          </table>
+          <p class="lead" data-i18n="lead_note">مدة التنفيذ من ٣ إلى ٥ أسابيع حسب الكمية، لأن كل دفعة تحتاج ١٢ يوماً على الأقل بين التشكيل والفخر.</p>
+        </div>
+
+        <form class="quote" id="quote" novalidate>
+          <h3 data-i18n="q_h">اطلب عرض سعر</h3>
+          <p data-i18n="q_sub">نرد عليك خلال يوم عمل واحد على الجوال أو البريد.</p>
+          <div class="fields">
+            <div class="field"><label for="qName" data-i18n="q_name">الاسم</label><input id="qName" autocomplete="name"><span class="err" id="qNameE"></span></div>
+            <div class="field"><label for="qOrg" data-i18n="q_org">اسم الجهة</label><input id="qOrg" autocomplete="organization"><span class="err" id="qOrgE"></span></div>
+            <div class="field"><label for="qPhone" data-i18n="q_phone">رقم الجوال</label><input id="qPhone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr"><span class="err" id="qPhoneE"></span></div>
+            <div class="field"><label for="qType" data-i18n="q_type">نوع الجهة</label>
+              <select id="qType"><option data-i18n="o_cafe">مقهى</option><option data-i18n="o_rest">مطعم</option><option data-i18n="o_corp">شركة</option><option data-i18n="o_gov">جهة حكومية</option><option data-i18n="o_event">مناسبة أو حفل</option></select></div>
+            <div class="field"><label for="qQty" data-i18n="q_qty">الكمية التقريبية</label><input id="qQty" type="number" min="24" step="1" inputmode="numeric" placeholder="100"><span class="err" id="qQtyE"></span></div>
+            <div class="field"><label for="qDate" data-i18n="q_date">متى تحتاجها؟</label><input id="qDate" type="date"></div>
+            <div class="field full"><label for="qMsg" data-i18n="q_msg">ما القطع التي تبحث عنها؟</label><textarea id="qMsg" data-i18n-ph="q_msg_ph" placeholder="مثال: ٢٠٠ فنجال أبيض و٢٠ دلّة للتقديم"></textarea></div>
+            <div class="field full"><label class="check"><input type="checkbox" id="qLogo"><span data-i18n="q_logo">أريد ختم شعار جهتي على القطع</span></label></div>
+          </div>
+          <button class="btn btn-fire btn-block" type="submit" data-i18n="q_send">أرسل طلب عرض السعر</button>
+          <div class="sent" role="status" tabindex="-1" id="sent">
+            <h3 data-i18n="sent_h">وصل طلب عرض السعر</h3>
+            <p data-i18n="sent_p">سنتواصل معك خلال يوم عمل بعرض مفصّل وصور للقطع المقترحة.</p>
+            <button type="button" class="btn btn-light btn-sm" id="newQuote" data-i18n="sent_again">أرسل طلباً آخر</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="big" data-i18n="brand">أتون</div><p data-i18n="foot_about">ورشة فخّار في بريدة. نشكّل كل قطعة على الدولاب ونفخرها في أتون يعمل بالغاز على ٩٠٠ درجة.</p></div>
+      <div><h4 data-i18n="fh1">المتجر</h4><ul>
+        <li><a href="#shop" data-filter="coffee" data-i18n="c_coffee">القهوة</a></li>
+        <li><a href="#shop" data-filter="incense" data-i18n="c_incense">البخور</a></li>
+        <li><a href="#shop" data-filter="dates" data-i18n="c_dates">التمر والتقديم</a></li>
+        <li><a href="#shop" data-filter="home" data-i18n="c_home">للبيت</a></li></ul></div>
+      <div><h4 data-i18n="fh2">الطلبات</h4><ul>
+        <li><a href="#biz" data-i18n="fl_biz">طلبات الجملة</a></li>
+        <li><a href="#" data-i18n="fl_ship">الشحن والتوصيل</a></li>
+        <li><a href="#" data-i18n="fl_return">الاستبدال والكسر</a></li>
+        <li><a href="#" data-i18n="fl_care">العناية بالفخّار</a></li></ul></div>
+      <div><h4 data-i18n="fh3">تواصل معنا</h4><ul>
+        <li><a href="#" data-i18n="fl_wa">واتساب الورشة</a></li>
+        <li><a href="#" data-i18n="fl_visit">زيارة الورشة في بريدة</a></li>
+        <li><a href="#" data-i18n="fl_ig">إنستغرام</a></li></ul></div>
+    </div>
+    <div class="legal"><span data-i18n="legal1">الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة ١٥٪.</span><span data-i18n="legal2">© ٢٠٢٦ أتون للفخّار</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerT">
+  <header><h2 id="drawerT" data-i18n="cart_h">سلة التسوق</h2><button class="x" id="closeCart" type="button" data-i18n-aria="close" aria-label="إغلاق">✕</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="sum" id="sum"></div>
+</aside>
+<dialog class="pd" id="pd" aria-labelledby="pdT"></dialog>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastBtn" data-i18n="view_cart">اعرض السلة</button></div>
+
+<script>
+(() => {
+/* ================= i18n ================= */
+const T = {
+ar:{
+  skip:"انتقل إلى المتجر", brand:"أتون", brand_sub:"فخّار سعودي<br>من بريدة", title:"أتون | فخّار سعودي من بريدة", nav_l:"الأقسام", filters_l:"تصفية حسب الاستخدام",
+  nav_shop:"المتجر", nav_craft:"كيف نصنعها", nav_biz:"للمقاهي والشركات", cart:"السلة", lang:"English",
+  hero_l1:"من طينِ أرضنا", hero_l2:"إلى مجلسك.",
+  hero_sub:"فخّار سعودي يُشكَّل باليد في ورشتنا ببريدة، ويُفخَر على ٩٠٠ درجة: فناجيل، مباخر، صحون تمر وقطع للبيت، تصلك مغلّفة ضد الكسر إلى أي مدينة في المملكة.",
+  cta_shop:"تسوّق القطع", cta_biz:"اطلب كميات لجهتك", hero_svg:"جرّة تتشكّل على الدولاب ثم تُفخَر داخل الأتون",
+  st_raw:"طين نيّ", st_wheel:"على الدولاب", st_kiln:"في الأتون، ٩٠٠ درجة", st_done:"جرّة مفخورة", replay:"شاهدها تتشكّل مجدداً",
+  f1h:"توصيل لكل مدن المملكة", f1:"خلال ٢ إلى ٤ أيام عمل، ونفس اليوم داخل بريدة.",
+  f2h:"شحن مجاني فوق ٣٠٠ ر.س", f2:"وتحتها ٢٥ ر.س للطلب كاملاً.",
+  f3h:"نستبدل ما ينكسر بالشحن", f3:"صوّر القطعة خلال ٤٨ ساعة من الاستلام.",
+  f4h:"صناعة سعودية بالكامل", f4:"من طين المنطقة إلى الأتون في ورشتنا.",
+  shop_h:"المتجر", shop_sub:"كل قطعة في كَمّارها كما في المجلس النجدي. اضغط عليها لترى مقاساتها وتختار لون الطين.",
+  shop_note:"كل قطعة تختلف قليلاً عن رسمها هنا، في اللون وفي آثار الأصابع. هذا أثر اليد والنار.",
+  c_all:"الكل", c_coffee:"القهوة", c_incense:"البخور", c_dates:"التمر والتقديم", c_home:"للبيت",
+  add:"أضف للسلة", added:"أُضيفت إلى السلة", view_cart:"اعرض السلة", bodies_n:"ألوان الطين المتوفرة", sar:"ر.س",
+  empty_cat:"لا توجد قطع في هذا القسم حالياً. اختر «الكل» لترى المتجر كاملاً.",
+  craft_h:"١٢ يوماً من الطين إلى بيتك", craft_sub:"هذه حرارة القطعة في كل مرحلة من صنعها. مرّر على أي مرحلة لترى موضعها على المنحنى.",
+  chart_t:"منحنى حرارة القطعة خلال ١٢ يوماً، وتبلغ ذروتها ٩٠٠ درجة في اليوم العاشر", day:"اليوم", deg:"°م",
+  biz_h:"للمقاهي والشركات", biz_sub:"نصنع أواني التقديم والهدايا بالكمية التي تحتاجها، ويمكن أن نختم شعارك على قاعدة كل قطعة قبل الفخر.",
+  who1h:"المقاهي والمطاعم", who1:"فناجيل وأكواب ودلال وصحون تمر بمقاسات ثابتة، تتحمّل غسالة الأطباق والاستخدام اليومي.",
+  who2h:"الهدايا المؤسسية", who2:"مباخر وأطقم قهوة في علب من ورق الكرتون المعاد تدويره، مع بطاقة باسم جهتك.",
+  tiers_cap:"أسعار الكميات", th1:"الكمية", th2:"السعر", th3:"ما يشمله",
+  t1a:"من ٢٤ قطعة", t1b:"خصم ١٠٪", t1c:"أي قطعة من المتجر، بأي لون طين",
+  t2a:"من ١٠٠ قطعة", t2b:"خصم ١٨٪", t2c:"ختم شعارك على القاعدة، وعيّنة قبل التنفيذ",
+  t3a:"من ٥٠٠ قطعة", t3b:"سعر خاص", t3c:"شكل أو لون طين مصمّم لهويتك، ومدير طلب مخصّص",
+  lead_note:"مدة التنفيذ من ٣ إلى ٥ أسابيع حسب الكمية، لأن كل دفعة تحتاج ١٢ يوماً على الأقل بين التشكيل والفخر.",
+  q_h:"اطلب عرض سعر", q_sub:"نرد عليك خلال يوم عمل واحد على الجوال أو البريد.",
+  q_name:"الاسم", q_org:"اسم الجهة", q_phone:"رقم الجوال", q_type:"نوع الجهة", q_qty:"الكمية التقريبية", q_date:"متى تحتاجها؟",
+  q_msg:"ما القطع التي تبحث عنها؟", q_msg_ph:"مثال: ٢٠٠ فنجال أبيض و٢٠ دلّة للتقديم", q_logo:"أريد ختم شعار جهتي على القطع",
+  o_cafe:"مقهى", o_rest:"مطعم", o_corp:"شركة", o_gov:"جهة حكومية", o_event:"مناسبة أو حفل",
+  q_send:"أرسل طلب عرض السعر", sent_h:"وصل طلب عرض السعر", sent_p:"سنتواصل معك خلال يوم عمل بعرض مفصّل وصور للقطع المقترحة.", sent_again:"أرسل طلباً آخر",
+  e_name:"اكتب اسمك حتى نعرف بمن نتصل.", e_org:"اكتب اسم المقهى أو الشركة أو الجهة.",
+  e_phone:"اكتب رقم جوال سعودي من ١٠ أرقام يبدأ بـ ٠٥.", e_qty:"طلبات الجملة تبدأ من ٢٤ قطعة. للكميات الأقل اطلب من المتجر مباشرة.",
+  foot_about:"ورشة فخّار في بريدة. نشكّل كل قطعة على الدولاب ونفخرها في أتون يعمل بالغاز على ٩٠٠ درجة.",
+  fh1:"المتجر", fh2:"الطلبات", fh3:"تواصل معنا", fl_biz:"طلبات الجملة", fl_ship:"الشحن والتوصيل", fl_return:"الاستبدال والكسر", fl_care:"العناية بالفخّار",
+  fl_wa:"واتساب الورشة", fl_visit:"زيارة الورشة في بريدة", fl_ig:"إنستغرام",
+  legal1:"الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة ١٥٪.", legal2:"© ٢٠٢٦ أتون للفخّار",
+  cart_h:"سلة التسوق", close:"إغلاق", cart_empty_h:"السلة فارغة", cart_empty_p:"أضف قطعة من المتجر وستظهر هنا.", cart_empty_cta:"تصفّح المتجر",
+  subtotal:"المجموع", shipping:"الشحن", free:"مجاني", total:"الإجمالي",
+  ship_left:"أضف قطعاً بقيمة {x} ليصبح الشحن مجانياً.", ship_ok:"شحنك مجاني.",
+  checkout:"إتمام الطلب", pay:"ادفع بمدى أو Apple Pay أو STC Pay، أو قسّم المبلغ على ٤ دفعات مع تابي.",
+  checkout_msg:"هذه نسخة تصميم، والدفع غير مفعّل فيها بعد.",
+  remove:"احذف", dec:"أنقص الكمية", inc:"زد الكمية", qty:"الكمية",
+  body_l:"لون الطين", buy_note:"تُشحن خلال يومي عمل. القطع المصنوعة حسب الطلب تحتاج ١٢ يوماً."
+},
+en:{
+  skip:"Skip to shop", brand:"Atoon", brand_sub:"Saudi pottery<br>from Buraidah", title:"Atoon | Saudi pottery from Buraidah", nav_l:"Sections", filters_l:"Filter by use",
+  nav_shop:"Shop", nav_craft:"How we make it", nav_biz:"For cafés & companies", cart:"Cart", lang:"العربية",
+  hero_l1:"From our soil", hero_l2:"to your majlis.",
+  hero_sub:"Saudi pottery thrown by hand in our Buraidah workshop and fired at 900°C: coffee cups, incense burners, date plates and pieces for the home, packed against breakage and delivered anywhere in the Kingdom.",
+  cta_shop:"Shop the pieces", cta_biz:"Order for your business", hero_svg:"A jar thrown on the wheel, then fired inside the kiln",
+  st_raw:"Raw clay", st_wheel:"On the wheel", st_kiln:"In the kiln, 900°C", st_done:"Fired jar", replay:"Watch it take shape again",
+  f1h:"Delivery across Saudi Arabia", f1:"In 2 to 4 working days, same day within Buraidah.",
+  f2h:"Free shipping over SAR 300", f2:"Below that, SAR 25 for the whole order.",
+  f3h:"Broken in transit? We replace it", f3:"Send a photo within 48 hours of delivery.",
+  f4h:"Made entirely in Saudi Arabia", f4:"From local clay to the kiln in our workshop.",
+  shop_h:"Shop", shop_sub:"Each piece sits in its kammar, the wall niche of a Najdi majlis. Open one to see its size and choose a clay colour.",
+  shop_note:"Each piece differs a little from its drawing here, in colour and in finger marks. That is the trace of hand and fire.",
+  c_all:"All", c_coffee:"Coffee", c_incense:"Incense", c_dates:"Dates & serving", c_home:"Home",
+  add:"Add to cart", added:"Added to cart", view_cart:"View cart", bodies_n:"Available clay colours", sar:"SAR",
+  empty_cat:"Nothing in this category right now. Choose All to see the whole shop.",
+  craft_h:"12 days from clay to your home", craft_sub:"This is the temperature of a piece at each stage of making. Hover over a stage to see it on the curve.",
+  chart_t:"Temperature of a piece over 12 days, peaking at 900°C on day 10", day:"Day", deg:"°C",
+  biz_h:"For cafés & companies", biz_sub:"We make serving ware and gifts in the quantity you need, and can stamp your logo on the base of every piece before firing.",
+  who1h:"Cafés and restaurants", who1:"Cups, mugs, dallahs and date plates in consistent sizes, made for the dishwasher and daily service.",
+  who2h:"Corporate gifts", who2:"Incense burners and coffee sets in recycled card boxes, with a card in your organisation's name.",
+  tiers_cap:"Volume pricing", th1:"Quantity", th2:"Price", th3:"What's included",
+  t1a:"24+ pieces", t1b:"10% off", t1c:"Any piece from the shop, in any clay colour",
+  t2a:"100+ pieces", t2b:"18% off", t2c:"Your logo stamped on the base, and a sample before production",
+  t3a:"500+ pieces", t3b:"Custom price", t3c:"A shape or clay colour made for your brand, with a dedicated order manager",
+  lead_note:"Production takes 3 to 5 weeks depending on quantity, because every batch needs at least 12 days between throwing and firing.",
+  q_h:"Request a quote", q_sub:"We reply within one working day by phone or email.",
+  q_name:"Name", q_org:"Organisation", q_phone:"Mobile number", q_type:"Type of business", q_qty:"Approximate quantity", q_date:"When do you need it?",
+  q_msg:"Which pieces are you looking for?", q_msg_ph:"e.g. 200 white coffee cups and 20 serving dallahs", q_logo:"I'd like our logo stamped on the pieces",
+  o_cafe:"Café", o_rest:"Restaurant", o_corp:"Company", o_gov:"Government entity", o_event:"Event or occasion",
+  q_send:"Send quote request", sent_h:"Quote request received", sent_p:"We'll contact you within one working day with a detailed quote and photos of suggested pieces.", sent_again:"Send another request",
+  e_name:"Enter your name so we know who to call.", e_org:"Enter the name of your café, company or organisation.",
+  e_phone:"Enter a 10-digit Saudi mobile number starting with 05.", e_qty:"Wholesale orders start at 24 pieces. For fewer, order from the shop directly.",
+  foot_about:"A pottery workshop in Buraidah. We throw every piece on the wheel and fire it in a gas kiln at 900°C.",
+  fh1:"Shop", fh2:"Orders", fh3:"Contact", fl_biz:"Wholesale orders", fl_ship:"Shipping & delivery", fl_return:"Replacements & breakage", fl_care:"Caring for pottery",
+  fl_wa:"Workshop WhatsApp", fl_visit:"Visit the workshop in Buraidah", fl_ig:"Instagram",
+  legal1:"Prices in Saudi riyals, including 15% VAT.", legal2:"© 2026 Atoon Pottery",
+  cart_h:"Your cart", close:"Close", cart_empty_h:"Your cart is empty", cart_empty_p:"Add a piece from the shop and it will appear here.", cart_empty_cta:"Browse the shop",
+  subtotal:"Subtotal", shipping:"Shipping", free:"Free", total:"Total",
+  ship_left:"Add {x} more for free shipping.", ship_ok:"Your shipping is free.",
+  checkout:"Check out", pay:"Pay with mada, Apple Pay or STC Pay, or split it into 4 payments with Tabby.",
+  checkout_msg:"This is a design prototype; payment isn't connected yet.",
+  remove:"Remove", dec:"Decrease quantity", inc:"Increase quantity", qty:"Quantity",
+  body_l:"Clay colour", buy_note:"Ships within 2 working days. Made-to-order pieces take 12 days."
+}};
+let lang='ar';
+try{ lang=localStorage.getItem('atoon-lang')||'ar'; }catch(e){}
+const t=k=>(T[lang][k] ?? T.ar[k] ?? k);
+const num=x=>x.toLocaleString(lang==='ar'?'ar-SA':'en-US',{maximumFractionDigits:1});
+const money=x=>lang==='ar'?`${num(x)} ر.س`:`SAR ${num(x)}`;
+const moneyH=x=>lang==='ar'?`${num(x)} <small>ر.س</small>`:`<small>SAR</small> ${num(x)}`;
+const $=s=>document.querySelector(s);
+
+/* ================= Clay renderer ================= */
+const BODIES={
+  red:   {c:'#B0532E', g:.22, ar:'طين أحمر', en:'Red clay'},
+  smoke: {c:'#3B312D', g:.34, ar:'مدخّن', en:'Smoke-fired'},
+  white: {c:'#EEE4D2', g:.26, ar:'بطانة بيضاء', en:'White slip'},
+  indigo:{c:'#2A4383', g:.55, ar:'مزجّج نيلي', en:'Indigo glaze'}
+};
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb2hex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const shade=(h,f)=>{ const c=hex2rgb(h); return rgb2hex(f<1?c.map(v=>v*f):c.map(v=>v+(255-v)*(f-1))); };
+const mix=(a,b,k)=>{ const A=hex2rgb(a),B=hex2rgb(b); return rgb2hex(A.map((v,i)=>v+(B[i]-v)*k)); };
+let uid=0;
+const f1=v=>v.toFixed(1);
+function curve(pts){
+  let d='';
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+    d+=`C${f1(p1[0]+(p2[0]-p0[0])/6)} ${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)} ${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])} ${f1(p2[1])}`;
+  }
+  return d;
+}
+/* A wheel-thrown body from a half profile [[y, radius], ...], rim to foot */
+function lathe(prof,o={}){
+  const cx=o.cx??100, c=o.color, tilt=o.tilt??.17, id='v'+(++uid), gloss=o.gloss??.24, n=prof.length;
+  const R=prof.map(([y,r])=>[cx+r,y]), L=prof.map(([y,r])=>[cx-r,y]).reverse();
+  const d=`M${f1(R[0][0])} ${f1(R[0][1])}${curve(R)}L${f1(L[0][0])} ${f1(L[0][1])}${curve(L)}Z`;
+  const top=prof[0][0], bot=prof[n-1][0], foot=prof[n-1][1], rmax=Math.max(...prof.map(p=>p[1])), H=bot-top||1;
+  // light from the upper left: surfaces facing up catch light, undersides fall into shade
+  let vs='';
+  prof.forEach(([y,r],i)=>{ const a=prof[Math.max(0,i-1)], b=prof[Math.min(n-1,i+1)];
+    const sl=(b[1]-a[1])/((b[0]-a[0])||1), op=Math.min(.5,Math.abs(sl)*.42);
+    vs+=`<stop offset="${((y-top)/H).toFixed(3)}" stop-color="${sl>0?'#fff8ea':'#120804'}" stop-opacity="${(sl>0?op*.35:op).toFixed(3)}"/>`; });
+  vs+=`<stop offset="1" stop-color="#120804" stop-opacity=".42"/>`;
+  const SL=prof.map(([y,r])=>[cx-r*.6,y]), SR=prof.map(([y,r])=>[cx-r*.46,y]).reverse();
+  const spec=`M${f1(SL[0][0])} ${f1(SL[0][1]+3)}${curve(SL)}L${f1(SR[0][0])} ${f1(SR[0][1])}${curve(SR)}Z`;
+  let s=`<defs>
+    <linearGradient id="${id}h" x1="0" x2="1">
+      <stop offset="0" stop-color="${shade(c,.36)}"/><stop offset=".1" stop-color="${shade(c,.55)}"/><stop offset=".28" stop-color="${shade(c,1.1)}"/>
+      <stop offset=".42" stop-color="${shade(c,1.02)}"/><stop offset=".64" stop-color="${shade(c,.8)}"/><stop offset=".86" stop-color="${shade(c,.54)}"/><stop offset="1" stop-color="${shade(c,.4)}"/></linearGradient>
+    <linearGradient id="${id}v" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${top}" y2="${bot}">${vs}</linearGradient>
+    <linearGradient id="${id}i" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${shade(c,.72)}"/><stop offset=".55" stop-color="${shade(c,.34)}"/><stop offset="1" stop-color="${shade(c,.2)}"/></linearGradient>
+    <clipPath id="${id}c"><path d="${d}"/></clipPath>
+    <filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(rmax*.05+1).toFixed(1)}"/></filter>
+    <filter id="${id}s" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="${(foot*.12+2).toFixed(1)}"/></filter>
+    ${o.grain!==false?`<filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${o.gf||.9}" numOctaves="2" seed="${uid%9}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 1.1 -.35"/></filter>`:''}
+    ${o.rimLight?`<linearGradient id="${id}r" x1="0" x2="1"><stop offset="0" stop-color="${o.rimLight}" stop-opacity=".85"/><stop offset=".16" stop-color="${o.rimLight}" stop-opacity="0"/><stop offset=".8" stop-color="${o.rimLight}" stop-opacity="0"/><stop offset="1" stop-color="${o.rimLight}" stop-opacity=".95"/></linearGradient>`:''}
+  </defs>`;
+  if(o.shadow!==false){
+    s+=`<ellipse cx="${cx}" cy="${bot+1}" rx="${f1(foot*2.1)}" ry="${f1(Math.max(5,foot*.26))}" fill="#1A0E08" opacity="${o.shadowOp??.28}" filter="url(#${id}s)"/>`;
+    s+=`<ellipse cx="${cx}" cy="${bot}" rx="${f1(foot*1.08)}" ry="${f1(Math.max(2.5,foot*.11))}" fill="#1A0E08" opacity=".55" filter="url(#${id}b)"/>`;
+  }
+  s+=`<path d="${d}" fill="url(#${id}h)"/><g clip-path="url(#${id}c)">`;
+  s+=`<rect x="${cx-rmax-4}" y="${top-4}" width="${rmax*2+8}" height="${H+8}" fill="url(#${id}v)"/>`;
+  if(o.rings!==false){
+    const g=o.ringGap||10;
+    for(let y=top+12;y<bot-5;y+=g){
+      const p=`M${f1(cx-rmax-2)} ${f1(y)}A${f1(rmax+2)} ${f1((rmax+2)*tilt)} 0 0 0 ${f1(cx+rmax+2)} ${f1(y)}`;
+      s+=`<path d="${p}" fill="none" stroke="#1A0E08" stroke-width="1.1" opacity=".13"/><path d="${p}" transform="translate(0 1.4)" fill="none" stroke="#fff6e6" stroke-width=".9" opacity=".08"/>`;
+    }
+  }
+  if(o.inside) s+=o.inside;
+  if(o.grain!==false) s+=`<rect x="${cx-rmax-4}" y="${top-4}" width="${rmax*2+8}" height="${H+8}" filter="url(#${id}n)" opacity="${o.grainOp??.55}"/>`;
+  s+=`<path d="${spec}" fill="#fffaf0" opacity="${gloss}" filter="url(#${id}b)"/>`;
+  if(o.rimLight) s+=`<rect x="${cx-rmax-4}" y="${top-4}" width="${rmax*2+8}" height="${H+8}" fill="url(#${id}r)" opacity="${o.rimOp??1}" style="mix-blend-mode:screen"/>`;
+  s+=`</g>`;
+  if(o.rim!==false){
+    const r0=prof[0][1], ry=r0*tilt, lip=Math.max(1.6,r0*.075);
+    s+=`<ellipse cx="${cx}" cy="${top}" rx="${f1(r0)}" ry="${f1(ry)}" fill="${shade(c,1.14)}"/>`;
+    s+=`<ellipse cx="${cx}" cy="${f1(top+ry*.1)}" rx="${f1(r0-lip)}" ry="${f1(ry-lip*tilt*1.1)}" fill="${o.fill||`url(#${id}i)`}"/>`;
+    if(o.fill) s+=`<ellipse cx="${f1(cx-r0*.15)}" cy="${f1(top+ry*.05)}" rx="${f1(r0*.35)}" ry="${f1(ry*.25)}" fill="#fff" opacity=".18"/>`;
+  }
+  return s+(o.extra||'');
+}
+const yo=(p,dy,k=1)=>p.map(([y,r])=>[y*k+dy,r*k]);
+const sv=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+
+const DRAW={
+  finjan(c,g){
+    const cup=[[0,26],[3,25],[16,23],[30,17],[38,14],[42,14]];
+    const one=(cx,dy,k,fill)=>lathe(yo(cup,dy,k),{cx,color:c,gloss:g,tilt:.3,ringGap:8,fill,gf:1.3});
+    return sv(200,240, one(58,128,1.0)+one(142,128,1.0)+one(100,148,1.3,'#C99A3A'));
+  },
+  dallah(c,g){
+    const body=[[56,9],[62,12],[80,15],[98,19],[108,30],[118,25],[140,27],[170,40],[196,46],[212,44],[222,40]];
+    return sv(200,240,
+      `<path d="M79 160C66 140 56 112 36 82L26 70L40 72C54 96 68 122 86 140Z" fill="${shade(c,.7)}"/><path d="M40 72L26 70L33 80Z" fill="${shade(c,1.1)}"/>`+
+      lathe(body,{color:c,gloss:g,rim:false})+
+      `<path d="M125 108C162 112 164 168 136 190" fill="none" stroke="${shade(c,.5)}" stroke-width="8" stroke-linecap="round"/><path d="M127 106C158 112 160 162 136 186" fill="none" stroke="${shade(c,1.05)}" stroke-width="2" stroke-linecap="round" opacity=".5"/>`+
+      `<circle cx="100" cy="50" r="7" fill="${shade(c,.9)}"/><circle cx="98" cy="48" r="2.6" fill="#fff" opacity=".35"/>`);
+  },
+  mabkhara(c,g){
+    const p=[[96,52],[104,50],[122,36],[138,16],[156,13],[176,16],[196,32],[212,46],[222,46]];
+    const tri=[]; for(let k=-3;k<=3;k++){ const a=k*.42, x=100+Math.sin(a)*40, w=8*Math.cos(a); tri.push(`<path d="M${f1(x-w)} 128L${f1(x)} 112L${f1(x+w)} 128Z" fill="#1A0E08" opacity=".8"/><path d="M${f1(x-w*.5)} 127L${f1(x)} 119L${f1(x+w*.5)} 127Z" fill="#E8692A" opacity=".55"/>`); }
+    return sv(200,240,
+      `<path d="M96 88C88 70 104 60 96 42S100 22 94 8" fill="none" stroke="#8A7A6A" stroke-width="2.2" opacity=".4" stroke-linecap="round"/><path d="M108 86C114 72 104 64 110 50" fill="none" stroke="#8A7A6A" stroke-width="1.6" opacity=".3" stroke-linecap="round"/>`+
+      lathe(p,{color:c,gloss:g,tilt:.24,fill:'#3A160A',inside:tri.join('')})+
+      `<ellipse cx="100" cy="97" rx="27" ry="6" fill="#B8441A"/><ellipse cx="97" cy="96" rx="12" ry="3" fill="#F49A3A"/><ellipse cx="95" cy="95.5" rx="5" ry="1.4" fill="#FFE0A0"/>`);
+  },
+  plate(c,g){
+    const p=[[150,88],[156,86],[174,68],[186,48],[194,46]];
+    const dates=[[-34,0,-18],[-12,-6,10],[12,-2,-6],[34,2,16],[0,8,4],[-20,10,-30],[22,12,24]]
+      .map(([dx,dy,a])=>`<g transform="translate(${100+dx} ${150+dy}) rotate(${a})"><ellipse rx="13" ry="6.6" fill="#4A2010"/><ellipse rx="13" ry="6.6" fill="none" stroke="#2A1006" stroke-width=".8"/><ellipse rx="8" ry="2" cy="-2.6" fill="#9A5A2A" opacity=".75"/></g>`).join('');
+    return sv(200,240, lathe(p,{color:c,gloss:g,tilt:.36})+dates);
+  },
+  hibb(c,g){
+    const p=[[44,30],[50,27],[62,29],[90,52],[128,66],[166,62],[196,46],[214,34],[222,32]];
+    return sv(200,240, lathe(p,{color:c,gloss:g})+
+      `<path d="M64 74C52 78 52 96 62 100" fill="none" stroke="${shade(c,.55)}" stroke-width="6.5" stroke-linecap="round"/><path d="M136 74C148 78 148 96 138 100" fill="none" stroke="${shade(c,.45)}" stroke-width="6.5" stroke-linecap="round"/>`);
+  },
+  taqa(c,g){
+    const p=[[34,24],[40,21],[64,24],[100,40],[146,52],[184,48],[208,38],[222,34]];
+    const tri=[];
+    [[118,140,9,51],[146,162,6.5,50]].forEach(([y1,y2,w0,r],row)=>{ for(let k=-4;k<=4;k++){ const a=(k+(row?.5:0))*.36; if(Math.abs(a)>1.35) continue;
+      const x=100+Math.sin(a)*r, w=w0*Math.cos(a); tri.push(`<path d="M${f1(x-w)} ${y2}L${f1(x)} ${y1}L${f1(x+w)} ${y2}Z" fill="#1A0E08" opacity=".78"/>`); }});
+    return sv(200,240, lathe(p,{color:c,gloss:g,inside:tri.join('')}));
+  },
+  cup(c,g){
+    const p=[[112,40],[118,39],[160,38],[198,34],[216,29],[222,28]];
+    return sv(200,240,
+      `<path d="M136 136C176 132 178 196 132 196" fill="none" stroke="${shade(c,.55)}" stroke-width="10" stroke-linecap="round"/><path d="M138 134C172 132 174 190 134 192" fill="none" stroke="${shade(c,1.1)}" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>`+
+      lathe(p,{color:c,gloss:g,tilt:.26,fill:'#3A1E10'})+`<ellipse cx="94" cy="114" rx="15" ry="3.2" fill="#D2AB7E" opacity=".55"/>`);
+  },
+  burma(c,g){
+    const body=[[122,64],[128,68],[156,76],[188,70],[210,56],[222,48]];
+    const lid=[[74,7],[80,9],[88,18],[100,42],[112,60],[122,70]];
+    return sv(200,240,
+      `<path d="M30 132C19 134 19 149 32 151M170 132C181 134 181 149 168 151" fill="none" stroke="${shade(c,.5)}" stroke-width="6.5" stroke-linecap="round"/>`+
+      lathe(body,{color:c,gloss:g,rim:false})+`<ellipse cx="100" cy="122" rx="66" ry="7" fill="#1A0E08" opacity=".35"/>`+
+      lathe(lid,{color:shade(c,1.05),gloss:g,rim:false,shadow:false,ringGap:9})+
+      `<ellipse cx="100" cy="72" rx="9" ry="5" fill="${shade(c,1.15)}"/>`);
+  }
+};
+
+/* ================= Products ================= */
+const P=[
+ {id:'finjan', draw:'finjan', cat:'coffee', price:145, bodies:['white','red','smoke','indigo'],
+  n:{ar:'طقم فناجيل قهوة',en:'Coffee cup set'}, d:{ar:'ستة فناجيل بلا مقابض بالحجم المعتاد للقهوة السعودية، حافتها رقيقة ومصقولة لتريح الشفاه.',en:'Six handleless cups sized for Saudi coffee, with a thin polished rim.'}, m:{ar:'٦ فناجيل، سعة الفنجال ٧٠ مل',en:'6 cups, 70 ml each'}},
+ {id:'dallah', draw:'dallah', cat:'coffee', price:260, bodies:['red','smoke','white'],
+  n:{ar:'دلّة فخّار للتقديم',en:'Clay serving dallah'}, d:{ar:'دلّة بمنقار طويل وغطاء مخروطي، تحفظ حرارة القهوة أطول من الدلال المعدنية. للتقديم فقط وليست للنار المباشرة.',en:'A long-beaked dallah with a conical lid that keeps coffee hot longer than metal. For serving only, not for direct flame.'}, m:{ar:'ارتفاع ٢٨ سم، سعة لتر',en:'28 cm tall, 1 litre'}},
+ {id:'mabkhara', draw:'mabkhara', cat:'incense', price:180, bodies:['smoke','red','white','indigo'],
+  n:{ar:'مبخرة نجدية',en:'Najdi incense burner'}, d:{ar:'مبخرة على ساق عالية، في جانبها طاقات مثلثة مثل فتحات التهوية في البيوت النجدية، فيبقى الجمر مشتعلاً.',en:'A tall-stemmed burner with triangular vents like those in Najdi mud houses, so the coal keeps burning.'}, m:{ar:'ارتفاع ٢٢ سم، تتسع لقطعتي جمر',en:'22 cm tall, holds two coals'}},
+ {id:'plate', draw:'plate', cat:'dates', price:120, bodies:['red','white','smoke'],
+  n:{ar:'صحن تمر بقاعدة',en:'Footed date plate'}, d:{ar:'صحن واسع على قاعدة منخفضة يتسع لنحو نصف كيلو من التمر، صُمّم لمجالس القهوة في القصيم.',en:'A wide plate on a low foot that holds about half a kilo of dates, made for coffee gatherings in Qassim.'}, m:{ar:'قطر ٣٢ سم',en:'32 cm across'}},
+ {id:'hibb', draw:'hibb', cat:'home', price:340, bodies:['red','white'],
+  n:{ar:'جرّة ماء «حِبّ»',en:'Hibb water jar'}, d:{ar:'جرّة بمسام مفتوحة تبرّد الماء بالتبخّر كما كانت في البيوت قديماً، أو تُوضع فارغة في زاوية المجلس.',en:'An unglazed, porous jar that cools water by evaporation as homes once did, or stands empty as a centrepiece.'}, m:{ar:'ارتفاع ٤٥ سم، سعة ١٢ لتراً',en:'45 cm tall, 12 litres'}},
+ {id:'taqa', draw:'taqa', cat:'home', price:210, bodies:['white','red','smoke','indigo'],
+  n:{ar:'مزهرية الطاقات',en:'Taqa vase'}, d:{ar:'مزهرية محفورة بصفّين من الطاقات المثلثة، يمر منها الضوء إذا وُضعت أمام نافذة أو شمعة.',en:'A vase carved with two rows of triangular vents that let light through when set before a window or candle.'}, m:{ar:'ارتفاع ٣٤ سم',en:'34 cm tall'}},
+ {id:'cup', draw:'cup', cat:'coffee', price:65, bodies:['white','smoke','indigo','red'],
+  n:{ar:'كوب قهوة مختصة',en:'Specialty coffee mug'}, d:{ar:'كوب سعة ٢٤٠ مل بجدار سميك يحفظ الحرارة، مزجّج من الداخل ويتحمّل غسالة الأطباق. الأكثر طلباً من المقاهي.',en:'A 240 ml mug with a thick heat-holding wall, glazed inside and dishwasher safe. Our most requested piece for cafés.'}, m:{ar:'سعة ٢٤٠ مل',en:'240 ml'}},
+ {id:'burma', draw:'burma', cat:'dates', price:230, bodies:['red','smoke'],
+  n:{ar:'قِدر تقديم بغطاء',en:'Lidded serving pot'}, d:{ar:'قِدر واسع بغطاء لتقديم الجريش والمرقوق والقرصان على السفرة، يحفظ حرارة الطعام حتى آخر صحن.',en:'A wide lidded pot for serving jareesh, marqooq and qursan at the table, keeping food hot to the last plate.'}, m:{ar:'قطر ٣٠ سم، يكفي ٦ أشخاص',en:'30 cm across, serves 6'}}
+];
+const CATS=['all','coffee','incense','dates','home'];
+const byId=id=>P.find(p=>p.id===id);
+const draw=(p,b)=>DRAW[p.draw](BODIES[b].c,BODIES[b].g);
+const bName=b=>BODIES[b][lang];
+
+/* ================= Shop ================= */
+let filter='all';
+function renderFilters(){
+  const f=$('#filters'); f.setAttribute('aria-label',t('filters_l'));
+  f.innerHTML=CATS.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===filter}">${t('c_'+c)}</button>`).join('');
+}
+function renderWall(){
+  const list=P.filter(p=>filter==='all'||p.cat===filter);
+  $('#wall').innerHTML=list.length? list.map(p=>`
+    <article class="piece">
+      <div class="frame"><button class="niche" type="button" data-open="${p.id}" aria-label="${p.n[lang]}"><span class="niche-in">${draw(p,p.bodies[0])}</span></button></div>
+      <h3>${p.n[lang]}</h3>
+      <p class="meta">${p.m[lang]}</p>
+      <div class="dots" role="img" aria-label="${t('bodies_n')}: ${p.bodies.map(bName).join('، ')}">${p.bodies.map(b=>`<i style="background:${BODIES[b].c}" title="${bName(b)}"></i>`).join('')}</div>
+      <div class="buy"><span class="price">${moneyH(p.price)}</span><button class="add" type="button" data-add="${p.id}">${t('add')}</button></div>
+    </article>`).join('') : `<p class="empty">${t('empty_cat')}</p>`;
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-cat]'); if(f){ filter=f.dataset.cat; renderFilters(); renderWall(); }
+  const fl=e.target.closest('[data-filter]'); if(fl){ filter=fl.dataset.filter; renderFilters(); renderWall(); }
+  const o=e.target.closest('[data-open]'); if(o) openProduct(o.dataset.open);
+  const a=e.target.closest('[data-add]'); if(a){ const p=byId(a.dataset.add); addToCart(p.id,p.bodies[0],1); }
+});
+
+/* ================= Product dialog ================= */
+const dlg=$('#pd'); let pd=null;
+function openProduct(id){ const p=byId(id); pd={id,body:p.bodies[0],qty:1}; renderPD(); dlg.showModal(); }
+function renderPD(){
+  const p=byId(pd.id);
+  dlg.innerHTML=`<div class="pd-grid">
+    <div class="pd-look" id="pdLook">${draw(p,pd.body)}</div>
+    <div class="pd-body">
+      <button class="x" type="button" id="pdClose" aria-label="${t('close')}">✕</button>
+      <h2 id="pdT">${p.n[lang]}</h2>
+      <p class="pd-price">${moneyH(p.price)}</p>
+      <p>${p.d[lang]}</p>
+      <p class="pd-dim">${p.m[lang]}</p>
+      <fieldset><legend>${t('body_l')}: <span id="pdBody">${bName(pd.body)}</span></legend>
+        <div class="bodies">${p.bodies.map(b=>`<input type="radio" name="pdb" id="pdb-${b}" value="${b}" ${b===pd.body?'checked':''}><label for="pdb-${b}"><i style="background:${BODIES[b].c}"></i>${bName(b)}</label>`).join('')}</div>
+      </fieldset>
+      <div class="pd-buy">
+        <div class="qty" role="group" aria-label="${t('qty')}"><button type="button" id="pdDec" aria-label="${t('dec')}">−</button><output id="pdQty">${num(pd.qty)}</output><button type="button" id="pdInc" aria-label="${t('inc')}">+</button></div>
+        <button class="btn btn-indigo" type="button" id="pdAdd">${t('add')}</button>
+      </div>
+      <p class="pd-note">${t('buy_note')}</p>
+    </div></div>`;
+  dlg.querySelectorAll('input[name=pdb]').forEach(r=>r.addEventListener('change',()=>{ pd.body=r.value; $('#pdLook').innerHTML=draw(p,r.value); $('#pdBody').textContent=bName(r.value); }));
+  $('#pdDec').onclick=()=>{ pd.qty=Math.max(1,pd.qty-1); $('#pdQty').textContent=num(pd.qty); };
+  $('#pdInc').onclick=()=>{ pd.qty=Math.min(99,pd.qty+1); $('#pdQty').textContent=num(pd.qty); };
+  $('#pdAdd').onclick=()=>{ addToCart(pd.id,pd.body,pd.qty); dlg.close(); };
+  $('#pdClose').onclick=()=>dlg.close();
+}
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+
+/* ================= Cart ================= */
+let cart=[];
+try{ cart=JSON.parse(localStorage.getItem('atoon-cart')||'[]').filter(l=>byId(l.id)&&BODIES[l.body]); }catch(e){ cart=[]; }
+const save=()=>{ try{ localStorage.setItem('atoon-cart',JSON.stringify(cart)); }catch(e){} };
+const FREE=300, SHIP=25;
+function addToCart(id,body,qty){
+  const l=cart.find(x=>x.id===id&&x.body===body);
+  l? l.qty=Math.min(99,l.qty+qty) : cart.push({id,body,qty});
+  save(); renderCart();
+  const b=$('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  toast(`${t('added')}: ${byId(id).n[lang]}`);
+}
+function renderCart(){
+  $('#cartCount').textContent=num(cart.reduce((s,l)=>s+l.qty,0));
+  if(!cart.length){
+    $('#lines').innerHTML=`<div class="cart-empty"><h3>${t('cart_empty_h')}</h3><p>${t('cart_empty_p')}</p><a class="btn btn-ghost btn-sm" href="#shop" id="emptyCta">${t('cart_empty_cta')}</a></div>`;
+    $('#sum').hidden=true; return;
+  }
+  $('#sum').hidden=false;
+  $('#lines').innerHTML=cart.map((l,i)=>{ const p=byId(l.id); return `
+    <div class="line">
+      <div class="th">${draw(p,l.body)}</div>
+      <div><h3>${p.n[lang]}</h3><div class="sub">${bName(l.body)}</div>
+        <div class="qty" role="group" aria-label="${t('qty')}"><button type="button" data-q="${i}" data-d="-1" aria-label="${t('dec')}">−</button><output>${num(l.qty)}</output><button type="button" data-q="${i}" data-d="1" aria-label="${t('inc')}">+</button></div></div>
+      <div class="lp">${money(p.price*l.qty)}<button class="rm" type="button" data-rm="${i}">${t('remove')}</button></div>
+    </div>`; }).join('');
+  const sub=cart.reduce((s,l)=>s+byId(l.id).price*l.qty,0), ship=sub>=FREE?0:SHIP;
+  $('#sum').innerHTML=`
+    <div class="meter" aria-hidden="true"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div>
+    <p class="ship-hint">${sub>=FREE?t('ship_ok'):t('ship_left').replace('{x}',money(FREE-sub))}</p>
+    <dl><dt>${t('subtotal')}</dt><dd>${money(sub)}</dd><dt>${t('shipping')}</dt><dd>${ship?money(ship):t('free')}</dd><dt>${t('total')}</dt><dd class="total">${money(sub+ship)}</dd></dl>
+    <button class="btn btn-indigo btn-block" type="button" id="checkout">${t('checkout')}</button>
+    <p class="pay">${t('pay')}</p><p class="co-msg" id="coMsg" hidden>${t('checkout_msg')}</p>`;
+}
+$('#lines').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]'); if(q){ const i=+q.dataset.q, l=cart[i]; l.qty+=+q.dataset.d; if(l.qty<1) cart.splice(i,1); else l.qty=Math.min(99,l.qty); save(); renderCart(); }
+  const r=e.target.closest('[data-rm]'); if(r){ cart.splice(+r.dataset.rm,1); save(); renderCart(); }
+  if(e.target.closest('#emptyCta')) closeCart();
+});
+$('#sum').addEventListener('click',e=>{ if(e.target.closest('#checkout')) $('#coMsg').hidden=false; });
+let lastFocus=null;
+function openCart(){ lastFocus=document.activeElement; $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow='hidden'; setTimeout(()=>$('#closeCart').focus(),60); }
+function closeCart(){ $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+$('#cartBtn').onclick=openCart; $('#closeCart').onclick=closeCart; $('#scrim').onclick=closeCart;
+document.addEventListener('keydown',e=>{
+  const dr=$('#drawer'); if(!dr.classList.contains('on')) return;
+  if(e.key==='Escape') closeCart();
+  if(e.key==='Tab'){ const f=[...dr.querySelectorAll('button,a[href]')].filter(x=>!x.closest('[hidden]')); if(!f.length) return;
+    if(e.shiftKey&&document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
+});
+let tt; function toast(m){ $('#toastMsg').textContent=m; $('#toast').classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>$('#toast').classList.remove('on'),3400); }
+$('#toastBtn').onclick=()=>{ $('#toast').classList.remove('on'); openCart(); };
+
+/* ================= Hero: thrown on the wheel, fired in the kiln ================= */
+const RAW='#9E9282', HOT='#F0703A', FIRED='#A8481F';
+const KF=[
+  [[402,58],[408,80],[422,96],[442,104],[462,108],[476,108],[488,104],[496,98],[500,92]],
+  [[246,70],[266,68],[308,68],[350,70],[392,72],[432,74],[466,76],[488,76],[500,74]],
+  [[186,62],[201,52],[232,60],[284,104],[346,130],[402,126],[452,100],[486,74],[500,66]]
+];
+const svg=$('#heroSvg'), CX=240;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerpP=(a,b,k)=>a.map((p,i)=>[p[0]+(b[i][0]-p[0])*k, p[1]+(b[i][1]-p[1])*k]);
+function buildHeroStatic(){
+  // kiln mouth: a brick arch
+  const x0=58, x1=422, spring=246, R=(x1-x0)/2, base=528, ring=26;
+  const inner=`M${x0} ${base}V${spring}A${R} ${R} 0 0 1 ${x1} ${spring}V${base}Z`;
+  let bricks='';
+  for(let a=0;a<=180;a+=9){ const r=a*Math.PI/180, c=Math.cos(r), s=Math.sin(r);
+    bricks+=`<line x1="${f1(CX-c*R)}" y1="${f1(spring-s*R)}" x2="${f1(CX-c*(R+ring))}" y2="${f1(spring-s*(R+ring))}"/>`; }
+  for(let y=spring+24, row=0;y<base;y+=24,row++){
+    bricks+=`<line x1="${x0-ring}" y1="${y}" x2="${x0}" y2="${y}"/><line x1="${x1}" y1="${y}" x2="${x1+ring}" y2="${y}"/>`;
+    const off=row%2?ring*.5:0; bricks+=`<line x1="${x0-ring+off+4}" y1="${y}" x2="${x0-ring+off+4}" y2="${y+24}"/><line x1="${x1+off+8}" y1="${y}" x2="${x1+off+8}" y2="${y+24}"/>`;
+  }
+  const outer=`M${x0-ring} ${base}V${spring}A${R+ring} ${R+ring} 0 0 1 ${x1+ring} ${spring}V${base}Z`;
+  return `<title id="heroSvgT">${t('hero_svg')}</title><defs>
+    <radialGradient id="kglow" cx=".5" cy=".86" r=".78"><stop offset="0" stop-color="#FFD089"/><stop offset=".22" stop-color="#F58A3A"/><stop offset=".5" stop-color="#B8441A" stop-opacity=".8"/><stop offset=".85" stop-color="#5A1E0A" stop-opacity=".35"/><stop offset="1" stop-color="#3A1206" stop-opacity="0"/></radialGradient>
+    <radialGradient id="kfloor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB060" stop-opacity=".55"/><stop offset="1" stop-color="#FFB060" stop-opacity="0"/></radialGradient>
+    <linearGradient id="brick" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4A2C1C"/><stop offset="1" stop-color="#2E1B11"/></linearGradient>
+    <linearGradient id="wheelG" x1="0" x2="1"><stop offset="0" stop-color="#4E4238"/><stop offset=".35" stop-color="#8A7C6C"/><stop offset="1" stop-color="#3E342C"/></linearGradient>
+    <clipPath id="kmouth"><path d="${inner}"/></clipPath>
+    <filter id="sparkB" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="haze" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <ellipse id="outerGlow" cx="${CX}" cy="380" rx="260" ry="250" fill="#E8692A" opacity="0" filter="url(#haze)"/>
+  <path d="${outer}" fill="url(#brick)"/>
+  <g stroke="#1A0E08" stroke-width="1.6" opacity=".7">${bricks}</g>
+  <path d="${inner}" fill="#120A06"/>
+  <g clip-path="url(#kmouth)">
+    <rect id="kglowR" x="${x0}" y="${spring-R}" width="${x1-x0}" height="${base-spring+R}" fill="url(#kglow)" opacity="0"/>
+    <ellipse id="kfloorE" cx="${CX}" cy="${base-14}" rx="190" ry="34" fill="url(#kfloor)" opacity="0"/>
+  </g>
+  <path id="archEdge" d="M${x0} ${base}V${spring}A${R} ${R} 0 0 1 ${x1} ${spring}V${base}" fill="none" stroke="#FFB060" stroke-width="2" opacity="0"/>
+  <rect x="${x0-ring-12}" y="${base}" width="${x1-x0+ring*2+24}" height="10" fill="#2A1910"/>
+  <g id="wheel"><ellipse cx="${CX}" cy="510" rx="150" ry="24" fill="#1A0E08" opacity=".5"/><ellipse cx="${CX}" cy="503" rx="148" ry="24" fill="url(#wheelG)"/><ellipse cx="${CX}" cy="500" rx="148" ry="24" fill="#9C8E7C"/><g id="ticks"></g></g>
+  <g id="vessel"></g><g id="sparks"></g>`;
+}
+let raf, rot=0, sparks=[];
+function setStage(k){ const el=$('#stageText'); el.dataset.stage=k; el.textContent=t('st_'+k); }
+function ticks(spin){
+  let s=''; for(let i=0;i<28;i++){ const a=(i/28)*Math.PI*2+rot, sn=Math.sin(a); if(sn<-.15) continue;
+    s+=`<circle cx="${f1(CX+Math.cos(a)*140)}" cy="${f1(500+sn*22)}" r="2" fill="#2A1A10" opacity="${((.15+.4*Math.max(0,sn))*(.35+spin*.65)).toFixed(2)}"/>`; }
+  $('#ticks').innerHTML=s;
+}
+function vessel(prof,color,glow,final){
+  uid=5000;
+  $('#vessel').innerHTML=lathe(prof,{cx:CX,color,tilt:.16,ringGap:13,gloss:.12,shadowOp:.4,grain:!!final,gf:.75,grainOp:.45,rimLight:glow>.02?'#FF9A48':null,rimOp:Math.min(.7,glow*.62)});
+}
+function setGlow(g){
+  $('#kglowR').setAttribute('opacity',Math.min(1,g).toFixed(3));
+  $('#kfloorE').setAttribute('opacity',Math.min(1,g).toFixed(3));
+  $('#archEdge').setAttribute('opacity',(g*.55).toFixed(3));
+  $('#outerGlow').setAttribute('opacity',(g*.32).toFixed(3));
+}
+function stepSparks(spawn){
+  for(let i=0;i<spawn;i++) sparks.push({x:CX+(Math.random()-.5)*300, y:500-Math.random()*40, vx:(Math.random()-.5)*.6, vy:-(1.2+Math.random()*2.4), life:1, r:.8+Math.random()*1.8});
+  sparks.forEach(p=>{ p.x+=p.vx+Math.sin(p.y*.05)*.3; p.y+=p.vy; p.vy*=.995; p.life-=.011+Math.random()*.008; });
+  sparks=sparks.filter(p=>p.life>0&&p.y>40);
+  $('#sparks').innerHTML=sparks.map(p=>`<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r)}" fill="${p.life>.5?'#FFD58E':'#F07A34'}" opacity="${p.life.toFixed(2)}" filter="url(#sparkB)"/>`).join('');
+}
+function finalHero(){
+  vessel(KF[2],FIRED,.85,true); setGlow(.85); $('#wheel').setAttribute('opacity',0); $('#ticks').innerHTML='';
+  $('#heroTitle').classList.add('lit'); setStage('done'); $('#replay').hidden=false;
+}
+function playHero(){
+  cancelAnimationFrame(raf); svg.innerHTML=buildHeroStatic(); sparks=[];
+  $('#replay').hidden=true; $('#heroTitle').classList.remove('lit');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ finalHero(); return; }
+  const t0=performance.now(); let stage='';
+  const go=now=>{
+    const s=(now-t0)/1000; let prof=KF[2], color=RAW, glow=0, spin=1, st, spawn=0, wheel=1;
+    if(s<.7){ prof=KF[0]; st='raw'; spin=s/.7; }
+    else if(s<1.8){ prof=lerpP(KF[0],KF[1],ease((s-.7)/1.1)); st='wheel'; }
+    else if(s<3.0){ prof=lerpP(KF[1],KF[2],ease((s-1.8)/1.2)); st='wheel'; }
+    else if(s<5.2){ const k=(s-3.0)/2.2; st='kiln';
+      color=k<.45? mix(RAW,HOT,ease(k/.45)) : mix(HOT,FIRED,ease((k-.45)/.55));
+      glow=k<.45? 1.25*ease(k/.45) : 1.25-.4*ease((k-.45)/.55);
+      spin=Math.max(0,1-k*3); wheel=Math.max(0,1-k*2.6); spawn=k<.7?3:1;
+      if(k>.3) $('#heroTitle').classList.add('lit'); }
+    else if(s<6.6){ st='done'; color=FIRED; glow=.85; wheel=0; spin=0; }
+    else { finalHero(); $('#sparks').innerHTML=''; return; }
+    if(st!==stage){ stage=st; setStage(st==='done'?'done':st); }
+    rot+=.1*spin; if(wheel>0) ticks(spin);
+    $('#wheel').setAttribute('opacity',wheel.toFixed(3));
+    vessel(prof,color,glow,false); setGlow(glow); stepSparks(spawn);
+    raf=requestAnimationFrame(go);
+  };
+  vessel(KF[0],RAW,0,false); ticks(0); setStage('raw');
+  raf=requestAnimationFrame(go);
+}
+$('#replay').onclick=playHero;
+
+/* ================= Firing chart ================= */
+const STEPS=[
+  {d:[0,2],    ar:['تحضير الطين','اليوم ١ و٢','ننخل طين المنطقة ونعجنه بالقدم ثم باليد حتى تخرج منه فقاعات الهواء.'], en:['Preparing the clay','Days 1–2','We sieve local clay and knead it by foot, then by hand, until the air is out.']},
+  {d:[2,3],    ar:['التشكيل على الدولاب','اليوم ٣','يرفع الحِرفي الكتلة على الدولاب ويشكّلها في دقائق، ثم تُترك حتى تتماسك لتركيب المقابض.'], en:['Throwing on the wheel','Day 3','The potter raises the clay on the wheel in minutes, then leaves it to firm up before handles go on.']},
+  {d:[3,9],    ar:['التجفيف في الظل','الأيام ٤ إلى ٩','ستة أيام في ظل الورشة بعيداً عن الشمس، لأن الجفاف السريع يشقّق القطعة.'], en:['Drying in the shade','Days 4–9','Six days in the workshop shade, away from the sun, because fast drying cracks the clay.']},
+  {d:[9,10],   ar:['الفخر في الأتون','اليوم ١٠','ترتفع الحرارة ببطء حتى ٩٠٠ درجة، فيتحوّل الطين الرمادي إلى أحمر صلب لا يذوب في الماء.'], en:['Firing in the kiln','Day 10','The heat climbs slowly to 900°C, turning grey clay into hard red ware that no longer dissolves in water.']},
+  {d:[10,11.4],ar:['التبريد البطيء','اليوم ١١','نترك الأتون مغلقاً حتى يبرد وحده. فتحه مبكراً يكسر القطع.'], en:['Slow cooling','Day 11','The kiln stays shut until it cools on its own. Opening it early breaks the pieces.']},
+  {d:[11.4,12],ar:['الفحص والتغليف','اليوم ١٢','نطرق كل قطعة لنسمع رنينها. القطعة المشروخة صوتها مكتوم ولا تصل إليك.'], en:['Checking and packing','Day 12','We tap every piece to hear it ring. A cracked piece sounds dull and never ships.']}
+];
+const CURVE=[[0,25],[2,25],[3,25],[9,38],[9.25,180],[9.6,620],[9.95,900],[10.25,900],[10.6,520],[11.4,90],[12,25]];
+function tempAt(d){ for(let i=0;i<CURVE.length-1;i++){ const [a,ta]=CURVE[i],[b,tb]=CURVE[i+1]; if(d>=a&&d<=b) return ta+(tb-ta)*((d-a)/(b-a)||0); } return 25; }
+function renderChart(){
+  const W=640,H=400,l=62,r=14,tp=40,b=52, rtl=lang==='ar';
+  const X=d=>{ const x=l+(d/12)*(W-l-r); return rtl? W-x : x; }, Y=v=>tp+(1-v/1000)*(H-tp-b), axX=rtl? W-l : l;
+  let s=`<title id="chartT">${t('chart_t')}</title><defs>
+    <linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F58A3A" stop-opacity=".55"/><stop offset=".6" stop-color="#B8441A" stop-opacity=".18"/><stop offset="1" stop-color="#B8441A" stop-opacity="0"/></linearGradient>
+    <linearGradient id="heatS" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(0)}" x2="0" y2="${Y(900)}"><stop offset="0" stop-color="#D9C096"/><stop offset=".5" stop-color="#F58A3A"/><stop offset="1" stop-color="#FFD089"/></linearGradient>
+    <filter id="cglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+  [0,300,600,900].forEach(v=>{ s+=`<line class="gl" x1="${X(0)}" x2="${X(12)}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${rtl?axX+12:axX-12}" y="${Y(v)+5}" text-anchor="${rtl?'start':'end'}">${num(v)}${v===900?t('deg'):''}</text>`; });
+  for(let d=0;d<=12;d+=2) s+=`<text x="${X(d)}" y="${H-b+28}" text-anchor="middle">${num(d)}</text>`;
+  s+=`<text x="${X(6)}" y="${H-2}" text-anchor="middle">${t('day')}</text>`;
+  const pts=CURVE.map(([d,v])=>`${f1(X(d))},${f1(Y(v))}`);
+  s+=`<path d="M${X(0)},${Y(0)}L${pts.join('L')}L${X(12)},${Y(0)}Z" fill="url(#heat)"/>`;
+  s+=`<path d="M${pts.join('L')}" fill="none" stroke="#F58A3A" stroke-width="8" opacity=".55" filter="url(#cglow)"/>`;
+  STEPS.forEach((st,i)=>{ const seg=[[st.d[0],tempAt(st.d[0])],...CURVE.filter(([d])=>d>st.d[0]&&d<st.d[1]),[st.d[1],tempAt(st.d[1])]];
+    s+=`<path class="seg" data-s="${i}" d="M${seg.map(([d,v])=>`${f1(X(d))},${f1(Y(v))}`).join('L')}"/>`; });
+  s+=`<path d="M${pts.join('L')}" fill="none" stroke="url(#heatS)" stroke-width="3" stroke-linejoin="round"/>`;
+  STEPS.forEach((st,i)=>{ const md=(st.d[0]+st.d[1])/2, v=Math.max(tempAt(st.d[0]),tempAt(md),tempAt(st.d[1]));
+    s+=`<text class="lbl" data-s="${i}" x="${X(md)}" y="${Y(v)-18}" text-anchor="middle">${st[lang][0]}</text>`; });
+  $('#chart').innerHTML=s;
+  $('#steps').innerHTML=STEPS.map((st,i)=>`<li tabindex="0" data-s="${i}"><b>${st[lang][0]}<em>${st[lang][1]}</em></b><span>${st[lang][2]}</span></li>`).join('');
+  hi(3);
+}
+function hi(i){ document.querySelectorAll('#chart [data-s], #steps [data-s]').forEach(el=>el.classList.toggle('on',+el.dataset.s===i)); }
+['mouseover','focusin'].forEach(ev=>$('#steps').addEventListener(ev,e=>{ const li=e.target.closest('li'); if(li) hi(+li.dataset.s); }));
+
+/* ================= Quote form ================= */
+const form=$('#quote');
+function validate(){
+  const v={name:$('#qName').value.trim(), org:$('#qOrg').value.trim(), phone:$('#qPhone').value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)), qty:+$('#qQty').value};
+  const errs={qName:!v.name&&'e_name', qOrg:!v.org&&'e_org', qPhone:!/^05\d{8}$/.test(v.phone)&&'e_phone', qQty:!(v.qty>=24)&&'e_qty'};
+  let first=null;
+  Object.entries(errs).forEach(([id,k])=>{ const el=$('#'+id); el.setAttribute('aria-invalid',k?'true':'false'); el.setAttribute('aria-describedby',id+'E'); $('#'+id+'E').textContent=k?t(k):''; if(k&&!first) first=el; });
+  return first;
+}
+form.addEventListener('submit',e=>{ e.preventDefault(); const bad=validate(); if(bad){ bad.focus(); return; } form.classList.add('done'); $('#sent').focus(); });
+form.addEventListener('input',e=>{ if(e.target.getAttribute('aria-invalid')==='true') validate(); });
+$('#newQuote').onclick=()=>{ form.reset(); form.classList.remove('done'); form.querySelectorAll('[aria-invalid]').forEach(x=>x.setAttribute('aria-invalid','false')); form.querySelectorAll('.err').forEach(x=>x.textContent=''); $('#qName').focus(); };
+
+/* ================= Language ================= */
+function applyLang(first){
+  const h=document.documentElement; h.lang=lang; h.dir=lang==='ar'?'rtl':'ltr';
+  document.title=t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=t(el.dataset.i18n); if(v.includes('<br>')) el.innerHTML=v; else el.textContent=v; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  const lb=$('#langBtn'); lb.textContent=t('lang'); lb.lang=lang==='ar'?'en':'ar';
+  setStage($('#stageText').dataset.stage||'raw');
+  const tt=svg.querySelector('title'); if(tt) tt.textContent=t('hero_svg');
+  if([...form.querySelectorAll('.err')].some(x=>x.textContent)) validate();
+  renderFilters(); renderWall(); renderCart(); renderChart();
+  if(dlg.open) renderPD();
+}
+$('#langBtn').onclick=()=>{ lang=lang==='ar'?'en':'ar'; try{ localStorage.setItem('atoon-lang',lang); }catch(e){} applyLang(); };
+
+applyLang(true);
+svg.innerHTML=buildHeroStatic(); vessel(KF[0],RAW,0,false); ticks(0);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(playHero,300));
+})();
+</script>
+</body>
+</html>
