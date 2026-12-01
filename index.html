@@ -225,6 +225,28 @@ form.quote.done .sent{display:block}
   background:radial-gradient(65% 55% at 50% 62%, #4B2D1C 0%, #2B1A11 55%, var(--kiln) 100%); touch-action:none; cursor:grab}
 .wheel-box.shaping{cursor:grabbing}
 .wheel-box canvas{position:absolute; inset:0; width:100%; height:100%}
+.wheel-stage{min-width:0; width:100%}
+.wheel-zoom{display:flex; align-items:center; justify-content:center; gap:10px; margin:14px auto 0; direction:ltr}
+.wheel-zoom button{min-width:44px; height:42px; padding:0 15px; border:1px solid rgba(31,44,95,.25); border-radius:30px; background:rgba(255,255,255,.55); color:var(--indigo); font-weight:800; font-size:18px}
+.wheel-zoom button:hover{background:var(--indigo); color:var(--ivory)}
+.wheel-zoom button[data-zoom="reset"]{font-size:13px; min-width:64px}
+.wheel-motion{display:flex; justify-content:center; margin:10px auto 0}
+.wheel-motion button{display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:42px; padding:9px 20px; border:1.5px solid var(--indigo); border-radius:40px; background:var(--indigo); color:var(--ivory); font-size:14px; font-weight:800; transition:background-color .2s, transform .2s}
+.wheel-motion button:hover{background:var(--indigo-2); transform:translateY(-1px)}
+.wheel-motion button[aria-pressed="false"]{background:transparent; color:var(--indigo)}
+.wheel-motion button .motion-dot{width:8px; height:8px; border-radius:50%; background:var(--ember); box-shadow:0 0 0 4px rgba(238,138,62,.15)}
+.tool-choices{display:flex; flex-wrap:wrap; gap:8px}
+.tool-choices button{font-size:14px; font-weight:700; padding:9px 14px; border-radius:40px; border:1.5px solid rgba(31,44,95,.3); background:transparent; color:var(--indigo)}
+.tool-choices button[aria-pressed="true"]{background:var(--indigo); border-color:var(--indigo); color:var(--ivory)}
+.paint-colors{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.paint-colors button{width:34px; height:34px; border-radius:50%; border:3px solid var(--plaster); background:var(--swatch); box-shadow:0 0 0 1px rgba(51,36,26,.28); padding:0}
+.paint-colors button[aria-pressed="true"]{outline:3px solid var(--ember); outline-offset:3px}
+.paint-sizes{display:flex; align-items:center; gap:8px; margin-top:14px}
+.paint-sizes button{min-width:42px; height:36px; border:1px solid rgba(31,44,95,.25); border-radius:24px; background:transparent; color:var(--indigo); font-size:13px; font-weight:700}
+.paint-sizes button[aria-pressed="true"]{background:var(--indigo); color:var(--ivory); border-color:var(--indigo)}
+.paint-actions{display:flex; gap:8px; margin-top:10px}
+.paint-actions button{border:1px solid rgba(31,44,95,.25); border-radius:28px; padding:8px 14px; background:transparent; color:var(--indigo); font-size:13px; font-weight:700}
+.paint-actions button:hover{background:var(--indigo); color:var(--ivory)}
 .wheel-hint{position:absolute; inset-inline:0; bottom:18px; margin:0; text-align:center; font-size:15px; color:rgba(247,235,218,.8); pointer-events:none; transition:opacity .4s}
 .wheel-hint b{font-family:var(--display); font-size:22px; color:var(--ember-hi); display:block; line-height:1.5}
 .wheel-hint.off{opacity:0}
@@ -483,10 +505,20 @@ html[lang="en"] .pd-body h2{font-size:32px; line-height:1.2}
         <p data-i18n="studio_sub"></p>
       </div></div>
       <div class="studio-grid">
-        <div class="wheel-box" id="wheelBox" role="img" data-i18n-aria="wheel_aria">
+        <div class="wheel-stage">
+        <div class="wheel-box" id="wheelBox" role="application" data-i18n-aria="wheel_aria">
           <canvas id="wheelGL"></canvas>
           <p class="wheel-hint" id="wheelHint"><b data-i18n="hint_h"></b><span data-i18n="hint_p"></span></p>
           <div class="wheel-fail" id="wheelFail" hidden data-i18n="wheel_fail"></div>
+        </div>
+        <div class="wheel-zoom" role="group" data-i18n-aria="zoom_controls">
+          <button type="button" data-zoom="out" data-i18n-aria="zoom_out" aria-label="تصغير">−</button>
+          <button type="button" data-zoom="reset" data-i18n="zoom_reset">١:١</button>
+          <button type="button" data-zoom="in" data-i18n-aria="zoom_in" aria-label="تكبير">+</button>
+        </div>
+        <div class="wheel-motion">
+          <button type="button" id="toggleMotion" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">إيقاف الحركة</span></button>
+        </div>
         </div>
         <div class="panel">
           <fieldset>
@@ -496,6 +528,37 @@ html[lang="en"] .pd-body h2{font-size:32px; line-height:1.2}
               <button type="button" data-shape="vase" data-i18n="sh_vase"></button>
               <button type="button" data-shape="bowl" data-i18n="sh_bowl"></button>
               <button type="button" data-shape="lump" data-i18n="sh_lump"></button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="mode_l"></legend>
+            <div class="tool-choices" id="studioModes">
+              <button type="button" data-mode="shape" aria-pressed="true" data-i18n="mode_shape">تشكيل</button>
+              <button type="button" data-mode="paint" aria-pressed="false" data-i18n="mode_paint">رسم وتلوين</button>
+              <button type="button" data-mode="rotate" aria-pressed="false" data-i18n="mode_rotate">تدوير</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="paint_l"></legend>
+            <div class="paint-colors" id="paintColors">
+              <button type="button" data-paint-color="#A83F32" style="--swatch:#A83F32" aria-pressed="true" data-i18n-aria="paint_red" aria-label="أحمر"></button>
+              <button type="button" data-paint-color="#D58A32" style="--swatch:#D58A32" aria-pressed="false" data-i18n-aria="paint_ochre" aria-label="أصفر ترابي"></button>
+              <button type="button" data-paint-color="#E8D8B9" style="--swatch:#E8D8B9" aria-pressed="false" data-i18n-aria="paint_cream" aria-label="عاجي"></button>
+              <button type="button" data-paint-color="#244C91" style="--swatch:#244C91" aria-pressed="false" data-i18n-aria="paint_blue" aria-label="أزرق"></button>
+              <button type="button" data-paint-color="#2D6B55" style="--swatch:#2D6B55" aria-pressed="false" data-i18n-aria="paint_green" aria-label="أخضر"></button>
+              <button type="button" data-paint-color="#292522" style="--swatch:#292522" aria-pressed="false" data-i18n-aria="paint_black" aria-label="أسود"></button>
+              <button type="button" data-paint-color="#B85A83" style="--swatch:#B85A83" aria-pressed="false" data-i18n-aria="paint_pink" aria-label="وردي"></button>
+              <button type="button" data-paint-color="#FFFFFF" style="--swatch:#FFFFFF" aria-pressed="false" data-i18n-aria="paint_white" aria-label="أبيض"></button>
+            </div>
+            <div class="paint-sizes" id="brushSizes">
+              <span data-i18n="brush_l">حجم الفرشاة</span>
+              <button type="button" data-brush-size="10" aria-pressed="false" data-i18n="brush_small">رفيعة</button>
+              <button type="button" data-brush-size="22" aria-pressed="true" data-i18n="brush_medium">متوسطة</button>
+              <button type="button" data-brush-size="38" aria-pressed="false" data-i18n="brush_large">عريضة</button>
+            </div>
+            <div class="paint-actions">
+              <button type="button" id="undoPaint" data-i18n="undo_paint">تراجع عن آخر خط</button>
+              <button type="button" id="clearPaint" data-i18n="clear_paint">مسح الرسم</button>
             </div>
           </fieldset>
           <fieldset>
@@ -587,9 +650,15 @@ ar:{
   q_send:"أرسل طلب عرض السعر", sent_h:"وصل طلب عرض السعر", sent_p:"سنتواصل معك خلال يوم عمل بعرض مفصّل وصور للقطع المقترحة.", sent_again:"أرسل طلباً آخر",
   e_name:"اكتب اسمك حتى نعرف بمن نتصل.", e_org:"اكتب اسم المقهى أو الشركة أو الجهة.",
   e_phone:"اكتب رقم جوال سعودي من ١٠ أرقام يبدأ بـ ٠٥.", e_qty:"طلبات الجملة تبدأ من ٢٤ قطعة. للكميات الأقل اطلب من المتجر مباشرة.",
-  studio_h:"شكّل قطعتك", studio_sub:"الطين يدور أمامك على الدولاب. اسحب إصبعك على جانبه: للداخل فيرتفع ويضيق، وللخارج فيتّسع. حين تعجبك القطعة اكتب اسمك وضعها في معرض هذا الشهر.",
-  wheel_aria:"دولاب فخّار تفاعلي: اسحب على الطين لتشكيله، أو اختر شكلاً جاهزاً من الأزرار", hint_h:"اسحب على جانب الطين", hint_p:"للداخل ليرتفع، وللخارج ليتّسع",
+  studio_h:"شكّل قطعتك", studio_sub:"شكّل الطين بالسحب، ثم اختر وضع الرسم لتزيين سطح القطعة بألوان متعددة. كبّرها ودوّرها لتفحص تفاصيلها، ثم أضفها إلى معرض هذا الشهر.",
+  wheel_aria:"دولاب فخّار تفاعلي: شكّل الطين، أو ارسم على سطح القطعة، أو دوّرها وكبّرها", hint_h:"اسحب على جانب الطين", hint_p:"للداخل ليرتفع، وللخارج ليتّسع",
+  hint_paint_h:"اختر لوناً ثم ارسم على سطح القطعة", hint_paint_p:"اسحب بإصبعك أو بالفأرة فوق الفخار", hint_rotate_h:"دوّر قطعتك", hint_rotate_p:"اسحب يميناً ويساراً لتغيير زاوية الرؤية",
   wheel_fail:"يحتاج الدولاب متصفحاً يدعم الرسم ثلاثي الأبعاد (WebGL).",
+  zoom_controls:"أدوات تكبير القطعة", zoom_out:"تصغير القطعة", zoom_reset:"١:١", zoom_in:"تكبير القطعة",
+  motion_play:"تشغيل حركة الفخار", motion_pause:"إيقاف حركة الفخار",
+  mode_l:"ماذا تريد أن تفعل؟", mode_shape:"تشكيل الطين", mode_paint:"الرسم والتلوين", mode_rotate:"تدوير القطعة",
+  paint_l:"اختر لون الرسم", brush_l:"حجم الفرشاة", brush_small:"رفيعة", brush_medium:"متوسطة", brush_large:"عريضة",
+  undo_paint:"تراجع عن آخر خط", clear_paint:"مسح الرسم", paint_red:"أحمر طيني", paint_ochre:"أصفر ترابي", paint_cream:"عاجي", paint_blue:"أزرق", paint_green:"أخضر", paint_black:"أسود", paint_pink:"وردي", paint_white:"أبيض",
   shape_l:"ابدأ من شكل جاهز", sh_jar:"جرّة", sh_vase:"مزهرية", sh_bowl:"زبدية", sh_lump:"كتلة طين جديدة",
   name_l:"اسمك كما سيظهر تحت القطعة", save_piece:"أضف قطعتي إلى معرض الشهر",
   e_pname:"اكتب اسمك ليظهر تحت قطعتك.", saved:"أُضيفت قطعتك إلى معرض الشهر.", saving:"نضيف قطعتك…",
@@ -645,9 +714,15 @@ en:{
   q_send:"Send quote request", sent_h:"Quote request received", sent_p:"We'll contact you within one working day with a detailed quote and photos of suggested pieces.", sent_again:"Send another request",
   e_name:"Enter your name so we know who to call.", e_org:"Enter the name of your café, company or organisation.",
   e_phone:"Enter a 10-digit Saudi mobile number starting with 05.", e_qty:"Wholesale orders start at 24 pieces. For fewer, order from the shop directly.",
-  studio_h:"Shape your piece", studio_sub:"The clay is turning on the wheel in front of you. Drag along its side: inward and it rises and narrows, outward and it widens. When you like it, add your name and put it in this month's gallery.",
-  wheel_aria:"Interactive potter's wheel: drag on the clay to shape it, or pick a starting shape from the buttons", hint_h:"Drag along the side of the clay", hint_p:"Inward to raise it, outward to widen it",
+  studio_h:"Shape your piece", studio_sub:"Shape the clay by dragging, then switch to paint and decorate its surface with multiple colours. Zoom and rotate to inspect your work before adding it to this month's gallery.",
+  wheel_aria:"Interactive potter's wheel: shape the clay, paint on its surface, rotate and zoom the piece", hint_h:"Drag along the side of the clay", hint_p:"Inward to raise it, outward to widen it",
+  hint_paint_h:"Choose a colour, then paint on the piece", hint_paint_p:"Drag your finger or mouse over the pottery", hint_rotate_h:"Rotate your piece", hint_rotate_p:"Drag left or right to change the viewing angle",
   wheel_fail:"The wheel needs a browser that supports 3D graphics (WebGL).",
+  zoom_controls:"Piece zoom controls", zoom_out:"Zoom out", zoom_reset:"1:1", zoom_in:"Zoom in",
+  motion_play:"Start pottery movement", motion_pause:"Pause pottery movement",
+  mode_l:"Choose an action", mode_shape:"Shape clay", mode_paint:"Paint and decorate", mode_rotate:"Rotate piece",
+  paint_l:"Choose a paint colour", brush_l:"Brush size", brush_small:"Fine", brush_medium:"Medium", brush_large:"Wide",
+  undo_paint:"Undo last stroke", clear_paint:"Clear painting", paint_red:"Clay red", paint_ochre:"Ochre", paint_cream:"Ivory", paint_blue:"Blue", paint_green:"Green", paint_black:"Black", paint_pink:"Pink", paint_white:"White",
   shape_l:"Start from a shape", sh_jar:"Jar", sh_vase:"Vase", sh_bowl:"Bowl", sh_lump:"Fresh lump of clay",
   name_l:"Your name, as it will appear under the piece", save_piece:"Add my piece to this month's gallery",
   e_pname:"Enter your name so it can appear under your piece.", saved:"Your piece is in this month's gallery.", saving:"Adding your piece…",
@@ -937,7 +1012,13 @@ function cleanItem(it, uid){
   if(!it||typeof it!=='object') return null;
   const R=Array.isArray(it.R)&&it.R.length===K ? it.R.map(v=>Math.min(1.6,Math.max(.1,+v||.5))) : null;
   if(!R) return null;
-  return {id:String(it.id||'').replace(/[^a-z0-9]/gi,'').slice(0,40)||'x', name:String(it.name||'').slice(0,24), body:BODIES[it.body]?it.body:'red', R, H:Math.min(2.9,Math.max(.3,+it.H||1)), month:String(it.month||''), at:+it.at||0, uid};
+  const paint=[];
+  if(Array.isArray(it.paint)) it.paint.slice(-24).forEach(st=>{
+    if(!st||typeof st!=='object'||!/^#[0-9a-f]{6}$/i.test(String(st.color||''))||!Array.isArray(st.points)) return;
+    const points=st.points.slice(0,140).map(p=>({u:Math.min(1,Math.max(0,+p.u||0)),v:Math.min(1,Math.max(0,+p.v||0))}));
+    if(points.length) paint.push({color:String(st.color),size:Math.min(44,Math.max(5,+st.size||22)),points});
+  });
+  return {id:String(it.id||'').replace(/[^a-z0-9]/gi,'').slice(0,40)||'x', name:String(it.name||'').slice(0,24), body:BODIES[it.body]?it.body:'red', R, H:Math.min(2.9,Math.max(.3,+it.H||1)), paint, month:String(it.month||''), at:+it.at||0, uid};
 }
 function pieceCount(n){ const f=T[lang].piece_n; const s= n===1?f.one : n===2?f.two : (lang==='ar'&&n>=3&&n<=10)?f.few : f.many; return s.replace('{n}',num(n)); }
 function renderGallery(){
@@ -956,7 +1037,7 @@ function renderGallery(){
     const nm=document.createElement('b'); nm.textContent=it.name;
     const dt=document.createElement('small'); dt.textContent=fmt(new Date(it.at),{day:'numeric',month:'long'});
     card.append(fr,nm,dt); box.append(card);
-    fillImg(img,'piece',it.uid+'/'+it.id+'/'+it.body,{R:it.R,H:it.H,body:it.body});
+    fillImg(img,'piece',it.uid+'/'+it.id+'/'+it.body,{R:it.R,H:it.H,body:it.body,paint:it.paint});
   });
 }
 function loadLocal(){ try{ return (JSON.parse(localStorage.getItem('atoon-gallery')||'[]')||[]).map(i=>cleanItem(i,'me')).filter(Boolean); }catch(e){ return []; } }
@@ -983,7 +1064,7 @@ $('#savePiece').addEventListener('click', async ()=>{
   inp.setAttribute('aria-invalid','false'); $('#pieceNameE').textContent='';
   if(!E||!E.wheel) return;
   const shape=E.wheel.shape();
-  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7), name, body:studio.body, R:shape.R.map(v=>+v.toFixed(3)), H:+shape.H.toFixed(3), month:MONTH, at:Date.now()};
+  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7), name, body:studio.body, R:shape.R.map(v=>+v.toFixed(3)), H:+shape.H.toFixed(3), paint:shape.paint, month:MONTH, at:Date.now()};
   const btn=$('#savePiece'); btn.disabled=true; msg('saving');
   try{
     if(G.mode==='db'){
@@ -1021,7 +1102,7 @@ function applyLang(){
   setStage($('#stageText').dataset.stage||'raw');
   const st=svg.querySelector('title'); if(st) st.textContent=t('hero_svg');
   if([...form.querySelectorAll('.err')].some(x=>x.textContent)) validate();
-  renderFilters(); renderWall(); renderCart(); renderChart(); renderStudioBodies(); renderGallery();
+  renderFilters(); renderWall(); renderCart(); renderChart(); renderStudioBodies(); renderGallery(); if(E&&E.wheel&&E.wheel.refreshHint) E.wheel.refreshHint(); if(E&&E.wheel&&E.wheel.refreshMotionButton) E.wheel.refreshMotionButton();
   if(dlg.open){ renderPD(); if(E) E.viewer.show($('#pdLook'), pd.id, pd.body); }
 }
 $('#langBtn').onclick=()=>{ lang=lang==='ar'?'en':'ar'; try{ localStorage.setItem('atoon-lang',lang); }catch(e){} applyLang(); };
@@ -1071,9 +1152,39 @@ function makeEngine(THREE, RoomEnvironment){
     indigo:{color:'#2E4C93', rough:.2,  bump:.5,  clear:1,   kind:'glaze'},
     raw:   {color:'#958A7A', rough:.42, bump:1.8, clear:.25, kind:'std'}
   };
+  function paintKind(body){ return (MAT[body]||MAT.red).kind; }
+  function drawStroke(ctx,stroke,W=1024,H=1024){
+    const raw=(stroke.points||[]).map(p=>({x:Math.min(1,Math.max(0,+p.u||0))*W,y:(1-Math.min(1,Math.max(0,+p.v||0)))*H}));
+    if(!raw.length) return;
+    const pts=[]; let prev=null;
+    raw.forEach(p=>{ let x=p.x; if(prev!==null){ const dx=x-prev; if(dx>W/2) x-=W; else if(dx< -W/2) x+=W; } pts.push({x,y:p.y}); prev=x; });
+    ctx.save(); ctx.strokeStyle=stroke.color||'#A83F32'; ctx.fillStyle=stroke.color||'#A83F32'; ctx.lineWidth=Math.min(44,Math.max(5,+stroke.size||22)); ctx.lineCap='round'; ctx.lineJoin='round';
+    [-W,0,W].forEach(offset=>{
+      if(pts.length===1){ ctx.beginPath(); ctx.arc(pts[0].x+offset,pts[0].y,ctx.lineWidth/2,0,TAU); ctx.fill(); }
+      else { ctx.beginPath(); ctx.moveTo(pts[0].x+offset,pts[0].y); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x+offset,pts[i].y); ctx.stroke(); }
+    }); ctx.restore();
+  }
+  function paintCanvas(body,strokes,canvas){
+    const kind=paintKind(body); CAN[kind]=CAN[kind]||makeCanvases(kind);
+    const c=canvas||cnv(1024,1024), g=c.getContext('2d');
+    g.clearRect(0,0,c.width,c.height);
+    // The base clay map was originally repeated twice around the lathed surface.
+    g.drawImage(CAN[kind].col,0,0,512,1024); g.drawImage(CAN[kind].col,512,0,512,1024);
+    g.globalCompositeOperation='multiply'; g.fillStyle=(MAT[body]||MAT.red).color; g.fillRect(0,0,c.width,c.height); g.globalCompositeOperation='source-over';
+    (strokes||[]).forEach(st=>drawStroke(g,st,c.width,c.height));
+    return c;
+  }
+  function paintTexture(body,strokes){
+    const c=paintCanvas(body,strokes), x=new THREE.CanvasTexture(c);
+    x.colorSpace=THREE.SRGBColorSpace; x.wrapS=x.wrapT=THREE.RepeatWrapping; x.repeat.set(1,1); x.anisotropy=8;
+    return x;
+  }
   function clayMat(body, o={}){
     const m=MAT[body]||MAT.red, tx=o.tex||tex(m.kind);
-    return new THREE.MeshPhysicalMaterial({color:m.color, map:tx.map, bumpMap:tx.bump, bumpScale:m.bump, roughness:m.rough, clearcoat:m.clear, clearcoatRoughness:.16, envMapIntensity:.6, vertexColors:o.vc!==false});
+    const ownMap=!!o.paintable||!!(o.paint&&o.paint.length), map=ownMap?paintTexture(body,o.paint||[]):tx.map;
+    const mat=new THREE.MeshPhysicalMaterial({color:ownMap?'#FFFFFF':m.color, map, bumpMap:tx.bump, bumpScale:m.bump, roughness:m.rough, clearcoat:m.clear, clearcoatRoughness:.16, envMapIntensity:.6, vertexColors:o.vc!==false});
+    if(ownMap) mat.userData.paintMap=true;
+    return mat;
   }
   /* ---- a wheel-thrown body from its outer profile: foot, wall, rounded rim, inner wall and floor */
   function sampleOuter(O,n){
@@ -1107,7 +1218,7 @@ function makeEngine(THREE, RoomEnvironment){
     return geo;
   }
   const toW=(prof,ground)=>{ const g=ground??prof[prof.length-1][0]; return prof.map(([y,r])=>({Y:(g-y)/100,R:r/100})).reverse(); };
-  function vessel(O,body,o={}){ const geo=latheGeo(O,o); const m=new THREE.Mesh(geo,o.mat||clayMat(body,{tex:o.tex})); m.castShadow=m.receiveShadow=true; return m; }
+  function vessel(O,body,o={}){ const geo=latheGeo(O,o); const m=new THREE.Mesh(geo,o.mat||clayMat(body,{tex:o.tex,paint:o.paint})); m.castShadow=m.receiveShadow=true; return m; }
   function tube(pts,r,body,taper){
     const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]||0)));
     const TS=48, RS=16, g=new THREE.TubeGeometry(curve,TS,r,RS,false);
@@ -1204,9 +1315,9 @@ function makeEngine(THREE, RoomEnvironment){
     }
     return {g,frame};
   }
-  function pieceFromShape(R,H,body){
+  function pieceFromShape(R,H,body,paint=[]){
     const O=R.map((r,i)=>({Y:i/(R.length-1)*H, R:r}));
-    const g=new THREE.Group(); g.add(vessel(O,body,{thick:.07,minInner:.06})); g.add(aoBlob(R[0]*1.6,.6));
+    const g=new THREE.Group(); g.add(vessel(O,body,{thick:.07,minInner:.06,paint})); g.add(aoBlob(R[0]*1.6,.6));
     return g;
   }
 
@@ -1230,7 +1341,7 @@ function makeEngine(THREE, RoomEnvironment){
     r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=o.exposure??1.05;
     r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; r.setClearColor(0x000000,0); return r;
   }
-  function disposeTree(o){ o.traverse(x=>{ if(x.geometry) x.geometry.dispose(); if(x.material){ (Array.isArray(x.material)?x.material:[x.material]).forEach(m=>{ if(!m.userData.keep) m.dispose(); }); } }); }
+  function disposeTree(o){ o.traverse(x=>{ if(x.geometry) x.geometry.dispose(); if(x.material){ (Array.isArray(x.material)?x.material:[x.material]).forEach(m=>{ if(m.userData.paintMap&&m.map) m.map.dispose(); if(!m.userData.keep) m.dispose(); }); } }); }
 
   /* ---- one offscreen renderer: each picture is drawn once, then served as an image */
   const offCanvas=cnv(500,600); const OR=mkRenderer(offCanvas,{keep:true}); OR.setPixelRatio(1); OR.setSize(500,600,false);
@@ -1238,7 +1349,7 @@ function makeEngine(THREE, RoomEnvironment){
   function render(kind,spec){
     let built;
     if(kind==='prod') built=product(spec.id,spec.body);
-    else built={g:pieceFromShape(spec.R,spec.H,spec.body), frame:{x0:-1.6,x1:1.6,y0:-.3,y1:3.54}};
+    else built={g:pieceFromShape(spec.R,spec.H,spec.body,spec.paint||[]), frame:{x0:-1.6,x1:1.6,y0:-.3,y1:3.54}};
     OS.scene.add(built.g); const f=built.frame, h=f.y1-f.y0;
     frameCam(OC,f, f.y0+h*1.55, h*5.2);
     OR.render(OS.scene,OC);
@@ -1336,7 +1447,7 @@ function makeEngine(THREE, RoomEnvironment){
     size(); play();
   }
 
-  /* ---- the visitors' wheel: renders only while on screen */
+  /* ---- the visitors' wheel: sculpt, paint, rotate and zoom the live pottery */
   function startWheel(){
     const box=$('#wheelBox'), canvas=$('#wheelGL'), hint=$('#wheelHint');
     let R3; try{ R3=mkRenderer(canvas,{exposure:1.1}); }catch(e){ $('#wheelFail').hidden=false; hint.hidden=true; return; }
@@ -1345,7 +1456,8 @@ function makeEngine(THREE, RoomEnvironment){
     const head=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.3,.1,96), new THREE.MeshStandardMaterial({color:0x4d4741, roughness:.5, metalness:.4})); head.position.y=-.05; head.receiveShadow=true; S.scene.add(head);
     const pan=new THREE.Mesh(new THREE.TorusGeometry(1.75,.07,16,96), new THREE.MeshStandardMaterial({color:0x2b2622, roughness:.6})); pan.rotation.x=Math.PI/2; pan.position.y=-.06; S.scene.add(pan);
     const pivot=new THREE.Group(); S.scene.add(pivot);
-    let R=new Array(K).fill(.62), H=.95, V0=0, mat=clayMat(studio.body), mesh=null;
+    let R=new Array(K).fill(.62), H=.95, V0=0, strokes=[], mat=clayMat(studio.body,{paintable:true,paint:strokes}), mesh=null;
+    let mode='shape', color='#A83F32', brushSize=22, zoom=1, autoRotate=!reduce, spinSpeed=.58, lastFrame=0;
     const vol=()=>R.reduce((s,r)=>s+r*r,0)/K*H;
     function rebuild(){ if(mesh){ pivot.remove(mesh); mesh.geometry.dispose(); }
       const O=R.map((r,i)=>({Y:i/(K-1)*H, R:r})); mesh=new THREE.Mesh(latheGeo(O,{thick:.07,minInner:.06,segs:96,n:60}),mat); mesh.castShadow=mesh.receiveShadow=true; pivot.add(mesh); }
@@ -1353,17 +1465,53 @@ function makeEngine(THREE, RoomEnvironment){
     const expand=a=>{ const c=new THREE.CatmullRomCurve3(a.map((r,i)=>new THREE.Vector3(r,i/(a.length-1),0))); return new Array(K).fill(0).map((_,i)=>c.getPoint(i/(K-1)).x); };
     R=expand(PRE.lump[0]); H=PRE.lump[1]; V0=vol(); rebuild();
     let anim=null;
-    function preset(name){ const p=PRE[name]; if(!p) return; anim={t0:performance.now(), from:R.slice(), to:expand(p[0]), h0:H, h1:p[1]}; hint.classList.add('off'); kick(); }
+    function setZoom(value){ zoom=Math.min(1.9,Math.max(.65,value)); pivot.scale.setScalar(zoom); kick(); }
+    function refreshMotionButton(){
+      const b=$('#toggleMotion'); if(!b) return;
+      b.setAttribute('aria-pressed',String(autoRotate));
+      const key=autoRotate?'motion_pause':'motion_play';
+      const label=b.querySelector('.motion-label'); if(label) label.textContent=t(key);
+    }
+    function toggleMotion(){ autoRotate=!autoRotate; lastFrame=0; refreshMotionButton(); if(autoRotate) kick(); }
+    function updateHint(){
+      const keys=mode==='paint'?['hint_paint_h','hint_paint_p']:mode==='rotate'?['hint_rotate_h','hint_rotate_p']:['hint_h','hint_p'];
+      const b=hint.querySelector('b'), span=hint.querySelector('span'); if(b) b.textContent=t(keys[0]); if(span) span.textContent=t(keys[1]);
+      hint.classList.remove('off');
+    }
+    function setMode(next){
+      if(!['shape','paint','rotate'].includes(next)) return;
+      mode=next; autoRotate=false; refreshMotionButton(); press=null; activeStroke=null; action=null;
+      if(mode==='shape'){ pivot.rotation.x=0; pivot.rotation.y=0; }
+      $('#studioModes').querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+      updateHint(); kick();
+    }
+    function preset(name){ const p=PRE[name]; if(!p) return; mode='shape'; pivot.rotation.x=0; pivot.rotation.y=0; $('#studioModes').querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode==='shape'))); updateHint();
+      anim={t0:performance.now(), from:R.slice(), to:expand(p[0]), h0:H, h1:p[1]}; hint.classList.add('off'); kick(); }
     function size(){ const w=canvas.clientWidth, h=canvas.clientHeight; if(!w) return; R3.setPixelRatio(Math.min(devicePixelRatio,2)); R3.setSize(w,h,false); frameCam(cam,F,5.4,15); }
     const ray=new THREE.Raycaster(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),0), hit=new THREE.Vector3(), ndc=new THREE.Vector2();
-    let press=null;
-    function toWorld(e){ const r=canvas.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,cam); return ray.ray.intersectPlane(plane,hit)? hit.clone() : null; }
-    box.addEventListener('pointerdown',e=>{ const p=toWorld(e); if(!p) return; press=p; box.setPointerCapture(e.pointerId); box.classList.add('shaping'); hint.classList.add('off'); anim=null; kick(); });
-    box.addEventListener('pointermove',e=>{ if(press){ const p=toWorld(e); if(p) press=p; } });
-    const end=()=>{ press=null; box.classList.remove('shaping'); };
-    box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
+    function pointerNdc(e){ const r=canvas.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,cam); }
+    function toWorld(e){ pointerNdc(e); return ray.ray.intersectPlane(plane,hit)? hit.clone() : null; }
+    function toSurface(e){ if(!mesh) return null; pointerNdc(e); S.scene.updateMatrixWorld(true); const found=ray.intersectObject(mesh,false); if(!found.length||!found[0].uv) return null; return {u:found[0].uv.x,v:found[0].uv.y}; }
+    function paintLiveSegment(stroke,a,b){
+      if(!mat.map||!mat.map.image) return;
+      const ctx=mat.map.image.getContext('2d'); if(!ctx) return;
+      drawStroke(ctx,{color:stroke.color,size:stroke.size,points:[a,b]},mat.map.image.width,mat.map.image.height); mat.map.needsUpdate=true;
+    }
+    function redrawPainting(){
+      if(!mat.map||!mat.map.image) return;
+      paintCanvas(studio.body,strokes,mat.map.image); mat.map.needsUpdate=true; kick();
+    }
+    function setColor(c){ if(!/^#[0-9a-f]{6}$/i.test(c)) return; color=c; $('#paintColors').querySelectorAll('[data-paint-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paintColor.toLowerCase()===color.toLowerCase()))); }
+    function setBrush(v){ brushSize=Math.min(44,Math.max(5,+v||22)); $('#brushSizes').querySelectorAll('[data-brush-size]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.brushSize===brushSize))); }
+    function undo(){ if(strokes.length){ strokes.pop(); redrawPainting(); } }
+    function clear(){ strokes=[]; redrawPainting(); }
+    function continuePaint(e){ if(!activeStroke) return; const p=toSurface(e); if(!p) return; const last=activeStroke.points[activeStroke.points.length-1]; const du=p.u-last.u, dv=p.v-last.v; if(Math.hypot(du,dv)<.002) return;
+      if(activeStroke.points.length>=140) activeStroke.points=activeStroke.points.filter((_,i)=>i%2===0); activeStroke.points.push(p); paintLiveSegment(activeStroke,last,p);
+    }
+    function presetReset(){ if(anim){ anim=null; V0=vol(); } }
+    let press=null, action=null, activeStroke=null, drag=null, visible=false, raf=0;
     function sculpt(){
-      if(!press) return false;
+      if(!press||action!=='shape') return false;
       const y=press.y, target=Math.min(1.5,Math.max(.14,Math.abs(press.x)));
       if(y<-.05||y>H+.3) return false;
       const sig=.1+.1*H; let changed=false;
@@ -1374,22 +1522,61 @@ function makeEngine(THREE, RoomEnvironment){
       const mean=R.reduce((a,r)=>a+r*r,0)/K; H=Math.min(2.85,Math.max(.32,V0/mean));
       return true;
     }
-    let visible=false, raf=0;
+    const pointers=new Map(); let pinch=null;
+    const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    function onDown(e){
+      if(e.pointerType==='mouse'&&e.button!==0) return;
+      box.setPointerCapture(e.pointerId); pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); autoRotate=false; refreshMotionButton(); presetReset();
+      if(pointers.size>=2){ press=null; activeStroke=null; action=null; drag=null; const q=[...pointers.values()]; pinch={distance:Math.max(1,distance(q[0],q[1])),zoom}; return; }
+      hint.classList.add('off');
+      if(mode==='shape'){ const p=toWorld(e); if(p){ press=p; action='shape'; box.classList.add('shaping'); kick(); } }
+      else if(mode==='paint'){ const p=toSurface(e); if(p){ action='paint'; const stroke={color,size:brushSize,points:[p]}; strokes.push(stroke); if(strokes.length>24){ strokes.shift(); redrawPainting(); } activeStroke=stroke; drawStroke(mat.map.image.getContext('2d'),stroke,mat.map.image.width,mat.map.image.height); mat.map.needsUpdate=true; kick(); } }
+      else if(mode==='rotate'){ action='rotate'; drag={x:e.clientX,y:e.clientY,ry:pivot.rotation.y,rx:pivot.rotation.x}; }
+    }
+    function onMove(e){
+      if(pointers.has(e.pointerId)) pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pinch&&pointers.size>=2){ const q=[...pointers.values()]; setZoom(pinch.zoom*distance(q[0],q[1])/pinch.distance); return; }
+      if(!action) return;
+      if(action==='shape'){ const p=toWorld(e); if(p) press=p; }
+      else if(action==='paint') continuePaint(e);
+      else if(action==='rotate'&&drag){ pivot.rotation.y=drag.ry+(e.clientX-drag.x)*.012; pivot.rotation.x=Math.min(.55,Math.max(-.35,drag.rx+(e.clientY-drag.y)*.006)); kick(); }
+    }
+    function onUp(e){
+      pointers.delete(e.pointerId); if(pointers.size<2) pinch=null;
+      if(action==='paint'&&activeStroke&&activeStroke.points.length===1){ /* a tap still leaves a visible dot */ }
+      action=null; press=null; activeStroke=null; drag=null; box.classList.remove('shaping');
+    }
+    box.addEventListener('pointerdown',onDown); box.addEventListener('pointermove',onMove); box.addEventListener('pointerup',onUp); box.addEventListener('pointercancel',onUp);
+    box.addEventListener('wheel',e=>{ e.preventDefault(); autoRotate=false; refreshMotionButton(); setZoom(zoom*(e.deltaY<0?1.08:.92)); },{passive:false});
+    $('#wheelBox').style.touchAction='none';
+    $('#studioModes').addEventListener('click',e=>{ const b=e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode); });
+    $('#paintColors').addEventListener('click',e=>{ const b=e.target.closest('[data-paint-color]'); if(b){ setColor(b.dataset.paintColor); setMode('paint'); } });
+    $('#brushSizes').addEventListener('click',e=>{ const b=e.target.closest('[data-brush-size]'); if(b) setBrush(b.dataset.brushSize); });
+    $('#undoPaint').addEventListener('click',undo); $('#clearPaint').addEventListener('click',clear);
+    $('#toggleMotion').addEventListener('click',toggleMotion);
+    document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{
+      if(b.dataset.zoom==='in') setZoom(zoom*1.18); else if(b.dataset.zoom==='out') setZoom(zoom/1.18); else setZoom(1);
+    }));
     function frame(){
       raf=0; let dirty=false;
-      if(anim){ const k=Math.min(1,(performance.now()-anim.t0)/450), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; R=anim.from.map((r,i)=>r+(anim.to[i]-r)*e); H=anim.h0+(anim.h1-anim.h0)*e; dirty=true; if(k>=1){ anim=null; V0=vol(); } }
+      const now=performance.now(), dt=lastFrame?Math.min(.05,(now-lastFrame)/1000):0; lastFrame=now;
+      if(anim){ const k=Math.min(1,(now-anim.t0)/450), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; R=anim.from.map((r,i)=>r+(anim.to[i]-r)*e); H=anim.h0+(anim.h1-anim.h0)*e; dirty=true; if(k>=1){ anim=null; V0=vol(); } }
       if(sculpt()) dirty=true;
       if(dirty) rebuild();
-      if(!reduce){ pivot.rotation.y+=.11; head.rotation.y+=.11; }
+      if(autoRotate&&!action&&!pinch){ const turn=spinSpeed*dt; pivot.rotation.y+=turn; head.rotation.y+=turn; }
       R3.render(S.scene,cam);
-      if(visible&&(!reduce||anim||press)) raf=requestAnimationFrame(frame);
+      if(visible&&(autoRotate||anim||press||action||pinch)) raf=requestAnimationFrame(frame);
     }
     function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
     new IntersectionObserver(es=>{ visible=es[0].isIntersecting&&document.visibilityState==='visible'; if(visible) kick(); },{threshold:.05}).observe(box);
     document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') visible=false; else { const r=box.getBoundingClientRect(); visible=r.bottom>0&&r.top<innerHeight; if(visible) kick(); } });
     new ResizeObserver(()=>{ size(); kick(); }).observe(canvas);
-    size(); kick();
-    api.wheel={ preset, setBody(b){ mat.dispose(); mat=clayMat(b); if(mesh) mesh.material=mat; kick(); }, shape(){ return {R:R.slice(), H}; } };
+    size(); updateHint(); setColor(color); setBrush(brushSize); refreshMotionButton(); kick();
+    api.wheel={
+      preset, setBody(b){ if(!BODIES[b]) return; if(mat.userData.paintMap&&mat.map) mat.map.dispose(); mat.dispose(); studio.body=b; mat=clayMat(b,{paintable:true,paint:strokes}); if(mesh) mesh.material=mat; kick(); },
+      shape(){ return {R:R.slice(),H,paint:strokes.slice(-24).map(st=>({color:st.color,size:st.size,points:st.points.slice(0,140).map(p=>({u:+p.u.toFixed(5),v:+p.v.toFixed(5)}))}))}; },
+      setMode, setZoom, undo, clear, refreshHint:updateHint, refreshMotionButton, toggleMotion
+    };
   }
   const api={render, viewer, startHero, startWheel, wheel:null};
   return api;
